@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AL KHAIR RDC — Dons et suggestions</title>
+<style>
+:root{--bg:#f5f7f4;--card:#fff;--tx:#14231a;--mut:#5b6b60;--pri:#17703f;--acc:#c8962e;--bd:#dde5de;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1712;--card:#18231c;--tx:#eaf2ec;--mut:#9db0a3;--pri:#3fb872;--acc:#e0b04a;--bd:#2a3a30;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1712;--card:#18231c;--tx:#eaf2ec;--mut:#9db0a3;--pri:#3fb872;--acc:#e0b04a;--bd:#2a3a30;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+.hero{text-align:center;padding:18px 0 8px}.hero img{width:130px;max-width:40vw}.hero h1{margin:10px 0 4px;font-size:26px}.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:16px 0}.card h2{margin:0 0 4px;font-size:20px}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:block;width:100%;background:var(--pri);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:700;cursor:pointer;margin-top:12px;text-align:center;text-decoration:none}.btn.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}textarea{min-height:110px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.chips button{flex:1;min-width:70px;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);cursor:pointer}.chips button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.m{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:8px}
+.m b{display:block}.cp{background:var(--acc);color:#1a1405;border:0;border-radius:8px;padding:7px 10px;font-weight:700;cursor:pointer}
+.ok{color:var(--pri);font-size:14px;min-height:20px;margin-top:8px}.foot{text-align:center;font-size:13px;color:var(--mut);margin-top:24px}
+a{color:var(--pri)}
+</style></head><body><main>
+<div class="hero"><img src="logo-alkhair.png" alt="AL KHAIR RDC"><h1>AL KHAIR RDC</h1><div class="mut">Servir, éduquer et rassembler la communauté</div></div>
+
+<section class="card" id="don"><h2>💚 Faire un don</h2>
+<div class="mut">Chaque contribution soutient nos actions. Choisissez un montant, puis envoyez-le par l’un des moyens ci-dessous.</div>
+<div class="chips" id="amt"></div>
+<label>Autre montant</label><input id="am" inputmode="numeric" placeholder="Ex. 25">
+<label>Devise</label><select id="cur"><option>USD</option><option>CDF</option></select>
+<div id="mm"></div>
+<label>Votre nom (facultatif)</label><input id="dn">
+<button class="btn" onclick="giveMsg()">J’ai effectué mon don — informer l’équipe</button>
+<div class="ok" id="dok"></div></section>
+
+<section class="card" id="sug"><h2>💬 Conseils et suggestions</h2>
+<div class="mut">Votre avis nous aide à mieux servir. Il est lu par l’équipe de coordination.</div>
+<label>Votre nom (facultatif)</label><input id="sn">
+<label>Sujet</label><select id="st"><option>Suggestion</option><option>Conseil</option><option>Idée de projet</option><option>Remarque</option></select>
+<label>Votre message</label><textarea id="sm" placeholder="Écrivez ici…"></textarea>
+<button class="btn" onclick="sendS('wa')">Envoyer par WhatsApp</button>
+<button class="btn g" onclick="sendS('mail')">Envoyer par e-mail</button>
+<div class="ok" id="sok"></div></section>
+
+<section class="card" id="mus"><h2>🏆 Musabaqa 2027 — Inscription</h2>
+<div class="mut">Concours prévu en février 2027. Chaque madrasa peut inscrire 3 élèves au maximum, chacun avec au moins 5 juzu mémorisés.</div>
+<label>Nom de la madrasa</label><input id="mm1">
+<label>Nom de l’enseignant</label><input id="mt">
+<label>Nombre d’élèves (3 maximum)</label><select id="mn" onchange="stu()"><option>1</option><option>2</option><option>3</option></select>
+<div id="sl"></div>
+<button class="btn" onclick="sendM('wa')">Envoyer l’inscription par WhatsApp</button>
+<button class="btn g" onclick="sendM('mail')">Envoyer par e-mail</button>
+<div class="ok" id="mok"></div></section>
+
+<div class="foot"><a href="https://alphaniirfani.github.io/alkhair-rdc/">Voir le site AL KHAIR RDC</a><br>Merci pour votre confiance.</div>
+</main>
+<script>
+/* À RENSEIGNER par l’association */
+var CFG={wa:"243972048949",email:"Alkhairgrouperdc@gmail.com",mm:[{n:"Airtel Money",num:"+243 992 033 526",nom:"Hafsa Rosette"}]};
+var amt="";
+function $(i){return document.getElementById(i)}
+(function(){var a=[5,10,20,50,100];$("amt").innerHTML=a.map(function(x){return'<button onclick="pick('+x+',this)">'+x+"</button>"}).join("");
+ $("mm").innerHTML=CFG.mm.length?CFG.mm.map(function(m,i){return'<div class="m"><div><b>'+m.n+'</b><span class="mut">'+m.num+" · "+m.nom+'</span></div><button class="cp" onclick="cp('+i+')">Copier</button></div>'}).join(""):'<div class="m mut">Les numéros de dons seront bientôt affichés ici. Vous pouvez déjà nous contacter via le formulaire ci-dessous.</div>'})();
+function pick(x,b){amt=String(x);$("am").value="";[].forEach.call($("amt").children,function(c){c.className=""});b.className="on"}
+$("am").oninput=function(){amt=this.value;[].forEach.call($("amt").children,function(c){c.className=""})};
+function cp(i){var t=CFG.mm[i].num;try{navigator.clipboard.writeText(t).then(function(){$("dok").textContent="Numéro copié ✓"})}catch(e){$("dok").textContent=t}}
+function go(kind,text,sub){if(kind==="wa")window.open("https://wa.me/"+(CFG.wa||"")+"?text="+encodeURIComponent(text),"_blank");else window.location.href="mailto:"+(CFG.email||"")+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(text)}
+function giveMsg(){if(!amt){$("dok").textContent="Choisissez ou saisissez un montant.";return}
+ go("wa","💚 Don pour AL KHAIR RDC\nMontant : "+amt+" "+$("cur").value+"\nDe la part de : "+($("dn").value.trim()||"Anonyme")+"\n(J’ai effectué le transfert, merci de confirmer la réception.)");$("dok").textContent="Merci infiniment pour votre générosité 🙏"}
+function stu(){var n=+$("mn").value,h="";for(var i=1;i<=n;i++)h+='<div class="m" style="display:block"><b>Élève '+i+'</b><label>Nom complet</label><input id="en'+i+'"><label>Nombre de juzu (5 à 30)</label><input id="ej'+i+'" type="number" inputmode="numeric" min="5" max="30"></div>';$("sl").innerHTML=h}
+stu();
+function sendM(k){var o=$("mok"),ma=$("mm1").value.trim(),te=$("mt").value.trim(),n=+$("mn").value;
+ if(!ma||!te){o.textContent="Indiquez le nom de la madrasa et de l’enseignant.";return}
+ var L=[];for(var i=1;i<=n;i++){var nm=$("en"+i).value.trim(),j=parseInt($("ej"+i).value,10);
+  if(!nm){o.textContent="Indiquez le nom de l’élève "+i+".";return}
+  if(isNaN(j)||j<5||j>30){o.textContent="Élève "+i+" : le nombre de juzu doit être entre 5 et 30.";return}
+  L.push(i+". "+nm+" — "+j+" juzu")}
+ go(k,"🏆 Inscription Musabaqa 2027\nMadrasa : "+ma+"\nEnseignant : "+te+"\nÉlèves ("+n+") :\n"+L.join("\n"),"Inscription Musabaqa 2027 — "+ma);
+ o.textContent="Votre inscription est prête à être envoyée. Merci !"}
+function sendS(k){var m=$("sm").value.trim();if(!m){$("sok").textContent="Veuillez écrire votre message.";return}
+ go(k,"💬 "+$("st").value+" — AL KHAIR RDC\nDe : "+($("sn").value.trim()||"Anonyme")+"\n\n"+m,"AL KHAIR RDC — "+$("st").value);$("sok").textContent="Merci, votre message est prêt à être envoyé."}
+</script></body></html>
