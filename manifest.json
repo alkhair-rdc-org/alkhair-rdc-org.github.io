@@ -1,0 +1,26 @@
+{
+ "name": "AL KHAIR RDC — Espace membres",
+ "short_name": "AL KHAIR",
+ "description": "Gestion interne d’AL KHAIR RDC",
+ "lang": "fr",
+ "start_url": "membres.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0f1712",
+ "theme_color": "#17703f",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
