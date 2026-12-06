@@ -21,13 +21,13 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--bd);border-
 .go{cursor:pointer}.sec{display:none}.sec.on{display:block}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;background:none;border:0;padding:8px 2px;color:var(--mut);font-size:11px;cursor:pointer}nav button b{display:block;font-size:19px}nav button.on{color:var(--pri);font-weight:700}
-.stu{border:1px solid var(--bd);border-radius:12px;padding:6px 12px 12px;margin-top:10px}.hp{position:absolute;left:-9999px}@media(min-width:900px){main{max-width:640px}nav{left:50%;right:auto;transform:translateX(-50%);width:640px;border:1px solid var(--bd);border-radius:14px 14px 0 0}.modal{align-items:center}.modal>div{border-radius:18px}.btn,nav button,.go{cursor:pointer}}
+.stu{border:1px solid var(--bd);border-radius:12px;padding:6px 12px 12px;margin-top:10px}.hp{position:absolute;left:-9999px}.bar{height:10px;border-radius:99px;background:var(--bd);overflow:hidden}.bar>i{display:block;height:100%;background:var(--pri)}.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.gal img{width:100%;border-radius:10px;aspect-ratio:1;object-fit:cover}nav button{font-size:10px}h3{margin:14px 0 4px;font-size:16px}@media(min-width:900px){main{max-width:640px}nav{left:50%;right:auto;transform:translateX(-50%);width:640px;border:1px solid var(--bd);border-radius:14px 14px 0 0}.modal{align-items:center}.modal>div{border-radius:18px}.btn,nav button,.go{cursor:pointer}}
 </style></head><body><main>
 <div class="hero"><img src="logo-alkhair.png" alt="AL KHAIR RDC"><h1>AL KHAIR RDC</h1><div class="mut">Éduquer · Soutenir · Développer</div></div>
 
 <section class="sec on" id="s-home">
 <div class="ban"><div style="opacity:.85;font-size:13px">Bientôt</div><h2 style="margin:2px 0 6px">Musabaqa 2027</h2>Concours coranique prévu en février 2027. Les madrasas peuvent déjà inscrire leurs élèves.<button class="btn" style="background:#fff;color:#0e4d2a" data-t="mus">S’inscrire</button></div>
-<div class="card go" data-t="don"><h2>💚 Faire un don</h2><div class="mut">Soutenez nos actions auprès de la communauté.</div></div>
+<div id="gal"></div><div class="card go" data-t="don"><h2>💚 Faire un don</h2><div class="mut">Soutenez nos actions auprès de la communauté.</div></div>
 <div class="card go" data-t="avis"><h2>💬 Donner un avis</h2><div class="mut">Vos conseils et suggestions nous font avancer.</div></div>
 <div class="card go" data-t="ct"><h2>📞 Nous contacter</h2><div class="mut">WhatsApp, e-mail et site officiel.</div></div>
 </section>
@@ -40,7 +40,7 @@ nav button{flex:1;background:none;border:0;padding:8px 2px;color:var(--mut);font
 <label>Votre nom (facultatif)</label><input id="dn"><label>Message (facultatif)</label><input id="dm">
 <button class="btn" data-a="give">J’ai effectué mon don</button><div class="ok" id="dok"></div><div class="er" id="der"></div></div></section>
 
-<section class="sec" id="s-mus"><div class="card"><h2>🏆 Musabaqa 2027 — Inscription</h2>
+<section class="sec" id="s-mus"><div id="resb"></div><div class="card"><h2>🏆 Musabaqa 2027 — Inscription</h2>
 <div class="mut">Prévue en février 2027. Maximum 3 élèves par madrasa, chacun avec au moins 5 juzu mémorisés.</div>
 <label>Nom de la madrasa</label><input id="mm1"><label>Nom de l’enseignant</label><input id="mt"><label>Téléphone de l’enseignant (facultatif)</label><input id="mp" inputmode="tel">
 <label>Nombre d’élèves (3 maximum)</label><select id="mn"><option>1</option><option>2</option><option>3</option></select><div id="sl"></div>
@@ -52,16 +52,18 @@ nav button{flex:1;background:none;border:0;padding:8px 2px;color:var(--mut);font
 <label>Votre message</label><textarea id="sm"></textarea><input class="hp" id="hp2" tabindex="-1" autocomplete="off">
 <button class="btn" data-a="sug">Envoyer</button><div class="ok" id="sok"></div><div class="er" id="ser"></div></div></section>
 
+<section class="sec" id="s-tr"><div class="card"><h2>🔎 Transparence</h2><div class="mut">Les chiffres de l’association, publiés par le trésorier. Aucun nom de donateur n’est affiché.</div><div id="trb"><p class="mut">Chargement…</p></div></div></section>
+
 <section class="sec" id="s-ct"><div class="card"><h2>📞 Nous contacter</h2>
 <a class="btn" href="https://wa.me/243972048949" target="_blank">WhatsApp</a>
 <a class="btn g" href="mailto:Alkhairgrouperdc@gmail.com">Alkhairgrouperdc@gmail.com</a>
 <a class="btn g" href="https://alkhair-rdc-org.github.io/">Site officiel</a>
 <p class="mut" style="text-align:center">Pour installer cette page comme application : menu ⋮ du navigateur, puis « Installer l’application ».</p></div></section>
 </main>
-<nav id="nv"><button class="on" data-t="home"><b>🏠</b>Accueil</button><button data-t="don"><b>💚</b>Don</button><button data-t="mus"><b>🏆</b>Musabaqa</button><button data-t="avis"><b>💬</b>Avis</button><button data-t="ct"><b>📞</b>Contact</button></nav>
+<nav id="nv"><button class="on" data-t="home"><b>🏠</b>Accueil</button><button data-t="don"><b>💚</b>Don</button><button data-t="mus"><b>🏆</b>Musabaqa</button><button data-t="avis"><b>💬</b>Avis</button><button data-t="tr"><b>🔎</b>Transparence</button><button data-t="ct"><b>📞</b>Contact</button></nav>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getFirestore,collection,addDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,collection,addDoc,getDoc,getDocs,doc,query,where,limit}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const db=getFirestore(initializeApp({apiKey:"AIzaSyCrySyizVoeoaFudl6QJO258i2lfJHi0yw",authDomain:"alkhair-rdc.firebaseapp.com",projectId:"alkhair-rdc",storageBucket:"alkhair-rdc.firebasestorage.app",messagingSenderId:"2097803909",appId:"1:2097803909:web:d136e9bbae752d17b0afec"}));
 const $=i=>document.getElementById(i),V=i=>$(i).value.trim();let amt="";
 function show(t){document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));document.querySelectorAll("#nv button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));scrollTo(0,0);history.pushState({t},"")}
@@ -83,5 +85,15 @@ const A={
    ["mm1","mt","mp"].forEach(i=>$(i).value="");stu()}catch(e){r.textContent="Enregistrement impossible. Vérifiez votre connexion et réessayez."}},
  async sug(){$("sok").textContent="";$("ser").textContent="";if($("hp2").value)return;const m=V("sm");if(m.length<3){$("ser").textContent="Veuillez écrire votre message.";return}
   try{await addDoc(collection(db,"suggestions"),{name:V("sn"),topic:V("st"),message:m,ts:Date.now()});$("sok").textContent="Merci ! Votre message a bien été transmis.";$("sm").value=""}catch(e){$("ser").textContent="Envoi impossible. Vérifiez votre connexion et réessayez."}}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),nfr=n=>Number(n).toLocaleString("fr-FR"),pcn=n=>Math.max(0,Math.min(100,+n||0)),dfr=t=>{try{return new Date(t).toLocaleDateString("fr-FR")}catch(e){return""}};
+async function load(){
+ const none='<p class="mut">Les chiffres seront publiés prochainement par le trésorier.</p>';
+ try{const s=await getDoc(doc(db,"transparence","main"));if(s.exists()){const t=s.data(),T=t.totals||[],C=(t.cats||[]).filter(c=>c.type==="depense"),P=t.projects||[];
+  $("trb").innerHTML='<div class="mut">Mis à jour le '+dfr(t.updated)+"</div>"+T.map(x=>'<div class="m"><div><b>'+esc(x.cur)+'</b><span class="mut">Entrées '+nfr(x.in)+" · Sorties "+nfr(x.out)+"</span></div><b>Solde "+nfr(x.bal)+"</b></div>").join("")+(t.donors?'<p class="mut">'+esc(t.donors)+" don(s) reçu(s) et confirmé(s).</p>":"")+(C.length?"<h3>Où va l’argent</h3>"+C.map(c=>'<div class="m"><span>'+esc(c.cat)+"</span><b>"+nfr(c.amt)+" "+esc(c.cur)+"</b></div>").join(""):"")+(P.length?"<h3>Avancement des projets</h3>"+P.map(p=>'<div style="margin-top:10px"><div class="m" style="border:0;padding:0"><b>'+esc(p.title)+"</b><span>"+pcn(p.pct)+' %</span></div><div class="bar"><i style="width:'+pcn(p.pct)+'%"></i></div></div>').join(""):"")}else $("trb").innerHTML=none}catch(e){$("trb").innerHTML=none}
+ try{const s=await getDoc(doc(db,"resultats","musabaqa"));if(s.exists()){const r=s.data(),F=r.final||[],Q=r.qualified||[];
+  $("resb").innerHTML='<div class="card"><h2>🏅 Résultats — '+esc(r.edition||"Musabaqa")+'</h2><div class="mut">Publiés le '+dfr(r.updated)+"</div>"+(F.length?"<h3>Classement final</h3>"+F.map(x=>'<div class="m"><span><b>'+esc(x.rank)+(x.rank===1?"er":"e")+" — "+esc(x.name)+'</b><span class="mut">'+esc(x.madrasa)+"</span></span><b>"+esc(x.pct)+" %</b></div>").join(""):"")+(Q.length?"<h3>Élèves qualifiés pour la finale (seuil "+esc(r.seuil)+" %)</h3>"+Q.map(x=>'<div class="m"><span>'+esc(x.name)+'</span><span class="mut">'+esc(x.madrasa)+"</span></div>").join(""):"")+"</div>"}}catch(e){}
+ try{const q=await getDocs(query(collection(db,"galerie"),where("public","==",true),limit(30))),L=q.docs.map(x=>x.data()).filter(g=>String(g.img).startsWith("data:image/")).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,12);
+  if(L.length)$("gal").innerHTML='<div class="card"><h2>📸 Nos activités</h2><div class="gal">'+L.map(g=>'<figure style="margin:0"><img src="'+esc(g.img)+'" alt="'+esc(g.title)+'" loading="lazy"><figcaption class="mut" style="font-size:12px">'+esc(g.title)+"</figcaption></figure>").join("")+"</div></div>"}catch(e){}}
+load();
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&A[b.dataset.a]){A[b.dataset.a](b);return}const t=e.target.closest("[data-t]");if(t)show(t.dataset.t)});
 </script></body></html>
