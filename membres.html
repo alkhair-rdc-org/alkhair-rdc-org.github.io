@@ -25,10 +25,20 @@ input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-
 .done{text-decoration:line-through;opacity:.6}.pre{white-space:pre-line}.err{color:#d33;font-size:14px;min-height:20px}
 select{max-width:100%}.row select{flex:1 1 140px;width:auto;min-width:0}li{margin:4px 0}a.l{color:var(--pri);cursor:pointer;font-size:14px}@media(min-width:900px){main{max-width:880px}nav{left:50%;right:auto;transform:translateX(-50%);width:880px;border:1px solid var(--bd);border-radius:14px 14px 0 0}.modal{align-items:center}.modal>div{border-radius:18px}.btn,nav button,.go{cursor:pointer}}
 </style></head><body><div id="app"></div>
+ <script>
+let lastMsgTime = Date.now();
+function showNotif(text) {
+  const d = document.createElement("div");
+  d.style = "position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--pri);color:#fff;padding:10px 20px;border-radius:20px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.3);font-weight:bold;font-size:14px;text-align:center;width:90%;max-width:300px;";
+  d.innerHTML = "💬 " + text;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 4000);
+}
+ </script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail,createUserWithEmailAndPassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,doc,getDoc,setDoc,deleteDoc,updateDoc,onSnapshot,writeBatch}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,collection,doc,getDoc,setDoc,deleteDoc,updateDoc,onSnapshot,writeBatch,addDoc}.from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const cfg={apiKey:"AIzaSyCrySyizVoeoaFudl6QJO258i2lfJHi0yw",authDomain:"alkhair-rdc.firebaseapp.com",projectId:"alkhair-rdc",storageBucket:"alkhair-rdc.firebasestorage.app",messagingSenderId:"2097803909",appId:"1:2097803909:web:d136e9bbae752d17b0afec"};
 const ADMIN="al.khair.rdc.officiel@gmail.com",LOGO="logo-alkhair.png";
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
