@@ -254,11 +254,6 @@ const A={
  async tog(d){const t=S.tasks.find(x=>x.id===d.id);try{await updateDoc(doc(db,"tasks",d.id),{done:!t.done})}catch(e){fail(e)}},
  async tpl(){try{const b=writeBatch(db),pid=id_();b.set(doc(db,"projects",pid),{title:"Musabaqa 2027",date:"2027-02-01",desc:"Concours coranique, février 2027",tpl:true});TPL.forEach(x=>b.set(doc(db,"tasks",id_()),{project:pid,title:x[1],poste:x[0],assignee:"",due:"",done:false}));await b.commit()}catch(e){fail(e)}},
  wa(d){const m=S.meetings.find(x=>x.id===d.id);open("https://wa.me/?text="+encodeURIComponent("📢 *AL KHAIR RDC — Convocation*\n"+m.title+"\n📅 "+fmt(m.date)+" à "+m.time+"\n📍 "+m.place+"\n\nOrdre du jour :\n"+m.agenda),"_blank")}};
-document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset,e)});
-document.addEventListener("change",async e=>{const s=e.target.closest("[data-c]");if(!s)return;try{await updateDoc(doc(db,"members",s.dataset.id),{[s.dataset.c]:s.value})}catch(x){fail(x)}});
-function sub(){subs.forEach(u=>u());subs=[];["meetings","projects","tasks","members","registrations","suggestions","donations","finances","plans","history","settings","budgets","needs","galerie","transparence","resultats","chat"].forEach(c=>subs.push(onSnapshot(collection(db,c),s=>{
-  const oldLen = S[c] ? S[c].length : 0;
-  S[c]=s.docs.map(d=>({...d.data(),id:d.id}));
   if(c === "chat" && S[c].length > oldLen && oldLen > 0) {
     const last = S[c][S[c].length - 1];
     if(last && last.ts > lastMsgTime && last.name !== me.name) {
@@ -268,8 +263,4 @@ function sub(){subs.forEach(u=>u());subs=[];["meetings","projects","tasks","memb
   }
   if(c === "chat" && S[c].length > 0) lastMsgTime = S[c][S[c].length - 1].ts;
   if(c==="members"&&me){const m=S.members.find(x=>x.id===me.id);if(m)me={...m}}R()},()=>{})))
-}
-onAuthStateChanged(auth,async u=>{user=u;me=null;if(u){try{const s=await getDoc(doc(db,"members",u.uid));if(s.exists())me={...s.data(),id:u.uid};else if((u.email||"").toLowerCase()===ADMIN){me={id:u.uid,name:"Administration",email:u.email,role:"admin",poste:"coordonnateur"};await setDoc(doc(db,"members",u.uid),{name:me.name,email:u.email,role:"admin",poste:"coordonnateur"})}}catch(e){}if(me)sub()}else{subs.forEach(f=>f());subs=[]}ready=true;render()});
-history.replaceState({t:"home"},"");addEventListener("popstate",e=>{const s=e.state||{};tab=s.t||"home";sel=s.p||null;if(modal){modal=null;eid=null}render()});
-render();
-</script></body></html>
+ }
