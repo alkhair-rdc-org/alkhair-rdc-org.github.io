@@ -90,7 +90,24 @@ function cotH(){if(!canFin())return'<p class="mut">Section réservée à l’adm
  const c=cfgC(),L=S.members.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name))),paid=id=>S.cotis.find(x=>x.id===id+"_"+cm),n=L.filter(m=>paid(m.id)).length;
  return'<h2 style="margin:0 0 8px">Cotisations</h2><div class="card"><b>Montant mensuel</b><div class="row"><input id="cma" type="number" value="'+c.amount+'" style="width:120px"><select id="cmc" style="width:90px">'+["USD","CDF"].map(x=>"<option"+(x===c.currency?" selected":"")+">"+x+"</option>").join("")+'</select><button class="btn s" data-a="cset">Enregistrer</button></div></div><div class="card"><label>Mois</label><input id="cmm" type="month" value="'+cm+'"><div class="row"><button class="btn s" data-a="cmgo">Afficher</button><button class="btn s g" data-a="cwa">Rappel WhatsApp</button></div><div class="mut" style="margin-top:6px">'+n+" membre(s) à jour sur "+L.length+"</div></div>"+L.map(m=>{const p=paid(m.id);return'<div class="card"><div class="row sp"><span><b>'+E(m.name)+'</b><br><span class="mut">'+(P[m.poste]?E(P[m.poste].n):"")+"</span></span>"+(p?'<span class="tag">Payé</span>':'<span class="tag a">Non payé</span>')+'</div><div class="row">'+(p?'<button class="btn s g" data-a="cun" data-id="'+m.id+'">Annuler</button>':'<button class="btn s" data-a="cpay" data-id="'+m.id+'">Marquer payé</button>')+"</div></div>"}).join("")}
 function savH(){return'<h2 style="margin:0 0 8px">Sauvegarde</h2><div class="card"><b>Copie complète des données</b><div class="mut">Télécharge un fichier avec les membres, réunions, projets, tâches, finances, inscriptions, cotisations, besoins, budgets et l’histoire. Les mots de passe ne sont jamais inclus, ni les images de la galerie.</div><div class="row"><button class="btn s" data-a="bak">Télécharger la sauvegarde</button></div><div class="mut" style="margin-top:8px">Conseil : fais-la chaque semaine et garde le fichier sur WhatsApp ou Google Drive.</div></div>'}
-function plus(){const T=[["fin","Finance"],["cot","Cotisations"],["bes","Besoins"],["gal","Galerie"],["hist","Histoire"]];if(isA())T.push(["sav","Sauvegarde"],["team","Équipe"]);if(!T.some(t=>t[0]===px))px="fin";return'<div class="row" style="margin-bottom:8px">'+T.map(t=>'<button class="btn s'+(px===t[0]?"":" g")+'" data-a="pxsw" data-v="'+t[0]+'">'+t[1]+"</button>").join("")+"</div>"+(px==="fin"?fin()+trCard():px==="bes"?bes():px==="gal"?galH():px==="cot"?cotH():px==="sav"?savH():px==="hist"?hist():team())}
+function chat(){
+  if(!S.chat) S.chat = [];
+  const L = S.chat.sort((a,b)=>a.ts - b.ts);
+  return `<h2 style="margin:0 0 8px">💬 Chat de l'équipe</h2>
+  <div class="card" style="height:60vh;overflow-y:auto;display:flex;flex-direction:column;padding:10px;background:var(--bg)">
+    ${L.map(m => `
+      <div style="margin-bottom:10px;align-self:${m.uid === me.id ? 'flex-end' : 'flex-start'};max-width:85%;">
+        <div class="mut" style="font-size:11px;margin-bottom:2px;text-align:${m.uid === me.id ? 'right' : 'left'}">${E(m.name)} · ${new Date(m.ts).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
+        <div style="background:${m.uid === me.id ? 'var(--pri)' : 'var(--card)'};color:${m.uid === me.id ? '#fff' : 'var(--tx)'};padding:8px 12px;border-radius:12px;border-bottom-${m.uid === me.id ? 'right' : 'left'}-radius:0;box-shadow:0 1px 2px rgba(0,0,0,0.1);word-wrap:break-word;">${E(m.msg)}</div>
+      </div>
+    `).join("")}
+  </div>
+  <div class="row" style="margin-top:10px">
+    <input id="chatIn" placeholder="Écrivez votre message..." style="flex:1" onkeypress="if(event.key === 'Enter') document.querySelector('[data-a=sendChat]').click()">
+    <button class="btn" data-a="sendChat" style="width:auto;padding:10px 15px">Envoyer</button>
+  </div>`;
+}
+ function plus(){const T=[["fin","Finance"],["cot","Cotisations"],["bes","Besoins"],["gal","Galerie"],["hist","Histoire"]];if(isA())T.push(["sav","Sauvegarde"],["team","Équipe"]);if(!T.some(t=>t[0]===px))px="fin";return'<div class="row" style="margin-bottom:8px">'+T.map(t=>'<button class="btn s'+(px===t[0]?"":" g")+'" data-a="pxsw" data-v="'+t[0]+'">'+t[1]+"</button>").join("")+"</div>"+(px==="fin"?fin()+trCard():px==="bes"?bes():px==="gal"?galH():px==="cot"?cotH():px==="sav"?savH():px==="hist"?hist():team())}
 const CATR=["Don","Cotisation","Subvention","Activité","Autre"],CATD=["Logistique","Transport","Communication","Salle","Restauration","Médailles et trophées","Jury","Aide sociale","Frais administratifs","Autre"];
 const canApprove=()=>me&&(me.role==="admin"||me.poste==="coordonnateur"),counted=f=>f.type==="recette"||f.status==="approuvée"||!f.status;
 const yr=d=>String(d||today()).slice(0,4);
