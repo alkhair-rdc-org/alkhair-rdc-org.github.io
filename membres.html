@@ -183,6 +183,7 @@ function mhtml(){const x=eid?(S[modal==="meet"||modal==="pres"?"meetings":modal=
 const id_=()=>"x"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const fail=e=>alert("Action refusée ou impossible : "+(e&&e.code?e.code:"droits insuffisants"));
 const A={
+ async sendChat(){const i=$("chatIn");if(!i||!i.value.trim())return;const txt=i.value.trim();i.value="";try{await addDoc(collection(db,"chat"),{uid:me.id,name:me.name,msg:txt,ts:Date.now()})}catch(e){alert("Erreur d'envoi")}},
  tab(d){tab=d.t;sel=null;history.pushState({t:tab},"");R()},poste(d){sel=d.id;history.pushState({t:tab,p:sel},"");R()},back(){history.back()},psub(d){ps=d.s;R()},
  async st(d){try{await updateDoc(doc(db,"registrations",d.id),{status:d.v})}catch(e){fail(e)}},
  async cf(d){const x=S.donations.find(y=>y.id===d.id)||{};try{await updateDoc(doc(db,"donations",d.id),{confirmed:true})}catch(e){fail(e);return}try{await setDoc(doc(db,"finances","don_"+d.id),{type:"recette",label:"Don"+(x.name?" — "+x.name:""),amount:x.amount,currency:x.currency,cat:"Don",date:today(),payer:x.name||"Anonyme",mode:"Airtel Money",ref:"",no:nextNo("recette",today()),status:"approuvée",by:me.name})}catch(e){}},
