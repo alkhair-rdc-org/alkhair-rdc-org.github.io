@@ -246,16 +246,19 @@ document.addEventListener("change",async e=>{const s=e.target.closest("[data-c]"
 function sub(){subs.forEach(u=>u());subs=[];["meetings","projects","tasks","members","registrations","suggestions","donations","finances","plans","history","settings","budgets","needs","galerie","transparence","resultats","chat"].forEach(c=>subs.push(onSnapshot(collection(db,c),s=>{
   const oldLen = S[c] ? S[c].length : 0;
   S[c]=s.docs.map(d=>({...d.data(),id:d.id}));
-  if(c === "chat" && S[c].length > oldLen && oldLen > 0) {
-    const last = S[c][S[c].length - 1];
-    if(last && last.ts > lastMsgTime && last.name !== me.name) {
-      showNotif(last.name + " : " + last.msg);
-      new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg').play().catch(()=>{});
+  if(c === "chat") {
+    S[c].sort((a,b)=>a.ts - b.ts);
+    if(S[c].length > oldLen && oldLen > 0) {
+      const last = S[c][S[c].length - 1];
+      if(last && last.ts > lastMsgTime && last.name !== me.name) {
+        showNotif(last.name + " : " + last.msg);
+        new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg').play().catch(()=>{});
+      }
     }
+    if(S[c].length > 0) lastMsgTime = S[c][S[c].length - 1].ts;
   }
-  if(c === "chat" && S[c].length > 0) lastMsgTime = S[c][S[c].length - 1].ts;
   if(c==="members"&&me){const m=S.members.find(x=>x.id===me.id);if(m)me={...m}}R()},()=>{})))
-}
+               }
 onAuthStateChanged(auth,async u=>{user=u;me=null;if(u){try{const s=await getDoc(doc(db,"members",u.uid));if(s.exists())me={...s.data(),id:u.uid};else if((u.email||"").toLowerCase()===ADMIN){me={id:u.uid,name:"Administration",email:u.email,role:"admin",poste:"coordonnateur"};await setDoc(doc(db,"members",u.uid),{name:me.name,email:u.email,role:"admin",poste:"coordonnateur"})}}catch(e){}if(me)sub()}else{subs.forEach(f=>f());subs=[]}ready=true;render()});
 history.replaceState({t:"home"},"");addEventListener("popstate",e=>{const s=e.state||{};tab=s.t||"home";sel=s.p||null;if(modal){modal=null;eid=null}render()});
 render();
