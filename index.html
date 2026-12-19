@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AL KHAIR RDC — Servir, éduquer et rassembler la communauté</title>
+<meta name="description" content="AL KHAIR RDC — association humanitaire, sociale et communautaire à Goma (RDC). Actions caritatives, concours coranique Musabaqa et séminaires d'enseignement.">
+<link rel="icon" type="image/png" href="logo-alkhair.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,7 +23,6 @@
     --line: rgba(30,43,34,0.12);
     --radius: 4px;
     box-sizing:border-box;
-    padding-top: env(safe-area-inset-top,0px);
     padding-bottom: env(safe-area-inset-bottom,0px);
   }
   html{scroll-behavior:smooth; scroll-padding-top: calc(76px + env(safe-area-inset-top,0px));}
@@ -80,7 +81,7 @@
   }
   .brand-mark{
     width:38px; height:38px; border-radius:50%;
-    flex-shrink:0;
+    flex-shrink:0; object-fit:cover;
   }
   nav ul{
     list-style:none; display:flex; gap:22px; margin:0; padding:0;
@@ -224,6 +225,16 @@
     padding:32px 24px; text-align:center; color:var(--ink-soft); font-size:.88rem;
     border-top:1px solid var(--line);
   }
+
+  /* Éditions de la Musabaqa */
+  .art{position:relative}
+  .art .yr{position:absolute;font-family:'Fraunces',serif;font-size:2.4rem;color:var(--gold-light);z-index:0}
+  .art img{position:relative;z-index:1}
+  .ed{display:block;font-family:'Fraunces',serif;font-size:1.2rem;color:var(--green-deep)}
+  .ed-note{display:block;font-weight:400;font-size:.9rem;color:var(--ink-soft);margin-top:4px}
+  .next-ed{margin-top:36px;background:var(--green-deep);color:#fff;border-radius:var(--radius);padding:26px 24px}
+  .next-ed h3{color:var(--gold-light);margin-bottom:8px}
+  .next-ed p{margin:0 0 16px;color:#fff}
 </style>
 </head>
 <body>
@@ -231,7 +242,7 @@
 <header>
   <div class="nav-inner">
     <a href="#" class="brand">
-      <img src="logo-alkhair.png" alt="Logo AL KHAIR RDC" class="brand-mark" style="object-fit:cover;">
+      <img src="logo-alkhair.png" alt="Logo AL KHAIR RDC" class="brand-mark">
       AL KHAIR RDC
     </a>
     <input type="checkbox" id="nav-toggle">
@@ -246,7 +257,7 @@
         <li><a href="#competitions">Compétitions</a></li>
         <li><a href="#seminaires">Séminaires</a></li>
         <li><a href="#gouvernance">Gouvernance</a></li>
-        <li><a href="#musabaqa">Musabaqa 2026</a></li>
+        <li><a href="#musabaqa">Musabaqa</a></li>
         <li><a href="#don">Faire un don</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -315,27 +326,27 @@
     <p>Un aperçu de nos réalisations récentes auprès des familles et des enfants de Goma.</p>
     <div class="gallery">
       <figure>
-        <div class="art"><img src="musabaqa-recitation-scene.jpg" alt="Récitation lors du concours coranique" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="art"><img src="musabaqa-recitation-scene.jpg" alt="Récitation lors du concours coranique" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
         <figcaption>Récitation lors du concours coranique</figcaption>
       </figure>
       <figure>
-        <div class="art"><img src="musabaqa-public.jpg" alt="Public réuni pour la compétition" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="art"><img src="musabaqa-public.jpg" alt="Public réuni pour la compétition" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
         <figcaption>Le public réuni pour la compétition</figcaption>
       </figure>
       <figure>
-        <div class="art"><img src="musabaqa-trophee-groupe.jpg" alt="Lauréats de la première Musabaqa" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="art"><img src="musabaqa-trophee-groupe.jpg" alt="Lauréats de la première Musabaqa" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
         <figcaption>Lauréats de la première Musabaqa</figcaption>
       </figure>
       <figure>
-        <div class="art"><img src="musabaqa-remise-medaille.jpg" alt="Remise de médaille à un lauréat" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="art"><img src="musabaqa-remise-medaille.jpg" alt="Remise de médaille à un lauréat" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
         <figcaption>Remise de médaille à un lauréat</figcaption>
       </figure>
       <figure>
-        <div class="art"><img src="musabaqa-laureats.jpg" alt="Lauréats de la deuxième édition" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="art"><img src="musabaqa-laureats.jpg" alt="Lauréats de la deuxième édition" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
         <figcaption>Lauréats de la deuxième édition</figcaption>
       </figure>
       <figure>
-        <div class="art"><img src="photo-seminaire.jpg" alt="Séminaire d'enseignement" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="art"><img src="photo-seminaire.jpg" alt="Séminaire d'enseignement" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
         <figcaption>Séminaire d'enseignement</figcaption>
       </figure>
     </div>
@@ -369,9 +380,28 @@
 
 <section id="musabaqa">
   <div class="wrap">
-    <span class="eyebrow">Musabaqa 2026</span>
-    <h2>Concours coranique 2026</h2>
-    <p>Quelques moments forts de notre concours coranique (Musabaqa) 2026 : remise des trophées, récompenses aux lauréats et rassemblement de la communauté.</p>
+    <span class="eyebrow">Musabaqa</span>
+    <h2>Nos éditions du concours coranique</h2>
+    <p>Retour en images sur les éditions de notre concours coranique (Musabaqa) : récitation, remise des trophées et rassemblement de la communauté.</p>
+    <div class="gallery">
+      <figure>
+        <div class="art"><span class="yr">2023</span><img src="musabaqa-trophee-groupe.jpg" alt="Musabaqa 2023 : les lauréats autour du trophée" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
+        <figcaption><span class="ed">Musabaqa 2023</span><span class="ed-note">Première édition : les lauréats réunis autour du trophée.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="art"><span class="yr">2024</span><img src="musabaqa-laureats.jpg" alt="Musabaqa 2024 : les lauréats avec leurs médailles" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
+        <figcaption><span class="ed">Musabaqa 2024</span><span class="ed-note">Deuxième édition : les lauréats avec leurs médailles.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="art"><span class="yr">2026</span><img src="musabaqa-2026.jpg" alt="Musabaqa 2026 : remise des trophées" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
+        <figcaption><span class="ed">Musabaqa 2026</span><span class="ed-note">Remise des trophées et des récompenses aux lauréats, devant toute la communauté.</span></figcaption>
+      </figure>
+    </div>
+    <div class="next-ed">
+      <h3>Prochaine édition : février 2027</h3>
+      <p>Les madrasas peuvent déjà inscrire leurs élèves (3 élèves maximum par madrasa, avec au moins 5 juzu mémorisés).</p>
+      <a href="don.html" class="btn btn-gold">Inscrire vos élèves</a>
+    </div>
   </div>
 </section>
 
@@ -404,7 +434,7 @@
     <div class="contact-grid">
       <div class="contact-card">
         <span class="label">Téléphone</span>
-        <a href="tel:+243972038949">+243 972 038 949</a>
+        <a href="tel:+243972048949">+243 972 048 949</a>
       </div>
       <div class="contact-card">
         <span class="label">Téléphone</span>
