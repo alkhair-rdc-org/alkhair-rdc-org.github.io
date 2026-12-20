@@ -7,7 +7,7 @@
 <meta name="description" content="Première édition du concours coranique (Musabaqa) d'AL KHAIR RDC, le 5 novembre 2023 à la mosquée Katindo, Goma. Vainqueur : Amisi Balemo Benjamin, Madrasa Al Mubarak.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#16306b; --navy-dark:#0e1f48; --gold:#c8962b; --ink:#141b2b; --muted:#4d566b;
@@ -81,6 +81,29 @@ dialog::backdrop{background:rgba(8,14,32,.93)}
 .lb .x{top:calc(12px + env(safe-area-inset-top,0));right:12px}
 .lb .prev{left:10px;top:45%}.lb .next{right:10px;top:45%}
 
+
+
+/* rappels islamiques */
+.quote{background:var(--white);border-bottom:1px solid var(--line);text-align:center;padding:clamp(34px,6vw,56px) 0}
+.quote .ar{font:400 clamp(1.8rem,5vw,2.8rem)/1.8 "Amiri","Traditional Arabic","Scheherazade New",serif;color:var(--navy);margin:0}
+.quote .fr{font:600 clamp(1.1rem,2.6vw,1.4rem)/1.5 var(--serif);margin:6px auto 4px;max-width:30em}
+.quote .src{color:var(--muted);font-size:.92rem;margin:0}
+.rappel{max-width:40em;margin:0 auto 34px;padding:22px 24px;border:1px solid rgba(240,207,138,.55);border-radius:8px;background:rgba(255,255,255,.06)}
+.rappel .ar{font:400 1.7rem/1.9 "Amiri","Traditional Arabic",serif;margin:0;color:#f0cf8a}
+.rappel .fr{margin:4px 0 2px;color:#fff;font-weight:500}
+.rappel .src{margin:0 0 14px;color:#b9c4e2;font-size:.9rem}
+.rappel .src:last-child{margin-bottom:0}
+
+/* partenariat */
+.sponsor .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:28px}
+.sponsor .col{background:var(--white);border-top:4px solid var(--gold);padding:22px 22px 8px;border-radius:0 0 6px 6px}
+.sponsor h3{font:700 1.15rem/1.3 var(--serif);color:var(--navy);margin:0 0 10px}
+.sponsor .col ul{margin:0 0 14px;padding-left:1.1em}
+.sponsor .col li{margin-bottom:6px}
+.en{background:var(--white);border-left:4px solid var(--navy);padding:20px 24px;margin-top:34px;max-width:44em}
+.en h3{margin:0 0 8px;font:700 1.1rem/1.3 var(--serif);color:var(--navy)}
+.en p{margin:0}
+
 /* partenaires */
 .partners{background:var(--white)}
 .partners ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:12px}
@@ -114,7 +137,7 @@ footer{padding:26px 0 calc(26px + env(safe-area-inset-bottom,0));text-align:cent
   <div class="wrap">
     <a class="brand" href="index.html"><img src="logo-alkhair.png" alt="" onerror="this.style.display='none'">AL KHAIR RDC</a>
     <nav>
-      <a href="index.html#competitions">Toutes les compétitions</a>
+      <a href="evenements.html">Nos événements</a>
       <a href="index.html#don">Faire un don</a>
     </nav>
   </div>
@@ -124,7 +147,7 @@ footer{padding:26px 0 calc(26px + env(safe-area-inset-bottom,0));text-align:cent
 <div class="hero">
   <div class="wrap">
     <p class="kick">Première édition du concours coranique</p>
-    <h1>1re Musabaqa : quand la récitation a rassemblé tout un quartier</h1>
+    <h1>1re Musabaqa : quand le Coran a rassemblé toute une nation</h1>
     <p class="lead">Le 5 novembre 2023, à la mosquée Katindo de Goma, des jeunes récitants se sont succédé devant un jury et un public venu nombreux les encourager.</p>
   </div>
 </div>
@@ -134,9 +157,18 @@ footer{padding:26px 0 calc(26px + env(safe-area-inset-bottom,0));text-align:cent
     <dl>
       <div><dt>Date</dt><dd>5 novembre 2023</dd></div>
       <div><dt>Lieu</dt><dd>Mosquée Katindo, Goma</dd></div>
-      <div><dt>Organisation</dt><dd>AL KHAIR RDC</dd></div>
+      <div><dt>Participants</dt><dd>18 élèves</dd></div>
+      <div><dt>Madrasa représentées</dt><dd>7</dd></div>
       <div><dt>Vainqueur</dt><dd>Amisi Balemo Benjamin</dd></div>
     </dl>
+  </div>
+</div>
+
+<div class="quote">
+  <div class="wrap">
+    <p class="ar" lang="ar" dir="rtl">فَاسْتَبِقُوا الْخَيْرَاتِ</p>
+    <p class="fr">« Concourez donc aux bonnes œuvres. »</p>
+    <p class="src">Sourate Al-Baqara (2), verset 148 (traduction du sens)</p>
   </div>
 </div>
 
@@ -144,10 +176,18 @@ footer{padding:26px 0 calc(26px + env(safe-area-inset-bottom,0));text-align:cent
   <div class="wrap prose">
     <h2>Une première édition portée par la communauté</h2>
     <p>Tout a commencé par une conviction : la mémorisation et la belle récitation du Coran méritent d'être encouragées publiquement. En novembre 2023, AL KHAIR RDC a donc organisé sa toute première Musabaqa, à la mosquée Katindo.</p>
-    <p>Sous les bâches et les tentures bleues, les familles, les enseignants et les élèves des madrasa ont pris place : les hommes devant, les mères et les jeunes filles de l'autre côté, les enfants debout derrière pour ne rien manquer. Les récitants, garçons comme filles, sont venus un à un devant le micro, le Coran posé devant eux, sous le regard attentif du jury.</p>
-    <p>La journée s'est conclue par la remise du trophée et des médailles. Pour beaucoup d'enfants présents, ce fut la preuve que leur effort de mémorisation compte aux yeux de toute la communauté.</p>
+    <p>Dix-huit élèves, venus de sept madrasa, ont pris part à cette première édition, organisée par AL KHAIR RDC sans partenaire extérieur. Sous les bâches et les tentures bleues, les familles, les enseignants et les élèves des madrasa ont pris place : les hommes devant, les mères et les jeunes filles de l'autre côté, les enfants debout derrière pour ne rien manquer. Les récitants, garçons comme filles, sont venus un à un devant le micro, le Coran posé devant eux, sous le regard attentif du jury.</p>
+    <p>La journée s'est conclue par la remise du trophée et des médailles. Les lauréats ont également reçu une enveloppe d'argent, dont le montant variait selon leur classement : un geste d'encouragement destiné à soutenir la poursuite de leur apprentissage du Coran. Pour beaucoup d'enfants présents, ce fut la preuve que leur effort de mémorisation compte aux yeux de toute la communauté.</p>
   </div>
 </section>
+
+<div class="quote">
+  <div class="wrap">
+    <p class="ar" lang="ar" dir="rtl">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</p>
+    <p class="fr">« Les meilleurs d'entre vous sont ceux qui apprennent le Coran et l'enseignent. »</p>
+    <p class="src">Hadith du Prophète ﷺ, rapporté par al-Bukhârî</p>
+  </div>
+</div>
 
 <section class="winner" id="vainqueur">
   <div class="wrap grid">
@@ -155,7 +195,7 @@ footer{padding:26px 0 calc(26px + env(safe-area-inset-bottom,0));text-align:cent
       <h2>Le vainqueur de la 1re édition</h2>
       <p class="name">Amisi Balemo Benjamin</p>
       <p class="school">Madrasa Al Mubarak, Goma</p>
-      <p>Il a remporté le titre de la première Musabaqa d'AL KHAIR RDC et reçu sa médaille sous les applaudissements du public.</p>
+      <p>Il a remporté le titre de la première Musabaqa d'AL KHAIR RDC et reçu sa médaille, ainsi qu'une enveloppe d'encouragement pour la poursuite de son apprentissage du Coran, sous les applaudissements du public.</p>
       <p>Sa victoire a lancé une tradition : la Musabaqa est devenue un rendez-vous attendu par les madrasa de Goma.</p>
     </div>
     <img src="images/musabaqa-2023/remise-medaille.jpg" alt="Remise de la médaille au vainqueur de la première Musabaqa" width="1080" height="721">
@@ -184,30 +224,70 @@ footer{padding:26px 0 calc(26px + env(safe-area-inset-bottom,0));text-align:cent
   </div>
 </section>
 
-<!-- PARTENAIRES : retirez l'attribut hidden et ajoutez les noms quand vous les aurez -->
-<section class="partners" id="partenaires" hidden>
+<section class="sponsor" id="partenariat">
   <div class="wrap">
-    <h2>Ils nous ont soutenus</h2>
-    <p class="prose">Cette première édition a eu lieu grâce à l'engagement de nos partenaires.</p>
-    <ul>
-      <li>Nom du partenaire 1</li>
-      <li>Nom du partenaire 2</li>
-    </ul>
+    <h2>Un rendez-vous qui mérite des partenaires</h2>
+    <div class="prose">
+      <p>La Musabaqa d'AL KHAIR RDC est un événement éducatif, spirituel et communautaire. Elle réunit enfants, jeunes, familles, enseignants et responsables religieux autour d'un même objectif : valoriser la mémorisation et la récitation du Coran, et faire naître de nouvelles vocations.</p>
+      <p>Depuis 2023, chaque édition renforce les liens entre les madrasa de Goma, encourage la discipline et la persévérance chez les jeunes, et offre à la communauté un moment de paix et de fierté partagée. Portée à l'origine par les seuls moyens de l'association, ambitieuse et rigoureusement organisée, la Musabaqa vise à rayonner bien au-delà de Goma.</p>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <h3>Ce que votre soutien finance</h3>
+        <ul>
+          <li>Trophées et médailles pour les lauréats</li>
+          <li>Enveloppes d'encouragement remises aux lauréats selon leur classement, pour soutenir la poursuite de leur apprentissage du Coran</li>
+          <li>Corans et supports d'étude offerts aux participants</li>
+          <li>Sonorisation, tentes et aménagement du lieu</li>
+          <li>Accueil des familles et des invités</li>
+          <li>Reportage photo et vidéo de l'événement</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Comment nous soutenir</h3>
+        <ul>
+          <li>Don financier ponctuel ou régulier</li>
+          <li>Parrainage d'un prix, d'une catégorie ou des enveloppes d'encouragement</li>
+          <li>Don en nature : matériel, Corans, restauration</li>
+          <li>Partenariat institutionnel pour une édition complète</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Pourquoi s'associer à AL KHAIR RDC</h3>
+        <ul>
+          <li>Une association fondée à Goma en 2018, à vocation humanitaire, sociale et communautaire</li>
+          <li>Une gouvernance structurée : Assemblée Générale, Conseil d'Administration et Coordination</li>
+          <li>Une première édition réussie : 18 élèves et 7 madrasa réunis, sans partenaire extérieur</li>
+        </ul>
+      </div>
+    </div>
+    <div class="en" lang="en">
+      <h3>In brief for international partners</h3>
+      <p>AL KHAIR RDC is a non-profit association founded in Goma, Democratic Republic of the Congo, in 2018. Its annual Quran recitation competition (Musabaqa) brings together children, youth, families and teachers from the city's madrasas. Winners receive a trophy, a medal and a cash award, scaled to their ranking, to encourage the continuation of their Quranic studies. The first edition took place on 5 November 2023 at the Katindo Mosque, with 18 students from 7 madrasas, and was organised without external partners. We welcome sponsors, donors and institutional partners who wish to support Quranic education and community cohesion in eastern DRC. Contact: Alkhairgrouperdc@gmail.com.</p>
+    </div>
   </div>
 </section>
 
 <section class="support" id="soutenir">
   <div class="wrap">
     <h2>Aidez-nous à faire grandir la Musabaqa</h2>
+    <div class="rappel">
+      <p class="ar" lang="ar" dir="rtl">مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ</p>
+      <p class="fr">« L'aumône n'a jamais diminué la richesse. »</p>
+      <p class="src">Hadith du Prophète ﷺ, rapporté par Muslim</p>
+      <p class="ar" lang="ar" dir="rtl">وَاللَّهُ يُضَاعِفُ لِمَن يَشَاءُ</p>
+      <p class="fr">« Allah multiplie la récompense à qui Il veut. »</p>
+      <p class="src">Sourate Al-Baqara (2), verset 261 (traduction du sens)</p>
+    </div>
     <p>Trophées, médailles, Corans offerts aux lauréats, sonorisation, accueil des familles : chaque édition demande des moyens. Votre don permet à d'autres enfants de Goma de réciter à leur tour.</p>
     <a class="btn" href="mailto:Alkhairgrouperdc@gmail.com?subject=Soutien%20%C3%A0%20la%20Musabaqa">Soutenir la prochaine édition</a>
     <a class="btn ghost" href="index.html#don">Voir comment donner</a>
-    <p class="pay">Mobile Money : +243 992 033 526</p>
+    <p class="pay">Mobile Money : +243 992 033 526<br>Administration : +243 972 048 949 · Alkhairgrouperdc@gmail.com</p>
   </div>
 </section>
 </main>
 
-<footer>© 2026 AL KHAIR RDC — Goma, République Démocratique du Congo</footer>
+<footer><p><a href="evenements.html">Tous nos événements</a></p><p><a href="musabaqa-2024.html">Voir la 2e Musabaqa (avril 2024) →</a></p>© 2026 AL KHAIR RDC — Goma, République Démocratique du Congo</footer>
 
 <dialog id="lb" aria-label="Visionneuse de photos">
   <div class="lb">
