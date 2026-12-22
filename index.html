@@ -1,475 +1,136 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AL KHAIR RDC — Servir, éduquer et rassembler la communauté</title>
-<meta name="description" content="AL KHAIR RDC — association humanitaire, sociale et communautaire à Goma (RDC). Actions caritatives, concours coranique Musabaqa et séminaires d'enseignement.">
-<link rel="icon" type="image/png" href="logo-alkhair.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="AL KHAIR RDC, Goma (RDC) : actions caritatives, concours coranique Musabaqa (3 éditions), séminaires, partenariats.">
+<meta name="theme-color" content="#0f4f2c">
+<link rel="canonical" href="https://alkhair-rdc-org.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AL KHAIR RDC — Servir, éduquer et rassembler la communauté">
+<meta property="og:description" content="Association humanitaire, sociale et communautaire fondée à Goma en 2018. Découvrez la Musabaqa, concours coranique.">
+<meta property="og:url" content="https://alkhair-rdc-org.github.io/">
+<meta property="og:image" content="https://alkhair-rdc-org.github.io/logo-alkhair.png">
+<link rel="icon" href="logo-alkhair.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest-public.json">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NGO","name":"AL KHAIR RDC","url":"https://alkhair-rdc-org.github.io/","logo":"https://alkhair-rdc-org.github.io/logo-alkhair.png","foundingDate":"2018","description":"Association humanitaire, sociale et communautaire fondée à Goma, en République Démocratique du Congo.","email":"Alkhairgrouperdc@gmail.com","telephone":"+243972048949","address":{"@type":"PostalAddress","addressLocality":"Goma","addressRegion":"Nord-Kivu","addressCountry":"CD"}}
+</script>
 <style>
-  :root{
-    --bg:#FAF6EC;
-    --bg-alt:#F1E8D4;
-    --ink:#1E2B22;
-    --ink-soft:#4A564C;
-    --green:#1B4B3A;
-    --green-deep:#123328;
-    --gold:#B8862E;
-    --gold-light:#E8CE96;
-    --card:#FFFFFF;
-    --line: rgba(30,43,34,0.12);
-    --radius: 4px;
-    box-sizing:border-box;
-    padding-bottom: env(safe-area-inset-bottom,0px);
-  }
-  html{scroll-behavior:smooth; scroll-padding-top: calc(76px + env(safe-area-inset-top,0px));}
-  *,*::before,*::after{box-sizing:inherit;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'Karla',sans-serif;
-    font-size:17px;
-    line-height:1.6;
-  }
-  h1,h2,h3{
-    font-family:'Fraunces',serif;
-    color:var(--green-deep);
-    margin:0 0 .4em 0;
-    line-height:1.15;
-    font-weight:600;
-  }
-  h1{font-size:clamp(2rem,5vw,3.2rem); font-weight:500;}
-  h2{font-size:clamp(1.5rem,3.4vw,2.1rem);}
-  p{margin:0 0 1em 0; max-width:65ch;}
-  a{color:var(--green);}
-  img{max-width:100%; display:block;}
-  section{padding:72px 24px;}
-  .wrap{max-width:1040px; margin:0 auto;}
-  .eyebrow{
-    display:inline-block;
-    font-family:'Karla',sans-serif;
-    font-weight:700;
-    color:var(--gold);
-    background:var(--gold-light);
-    padding:4px 12px;
-    border-radius:20px;
-    font-size:.85rem;
-    margin-bottom:14px;
-  }
-
-  /* Header */
-  header{
-    position:sticky; top:0; z-index:50;
-    background:rgba(250,246,236,0.94);
-    backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--line);
-    padding-top: env(safe-area-inset-top,0px);
-  }
-  .nav-inner{
-    max-width:1040px; margin:0 auto;
-    display:flex; align-items:center; justify-content:space-between;
-    padding:14px 24px; gap:16px;
-  }
-  .brand{
-    display:flex; align-items:center; gap:10px;
-    font-family:'Fraunces',serif; font-weight:600; font-size:1.15rem; color:var(--green-deep);
-    text-decoration:none;
-  }
-  .brand-mark{
-    width:38px; height:38px; border-radius:50%;
-    flex-shrink:0; object-fit:cover;
-  }
-  nav ul{
-    list-style:none; display:flex; gap:22px; margin:0; padding:0;
-    flex-wrap:wrap;
-  }
-  nav a{
-    text-decoration:none; color:var(--ink); font-weight:600; font-size:.95rem;
-  }
-  nav a:hover{color:var(--green);}
-  #nav-toggle{display:none;}
-  .burger{display:none; cursor:pointer; background:none; border:none; padding:6px;}
-  .burger span{display:block; width:24px; height:2px; background:var(--ink); margin:5px 0;}
-
-  @media (max-width:760px){
-    nav ul{
-      display:none;
-      position:absolute; left:0; right:0; top:100%;
-      background:var(--bg); border-bottom:1px solid var(--line);
-      flex-direction:column; gap:0; padding:8px 24px 16px;
-    }
-    nav ul li{padding:10px 0; border-top:1px solid var(--line);}
-    #nav-toggle:checked ~ ul{display:flex;}
-    .burger{display:block;}
-  }
-
-  /* Hero */
-  .hero{
-    padding:88px 24px 72px;
-    background:linear-gradient(180deg,var(--bg) 0%, var(--bg-alt) 100%);
-  }
-  .hero .wrap{max-width:760px;}
-  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-top:28px;}
-  .btn{
-    display:inline-block;
-    padding:13px 26px;
-    border-radius:var(--radius);
-    text-decoration:none;
-    font-weight:700;
-    font-size:.95rem;
-    border:2px solid transparent;
-  }
-  .btn-primary{background:var(--green); color:#fff;}
-  .btn-primary:hover{background:var(--green-deep);}
-  .btn-outline{border-color:var(--green); color:var(--green);}
-  .btn-outline:hover{background:var(--green); color:#fff;}
-  .btn-gold{background:var(--gold); color:#fff;}
-  .btn-gold:hover{background:#9a6f22;}
-
-  /* Alt sections */
-  .alt{background:var(--bg-alt);}
-
-  /* mission list */
-  .mission-list{
-    list-style:none; margin:24px 0 0; padding:0;
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-    gap:12px 24px;
-  }
-  .mission-list li{
-    padding-left:26px; position:relative; font-weight:600; color:var(--green-deep);
-  }
-  .mission-list li::before{
-    content:"";
-    position:absolute; left:0; top:9px;
-    width:9px; height:9px; border-radius:50%;
-    background:var(--gold);
-  }
-
-  /* Activity cards */
-  .grid{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-    gap:20px; margin-top:32px;
-  }
-  .card{
-    background:var(--card); border:1px solid var(--line);
-    border-radius:var(--radius); padding:26px;
-  }
-  .card h3{font-size:1.15rem; margin-bottom:.5em;}
-  .card p{margin-bottom:0; font-size:.96rem; color:var(--ink-soft);}
-
-  /* Realisations gallery */
-  .gallery{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-    gap:20px; margin-top:32px;
-  }
-  .gallery figure{
-    margin:0; background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    overflow:hidden;
-  }
-  .gallery .art{
-    aspect-ratio:4/3; display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(135deg,var(--green) 0%, var(--green-deep) 100%);
-  }
-  .gallery .art svg{width:46%; height:46%;}
-  .gallery figcaption{padding:14px 16px; font-weight:600; font-size:.92rem; color:var(--green-deep);}
-  .gallery-note{
-    margin-top:18px; font-size:.88rem; color:var(--ink-soft); font-style:italic;
-  }
-
-  /* Governance */
-  .team-grid{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-    gap:18px; margin-top:32px;
-  }
-  .team-card{
-    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    padding:20px;
-  }
-  .team-card .name{font-weight:700; color:var(--green-deep);}
-  .team-card .role{color:var(--ink-soft); font-size:.9rem;}
-
-  /* Don section */
-  .don{
-    background:var(--green-deep); color:#F5EFDD;
-  }
-  .don h2{color:#fff;}
-  .don p{color:#D9E4DB;}
-  .don-grid{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-    gap:20px; margin-top:32px;
-  }
-  .don-card{
-    background:rgba(255,255,255,0.06);
-    border:1px solid rgba(255,255,255,0.18);
-    border-radius:var(--radius); padding:24px;
-  }
-  .don-card .label{color:var(--gold-light); font-weight:700; font-size:.85rem; margin-bottom:6px; display:block;}
-  .don-card .value{font-family:'Fraunces',serif; font-size:1.3rem; font-weight:600; color:#fff; word-break:break-word;}
-
-  /* Contact */
-  .contact-grid{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:20px; margin-top:32px;
-  }
-  .contact-card{
-    background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px;
-  }
-  .contact-card .label{font-weight:700; color:var(--ink-soft); font-size:.85rem; margin-bottom:6px; display:block;}
-  .contact-card a{font-weight:700; color:var(--green-deep); text-decoration:none; font-size:1.05rem;}
-
-  footer{
-    padding:32px 24px; text-align:center; color:var(--ink-soft); font-size:.88rem;
-    border-top:1px solid var(--line);
-  }
-
-  /* Éditions de la Musabaqa */
-  .art{position:relative}
-  .art .yr{position:absolute;font-family:'Fraunces',serif;font-size:2.4rem;color:var(--gold-light);z-index:0}
-  .art img{position:relative;z-index:1}
-  .ed{display:block;font-family:'Fraunces',serif;font-size:1.2rem;color:var(--green-deep)}
-  .ed-note{display:block;font-weight:400;font-size:.9rem;color:var(--ink-soft);margin-top:4px}
-  .next-ed{margin-top:36px;background:var(--green-deep);color:#fff;border-radius:var(--radius);padding:26px 24px}
-  .next-ed h3{color:var(--gold-light);margin-bottom:8px}
-  .next-ed p{margin:0 0 16px;color:#fff}
-
-  .ev-title{margin:2em 0 .8em; font-size:1.15rem;}
-  .ev-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px;}
-  .ev-card{display:block; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:var(--radius); padding:18px 20px; text-decoration:none; color:var(--ink); transition:box-shadow .2s, transform .2s;}
-  .ev-card:hover{box-shadow:0 8px 22px rgba(18,51,40,.15); transform:translateY(-2px);}
-  .ev-card strong{display:block; font-size:1.05rem; color:var(--green);}
-  .ev-card span{display:block; font-size:.92rem; color:var(--ink-soft); margin-top:4px;}
+:root{--g:#17703f;--gd:#0f4f2c;--bg:#fff;--s:#f1f6f2;--t:#1c2b22;--m:#55665c;--l:#d3e0d7;--au:#8a6a12;--gold:#c8962b}
+@media(prefers-color-scheme:dark){:root{--bg:#101a14;--s:#16231b;--t:#e8f0ea;--m:#a3b5aa;--l:#27382d;--g:#4cb97c;--au:#d4aa3a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;font:16px/1.65 system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--t)}
+a{color:var(--g)}
+header{position:sticky;top:0;z-index:5;background:#0f4f2c;color:#fff;padding-top:env(safe-area-inset-top,0)}
+.top{display:flex;align-items:center;gap:.6rem;padding:.5rem 1rem}
+.top img{width:34px;height:34px;border-radius:50%;background:#fff}
+.top b{flex:1}
+select{font:inherit;padding:.3rem .5rem;border-radius:8px;border:0}
+nav{display:flex;gap:1.2rem;overflow-x:auto;padding:0 1rem .55rem;scrollbar-width:none}
+nav a{color:#fff;text-decoration:none;white-space:nowrap;font-size:.92rem}
+a:focus-visible,select:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}
+.hero{background:linear-gradient(rgba(15,79,44,.86),rgba(15,60,40,.93)),url("m2026-recitation-2.jpg") center 35%/cover #0f4f2c;color:#fff;padding:3.6rem 1rem 3.8rem;border-bottom:6px solid var(--au)}
+.hero>div{max-width:760px;margin:auto}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+h1{font-size:clamp(1.9rem,7vw,3rem);margin:0 0 .8rem}
+.hero p{margin:0 0 1.5rem;max-width:32rem;font-size:1.1rem}
+.btn{display:inline-block;padding:.65rem 1.25rem;border-radius:8px;background:#fff;color:#0f4f2c;text-decoration:none;font-weight:700;margin:.2rem .4rem .2rem 0}
+.btn.o{background:none;color:#fff;border:2px solid #fff}
+.btn.d{background:var(--g);color:#fff}
+.btn.od{background:none;color:var(--g);border:2px solid var(--g)}
+.w{max-width:900px;margin:auto;padding:2.6rem 1rem}
+.alt{background:var(--s)}
+h2{color:var(--g);font-size:1.7rem;margin:0 0 .8rem}
+.vb{background:var(--s);text-align:center;padding:1.8rem 1rem;border-bottom:1px solid var(--l)}
+.vb .ar{font:400 clamp(1.7rem,6vw,2.6rem)/1.8 "Amiri","Traditional Arabic","Scheherazade New",serif;color:var(--g);margin:0}
+.vb .q{font:600 1.15rem/1.5 Georgia,serif;margin:.2rem 0}
+.vb small{color:var(--m)}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9rem;margin:1.4rem 0 0}
+.kf div{background:var(--s);border-left:4px solid var(--gold);padding:.9rem 1rem}
+.kf b{display:block;font:700 2rem/1 Georgia,serif;color:var(--g)}
+.kf span{font-size:.9rem;color:var(--m)}
+.act{display:flex;flex-wrap:wrap;gap:.6rem}
+.act span{border:1px solid var(--l);background:var(--bg);padding:.45rem .9rem;border-radius:999px}
+.eds{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:1.2rem 0}
+.ed a{color:inherit;text-decoration:none;display:block}
+.ed img{width:100%;height:170px;object-fit:cover;display:block;border-radius:6px}
+.ed b{display:block;margin-top:.5rem;font-size:1.1rem;color:var(--g)}
+.ed small,.ev small{color:var(--m)}
+.cd{display:inline-block;background:var(--gd);color:#fff;padding:.4rem .9rem;border-radius:999px;font-weight:600;margin:0 0 .8rem}
+.ev{list-style:none;padding:0;margin:0 0 1rem}
+.ev li{padding:.6rem 0;border-bottom:1px solid var(--l)}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin:1.2rem 0}
+.pl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;background:#fff;border:1px solid var(--l);border-radius:10px;padding:1rem;text-align:center;text-decoration:none;color:#1c2b22;font-weight:600;font-size:.92rem;min-height:150px}
+.pl img{max-width:100%;max-height:84px;object-fit:contain}
+a.pl:hover{box-shadow:0 6px 18px rgba(15,79,44,.18)}
+.soc{margin-top:.6rem}
+.soc a{margin-right:.9rem}
+footer{text-align:center;padding:1.5rem;color:var(--m);font-size:.85rem}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="nav-inner">
-    <a href="#" class="brand">
-      <img src="logo-alkhair.png" alt="Logo AL KHAIR RDC" class="brand-mark">
-      AL KHAIR RDC
-    </a>
-    <input type="checkbox" id="nav-toggle">
-    <label class="burger" for="nav-toggle" aria-label="Ouvrir le menu">
-      <span></span><span></span><span></span>
-    </label>
-    <nav>
-      <ul>
-        <li><a href="#apropos">À propos</a></li>
-        <li><a href="#activites">Activités</a></li>
-        <li><a href="#realisations">Réalisations</a></li>
-        <li><a href="#competitions">Compétitions</a></li>
-        <li><a href="#seminaires">Séminaires</a></li>
-        <li><a href="#gouvernance">Gouvernance</a></li>
-        <li><a href="#musabaqa">Musabaqa</a></li>
-        <li><a href="evenements.html">Événements</a></li>
-        <li><a href="#don">Faire un don</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
+<div class="top"><img src="logo-alkhair.png" alt=""><b>AL KHAIR RDC</b>
+<select id="lg" aria-label="Language"><option value="fr">Français</option><option value="sw">Kiswahili</option><option value="en">English</option><option value="ar">العربية</option></select></div>
+<nav><a href="#about" data-i="nAbout">À propos</a><a href="#act" data-i="nAct">Activités</a><a href="#mus" data-i="nMus">Musabaqa</a><a href="#ev" data-i="nEv">Événements</a><a href="#partners" data-i="nPart">Partenaires</a><a href="#give" data-i="nGive">Faire un don</a><a href="#contact" data-i="nContact">Contact</a></nav>
 </header>
-
-<section class="hero">
-  <div class="wrap">
-    <h1>Servir, éduquer et rassembler la communauté</h1>
-    <p>AL KHAIR RDC est une organisation qui met la solidarité et le savoir au service de la communauté, à travers des actions caritatives, des compétitions coraniques et des séminaires d'enseignement.</p>
-    <div class="hero-ctas">
-      <a href="#contact" class="btn btn-primary">Nous contacter</a>
-      <a href="#activites" class="btn btn-outline">Découvrir nos actions</a>
-    </div>
-  </div>
-</section>
-
-<section id="apropos">
-  <div class="wrap">
-    <span class="eyebrow">À propos</span>
-    <h2>Notre vision et notre mission</h2>
-    <p>AL KHAIR GROUPE (« AL KHAIR RDC ») est une association sans but lucratif, à vocation humanitaire, sociale et communautaire, fondée à Goma en 2018. Nous aspirons à une société congolaise inclusive, pacifique et résiliente, où chaque personne — en particulier les enfants, les jeunes et les femmes — peut vivre dans la dignité et participer pleinement au développement de sa communauté.</p>
-    <p>Notre mission : offrir un accompagnement global et durable aux personnes vulnérables, renforcer leurs capacités, promouvoir leur autonomie et contribuer à la paix et à la cohésion sociale.</p>
-    <ul class="mission-list">
-      <li>Protection de l'enfance et protection communautaire</li>
-      <li>Éducation, formation et renforcement des capacités</li>
-      <li>Santé communautaire, eau, hygiène et assainissement</li>
-      <li>Autonomisation des femmes et des jeunes</li>
-      <li>Paix, cohésion sociale et prévention des conflits</li>
-      <li>Assistance humanitaire et réponse aux urgences</li>
-    </ul>
-  </div>
-</section>
-
-<section id="activites" class="alt">
-  <div class="wrap">
-    <span class="eyebrow">Activités caritatives</span>
-    <h2>Ce que nous faisons pour la communauté</h2>
-    <p>Nos actions caritatives visent à soulager les besoins urgents tout en construisant des solutions durables.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Distribution alimentaire</h3>
-        <p>Des vivres remis régulièrement aux familles en difficulté, en particulier pendant le Ramadan et les périodes de fête.</p>
-      </div>
-      <div class="card">
-        <h3>Soutien aux orphelins</h3>
-        <p>Un accompagnement matériel et éducatif pour les enfants orphelins de notre communauté.</p>
-      </div>
-      <div class="card">
-        <h3>Aide médicale</h3>
-        <p>Une contribution aux frais de santé des familles qui n'ont pas accès aux soins de base.</p>
-      </div>
-      <div class="card">
-        <h3>Fournitures scolaires</h3>
-        <p>La remise de kits scolaires aux enfants à chaque rentrée pour alléger la charge des parents.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="realisations">
-  <div class="wrap">
-    <span class="eyebrow">Nos réalisations</span>
-    <h2>Des actions concrètes sur le terrain</h2>
-    <p>Un aperçu de nos réalisations récentes auprès des familles et des enfants de Goma.</p>
-    <div class="gallery">
-      <figure>
-        <div class="art"><img src="musabaqa-recitation-scene.jpg" alt="Récitation lors du concours coranique" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
-        <figcaption>Récitation lors du concours coranique</figcaption>
-      </figure>
-      <figure>
-        <div class="art"><img src="musabaqa-public.jpg" alt="Public réuni pour la compétition" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
-        <figcaption>Le public réuni pour la compétition</figcaption>
-      </figure>
-      <figure>
-        <div class="art"><img src="musabaqa-trophee-groupe.jpg" alt="Lauréats de la première Musabaqa" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
-        <figcaption>Lauréats de la première Musabaqa</figcaption>
-      </figure>
-      <figure>
-        <div class="art"><img src="musabaqa-remise-medaille.jpg" alt="Remise de médaille à un lauréat" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
-        <figcaption>Remise de médaille à un lauréat</figcaption>
-      </figure>
-      <figure>
-        <div class="art"><img src="musabaqa-laureats.jpg" alt="Lauréats de la deuxième édition" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
-        <figcaption>Lauréats de la deuxième édition</figcaption>
-      </figure>
-      <figure>
-        <div class="art"><img src="photo-seminaire.jpg" alt="Séminaire d'enseignement" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
-        <figcaption>Séminaire d'enseignement</figcaption>
-      </figure>
-    </div>
-    <p class="gallery-note">Photos issues de nos concours coraniques (Musabaqa) et de nos séminaires. Vous pourrez en ajouter d'autres plus tard en déposant de nouveaux fichiers dans le dossier « images ».</p>
-  </div>
-</section>
-
-<section id="competitions" class="alt">
-  <div class="wrap">
-    <span class="eyebrow">Compétitions coraniques</span>
-    <h2>Encourager la mémorisation et la récitation</h2>
-    <p>Chaque année, AL KHAIR RDC organise des compétitions de mémorisation et de récitation du Coran, ouvertes aux enfants et aux adultes. Ces rencontres valorisent l'effort des participants et créent un moment fort de partage pour toute la communauté.</p>
-  </div>
-</section>
-
-<section id="seminaires">
-  <div class="wrap">
-    <span class="eyebrow">Séminaires</span>
-    <h2>Apprendre et échanger ensemble</h2>
-    <p>Nous organisons des séminaires réguliers animés par des enseignants qualifiés, abordant des sujets religieux, sociaux et familiaux. Ces rencontres sont ouvertes à tous ceux qui souhaitent approfondir leurs connaissances dans un cadre convivial.</p>
-  </div>
-</section>
-
-<section id="gouvernance" class="alt">
-  <div class="wrap">
-    <span class="eyebrow">Gouvernance</span>
-    <h2>Comment l'association est organisée</h2>
-    <p>AL KHAIR GROUPE est gouvernée par trois organes : l'Assemblée Générale, organe suprême qui fixe les grandes orientations ; le Conseil d'Administration, qui supervise la gouvernance ; et la Coordination, qui assure la gestion opérationnelle au quotidien.</p>
-  </div>
-</section>
-
-<section id="musabaqa">
-  <div class="wrap">
-    <span class="eyebrow">Musabaqa</span>
-    <h2>Nos éditions du concours coranique</h2>
-    <p>Retour en images sur les éditions de notre concours coranique (Musabaqa) : récitation, remise des trophées et rassemblement de la communauté.</p>
-    <div class="gallery">
-      <figure>
-        <div class="art"><span class="yr">2023</span><img src="musabaqa-trophee-groupe.jpg" alt="Musabaqa 2023 : les lauréats autour du trophée" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
-        <figcaption><span class="ed">Musabaqa 2023</span><span class="ed-note">Première édition : les lauréats réunis autour du trophée.</span></figcaption>
-      </figure>
-      <figure>
-        <div class="art"><span class="yr">2024</span><img src="musabaqa-laureats.jpg" alt="Musabaqa 2024 : les lauréats avec leurs médailles" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
-        <figcaption><span class="ed">Musabaqa 2024</span><span class="ed-note">Deuxième édition : les lauréats avec leurs médailles.</span></figcaption>
-      </figure>
-      <figure>
-        <div class="art"><span class="yr">2026</span><img src="musabaqa-2026.jpg" alt="Musabaqa 2026 : remise des trophées" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;"></div>
-        <figcaption><span class="ed">Musabaqa 2026</span><span class="ed-note">Remise des trophées et des récompenses aux lauréats, devant toute la communauté.</span></figcaption>
-      </figure>
-    </div>
-    <h3 class="ev-title">Revivre chaque édition</h3>
-    <div class="ev-grid">
-      <a class="ev-card" href="musabaqa-2023.html"><strong>1re Musabaqa — 2023</strong><span>5 novembre 2023 · 18 élèves, 7 madrasa</span></a>
-      <a class="ev-card" href="musabaqa-2024.html"><strong>2e Musabaqa — 2024</strong><span>7 avril 2024 · 24 élèves, 12 madrasa</span></a>
-      <a class="ev-card" href="musabaqa-2026.html"><strong>3e Musabaqa — 2026</strong><span>15 mars 2026 · 34 hafiz, 11 madrasa</span></a>
-    </div>
-    <p style="margin-top:1.4em"><a class="btn btn-outline" href="evenements.html">Voir tous nos événements</a></p>
-    <div class="next-ed">
-      <h3>Prochaine édition : février 2027</h3>
-      <p>Les madrasas peuvent déjà inscrire leurs élèves (3 élèves maximum par madrasa, avec au moins 5 juzu mémorisés).</p>
-      <a href="don.html" class="btn btn-gold">Inscrire vos élèves</a>
-    </div>
-  </div>
-</section>
-
-<section id="don" class="don">
-  <div class="wrap">
-    <span class="eyebrow" style="background:rgba(232,206,150,0.18); color:var(--gold-light);">Bénévoles &amp; soutien</span>
-    <h2>Faire un don</h2>
-    <p>Votre générosité nous permet de poursuivre nos actions auprès des familles, des orphelins et des enfants de Goma. Chaque contribution compte.</p>
-    <div class="don-grid">
-      <div class="don-card">
-        <span class="label">Mobile Money</span>
-        <span class="value">+243 992 033 526</span>
-      </div>
-      <div class="don-card">
-        <span class="label">Par e-mail</span>
-        <span class="value">Alkhairgrouperdc@gmail.com</span>
-      </div>
-    </div>
-    <div class="hero-ctas" style="margin-top:28px;">
-      <a href="mailto:Alkhairgrouperdc@gmail.com?subject=Don%20%C3%A0%20AL%20KHAIR%20RDC" class="btn btn-gold">Contacter pour un don</a>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="alt">
-  <div class="wrap">
-    <span class="eyebrow">Contact</span>
-    <h2>Nous contacter</h2>
-    <p>Une question, une envie de vous engager à nos côtés ou de nous soutenir ? Contactez-nous.</p>
-    <div class="contact-grid">
-      <div class="contact-card">
-        <span class="label">Téléphone</span>
-        <a href="tel:+243972048949">+243 972 048 949</a>
-      </div>
-      <div class="contact-card">
-        <span class="label">Téléphone</span>
-        <a href="tel:+243976505226">+243 976 505 226</a>
-      </div>
-      <div class="contact-card">
-        <span class="label">Téléphone</span>
-        <a href="tel:+243972089777">+243 972 089 777</a>
-      </div>
-      <div class="contact-card">
-        <span class="label">E-mail</span>
-        <a href="mailto:Alkhairgrouperdc@gmail.com">Alkhairgrouperdc@gmail.com</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  © 2026 AL KHAIR RDC — Goma, République Démocratique du Congo
-</footer>
-
+<main>
+<section class="hero"><div><h1 data-i="h1">Servir, éduquer et rassembler la communauté</h1><p data-i="h2">Association humanitaire, sociale et communautaire fondée à Goma en 2018.</p><a class="btn" href="#give" data-i="bDon">Faire un don</a><a class="btn o" href="#contact" data-i="bContact">Nous contacter</a></div></section>
+<div class="vb"><p class="ar" lang="ar" dir="rtl">فَاسْتَبِقُوا الْخَيْرَاتِ</p><p class="q" data-i="vq">« Concourez donc aux bonnes œuvres. »</p><small data-i="vs">Sourate Al-Baqara (2), verset 148 (traduction du sens)</small></div>
+<section id="about"><div class="w"><h2 data-i="nAbout">À propos</h2><p data-i="ab">Nous voulons une société congolaise inclusive, pacifique et résiliente, où chacun, surtout les enfants, les jeunes et les femmes, vit dans la dignité. Notre mission : accompagner durablement les personnes vulnérables, renforcer leurs capacités et contribuer à la paix et à la cohésion sociale.</p><p><small data-i="gv">Gouvernance : Assemblée Générale, Conseil d'Administration et Coordination.</small></p>
+<div class="kf"><div><b>2018</b><span data-i="kl1">fondée à Goma</span></div><div><b>3</b><span data-i="kl2">éditions de la Musabaqa</span></div><div><b>34</b><span data-i="kl3">hafiz en 2026 (18 en 2023)</span></div><div><b>11</b><span data-i="kl4">madrasa représentées en 2026</span></div></div></div></section>
+<section id="act" class="alt"><div class="w"><h2 data-i="nAct">Activités</h2><div class="act"><span data-i="a1">Distribution alimentaire</span><span data-i="a2">Soutien aux orphelins</span><span data-i="a3">Aide médicale</span><span data-i="a4">Fournitures scolaires</span><span data-i="a5">Séminaires d'enseignement</span></div></div></section>
+<section id="mus"><div class="w"><h2 data-i="nMus">Musabaqa</h2><p data-i="mp">Chaque année, des élèves des madrasa de Goma récitent le Coran devant un jury et toute la communauté.</p><div class="eds" id="eds"><div class="ed"><a href="musabaqa-2023.html"><img loading="lazy" src="m2023-vainqueur-trophee.jpg" alt="1re Musabaqa"><b>1re Musabaqa</b>5 novembre 2023<br><small>18 participants · 7 madrasa</small></a></div><div class="ed"><a href="musabaqa-2024.html"><img loading="lazy" src="m2024-recitation-trophee.jpg" alt="2e Musabaqa"><b>2e Musabaqa</b>7 avril 2024<br><small>24 participants · 12 madrasa</small></a></div><div class="ed"><a href="musabaqa-2026.html"><img loading="lazy" src="m2026-remise-trophee.jpg" alt="3e Musabaqa"><b>3e Musabaqa</b>15 mars 2026<br><small>34 participants · 11 madrasa</small></a></div></div><p class="cd" id="cd" hidden></p><p><b data-i="nx">Prochaine édition : février 2027. Les madrasa peuvent inscrire leurs élèves (3 maximum par madrasa, avec au moins 5 juzu mémorisés).</b></p><a class="btn d" href="don.html#inscription" data-i="rg">Inscrire vos élèves</a></div></section>
+<section id="ev" class="alt"><div class="w"><h2 data-i="nEv">Événements</h2><ul class="ev" id="evl"><li><b>Prochaine Musabaqa — février 2027</b><br><small>Les madrasa peuvent inscrire leurs élèves.</small></li></ul><a href="evenements.html" data-i="all">Tous les événements</a></div></section>
+<section id="partners"><div class="w"><h2 data-i="nPart">Partenaires</h2><p data-i="pp">Quatre partenaires ont rendu possible la 3e Musabaqa. Merci pour leur confiance et leur engagement. Votre organisation peut les rejoindre : chaque partenaire est présenté sur notre site et sur l'affiche officielle de l'événement.</p><div class="pg"><a class="pl" href="http://fondationdk.org" target="_blank" rel="noopener"><img loading="lazy" src="partenaire-dido-kayembe.png" alt="Logo Fondation Dido Kayembe"><span>Fondation Dido Kayembe</span></a><a class="pl" href="https://fondationraja-rdc.org" target="_blank" rel="noopener"><img loading="lazy" src="partenaire-raja.png" alt="Logo Fondation Raja"><span>Fondation Raja</span></a><div class="pl"><img loading="lazy" src="partenaire-al-ihsaan.png" alt="Logo Al-Ihsaan Groupe"><span>Al-Ihsaan Groupe</span></div><div class="pl"><img loading="lazy" src="partenaire-aki-petrole.png" alt="Logo AKI Pétrole"><span>AKI Pétrole</span></div></div><p><a href="musabaqa-2026.html#partenaires" data-i="pMore">Partenaires de la 3e édition</a></p><p><a class="btn d" href="mailto:Alkhairgrouperdc@gmail.com?subject=Partenariat%20Musabaqa" data-i="bPart">Devenir partenaire</a><a class="btn od" href="dossier-partenariat-musabaqa.pdf" data-i="bPdf">Télécharger le dossier de partenariat</a></p></div></section>
+<section id="give" class="alt"><div class="w"><h2 data-i="nGive">Faire un don</h2><p data-i="gp">Votre don nous permet de continuer à aider les familles, les orphelins et les enfants de Goma.</p><p><b>Mobile Money (Airtel)</b> +243 992 033 526<br><b>E-mail</b> <a href="mailto:Alkhairgrouperdc@gmail.com">Alkhairgrouperdc@gmail.com</a></p><a class="btn d" href="don.html" data-i="bDon">Faire un don</a></div></section>
+<section id="contact"><div class="w"><h2 data-i="nContact">Contact</h2><p>Goma, Kalisimbi, Katoyi — RDC</p><p><a href="tel:+243972048949">+243 972 048 949</a> · <a href="tel:+243976505226">+243 976 505 226</a> · <a href="tel:+243972089777">+243 972 089 777</a><br><a href="https://wa.me/243972048949">WhatsApp</a> · <a href="mailto:Alkhairgrouperdc@gmail.com">E-mail</a></p><p class="soc" id="soc"></p></div></section>
+</main>
+<footer>© 2026 AL KHAIR RDC — Goma, RDC</footer>
+<script>
+var T={"fr": {"nAbout": "À propos", "nAct": "Activités", "nMus": "Musabaqa", "nEv": "Événements", "nPart": "Partenaires", "nGive": "Faire un don", "nContact": "Contact", "h1": "Servir, éduquer et rassembler la communauté", "h2": "Association humanitaire, sociale et communautaire fondée à Goma en 2018.", "bDon": "Faire un don", "bContact": "Nous contacter", "vq": "« Concourez donc aux bonnes œuvres. »", "vs": "Sourate Al-Baqara (2), verset 148 (traduction du sens)", "ab": "Nous voulons une société congolaise inclusive, pacifique et résiliente, où chacun, surtout les enfants, les jeunes et les femmes, vit dans la dignité. Notre mission : accompagner durablement les personnes vulnérables, renforcer leurs capacités et contribuer à la paix et à la cohésion sociale.", "gv": "Gouvernance : Assemblée Générale, Conseil d'Administration et Coordination.", "kl1": "fondée à Goma", "kl2": "éditions de la Musabaqa", "kl3": "hafiz en 2026 (18 en 2023)", "kl4": "madrasa représentées en 2026", "a1": "Distribution alimentaire", "a2": "Soutien aux orphelins", "a3": "Aide médicale", "a4": "Fournitures scolaires", "a5": "Séminaires d'enseignement", "mp": "Chaque année, des élèves des madrasa de Goma récitent le Coran devant un jury et toute la communauté.", "pt": "participants", "md": "madrasa", "nx": "Prochaine édition : février 2027. Les madrasa peuvent inscrire leurs élèves (3 maximum par madrasa, avec au moins 5 juzu mémorisés).", "rg": "Inscrire vos élèves", "cd": "Plus que {n} jours avant la prochaine Musabaqa", "evDef": "Prochaine Musabaqa — février 2027", "evDefSub": "Les madrasa peuvent inscrire leurs élèves.", "all": "Tous les événements", "pp": "Quatre partenaires ont rendu possible la 3e Musabaqa. Merci pour leur confiance et leur engagement. Votre organisation peut les rejoindre : chaque partenaire est présenté sur notre site et sur l'affiche officielle de l'événement.", "pMore": "Partenaires de la 3e édition", "bPart": "Devenir partenaire", "bPdf": "Télécharger le dossier de partenariat", "gp": "Votre don nous permet de continuer à aider les familles, les orphelins et les enfants de Goma."}, "sw": {"nAbout": "Kuhusu sisi", "nAct": "Shughuli", "nMus": "Musabaqa", "nEv": "Matukio", "nPart": "Washirika", "nGive": "Changia", "nContact": "Mawasiliano", "h1": "Kuhudumia, kuelimisha na kuunganisha jamii", "h2": "Shirika la kibinadamu na la kijamii lililoanzishwa Goma mwaka 2018.", "bDon": "Changia", "bContact": "Wasiliana nasi", "vq": "Basi shindaneni katika mambo ya kheri.", "vs": "Surat Al-Baqarah (2), aya ya 148 (tafsiri ya maana)", "ab": "Tunatamani jamii ya Kongo yenye ujumuishi, amani na uthabiti, ambapo kila mtu, hasa watoto, vijana na wanawake, anaishi kwa heshima. Dhamira yetu: kusaidia kwa muda mrefu watu walio katika mazingira magumu, kuimarisha uwezo wao na kuchangia amani na mshikamano wa kijamii.", "gv": "Uongozi: Mkutano Mkuu, Baraza la Utawala na Uratibu.", "kl1": "ilianzishwa Goma", "kl2": "matoleo ya Musabaqa", "kl3": "mahafidh mwaka 2026 (18 mwaka 2023)", "kl4": "madrasa zilizoshiriki mwaka 2026", "a1": "Ugawaji wa chakula", "a2": "Msaada kwa yatima", "a3": "Msaada wa matibabu", "a4": "Vifaa vya shule", "a5": "Semina za elimu", "mp": "Kila mwaka, wanafunzi wa madrasa za Goma husoma Qur'ani mbele ya majaji na jamii nzima.", "pt": "washiriki", "md": "madrasa", "nx": "Toleo lijalo: Februari 2027. Madrasa zinaweza kusajili wanafunzi (wasiozidi 3 kwa kila madrasa, waliohifadhi angalau juzuu 5).", "rg": "Sajili wanafunzi", "cd": "Siku {n} zimebaki kabla ya Musabaqa ijayo", "evDef": "Musabaqa ijayo — Februari 2027", "evDefSub": "Madrasa zinaweza kusajili wanafunzi wao.", "all": "Matukio yote", "pp": "Washirika wanne waliwezesha Musabaqa ya 3. Tunawashukuru kwa imani na ushiriki wao. Taasisi yako inaweza kujiunga nao: kila mshirika anatambulishwa kwenye tovuti yetu na kwenye bango rasmi la tukio.", "pMore": "Washirika wa toleo la 3", "bPart": "Kuwa mshirika", "bPdf": "Pakua faili ya ushirikiano", "gp": "Mchango wako unatuwezesha kuendelea kusaidia familia, yatima na watoto wa Goma."}, "en": {"nAbout": "About", "nAct": "Activities", "nMus": "Musabaqa", "nEv": "Events", "nPart": "Partners", "nGive": "Donate", "nContact": "Contact", "h1": "Serving, educating and bringing the community together", "h2": "A humanitarian, social and community association founded in Goma in 2018.", "bDon": "Donate", "bContact": "Contact us", "vq": "So compete in doing good deeds.", "vs": "Surah Al-Baqarah (2), verse 148 (meaning)", "ab": "We aim for an inclusive, peaceful and resilient Congolese society where everyone, especially children, young people and women, can live with dignity. Our mission: to provide lasting support to vulnerable people, strengthen their skills and contribute to peace and social cohesion.", "gv": "Governance: General Assembly, Board of Directors and Coordination.", "kl1": "founded in Goma", "kl2": "editions of the Musabaqa", "kl3": "huffaz in 2026 (18 in 2023)", "kl4": "madrasas taking part in 2026", "a1": "Food distribution", "a2": "Support for orphans", "a3": "Medical aid", "a4": "School supplies", "a5": "Teaching seminars", "mp": "Every year, students from Goma's madrasas recite the Quran before a jury and the whole community.", "pt": "participants", "md": "madrasas", "nx": "Next edition: February 2027. Madrasas can register their students (up to 3 per madrasa, each with at least 5 juz memorized).", "rg": "Register your students", "cd": "Only {n} days until the next Musabaqa", "evDef": "Next Musabaqa — February 2027", "evDefSub": "Madrasas can register their students.", "all": "All events", "pp": "Four partners made the 3rd Musabaqa possible. Thank you for your trust and commitment. Your organisation can join them: every partner is presented on our website and on the official event poster.", "pMore": "Partners of the 3rd edition", "bPart": "Become a partner", "bPdf": "Download the partnership brochure", "gp": "Your gift lets us keep helping families, orphans and children in Goma."}, "ar": {"nAbout": "من نحن", "nAct": "أنشطتنا", "nMus": "المسابقة", "nEv": "الفعاليات", "nPart": "شركاؤنا", "nGive": "تبرّع", "nContact": "اتصل بنا", "h1": "نخدم المجتمع ونعلّمه ونجمع شمله", "h2": "جمعية إنسانية واجتماعية ومجتمعية تأسست في غوما عام 2018.", "bDon": "تبرّع", "bContact": "اتصل بنا", "vq": "تسابقوا في فعل الخيرات.", "vs": "سورة البقرة، الآية 148", "ab": "نطمح إلى مجتمع كونغولي شامل ومسالم وقادر على الصمود، يعيش فيه كل فرد، ولا سيما الأطفال والشباب والنساء، بكرامة. رسالتنا: مرافقة الفئات الهشة بشكل مستدام، وتعزيز قدراتها، والإسهام في السلام والتماسك الاجتماعي.", "gv": "الحوكمة: الجمعية العامة، مجلس الإدارة، والتنسيق.", "kl1": "تأسست في غوما", "kl2": "نسخ من المسابقة", "kl3": "حافظًا في 2026 (18 في 2023)", "kl4": "مدرسة قرآنية مشاركة في 2026", "a1": "توزيع المواد الغذائية", "a2": "كفالة الأيتام", "a3": "المساعدة الطبية", "a4": "اللوازم المدرسية", "a5": "الندوات التعليمية", "mp": "في كل عام يتلو طلاب مدارس غوما القرآن الكريم أمام لجنة التحكيم والمجتمع بأسره.", "pt": "مشاركًا", "md": "مدرسة قرآنية", "nx": "النسخة القادمة: فبراير 2027. يمكن للمدارس تسجيل طلابها (3 طلاب كحد أقصى لكل مدرسة، بحفظ 5 أجزاء على الأقل).", "rg": "سجّل طلابك", "cd": "بقي {n} يومًا على المسابقة القادمة", "evDef": "المسابقة القادمة — فبراير 2027", "evDefSub": "يمكن للمدارس تسجيل طلابها.", "all": "كل الفعاليات", "pp": "أربعة شركاء جعلوا المسابقة الثالثة ممكنة، ونشكرهم على ثقتهم والتزامهم. يمكن لمؤسستكم الانضمام إليهم: يُعرَّف بكل شريك على موقعنا وعلى الملصق الرسمي للفعالية.", "pMore": "شركاء النسخة الثالثة", "bPart": "كن شريكًا", "bPdf": "حمّل ملف الشراكة", "gp": "تبرعكم يمكّننا من مواصلة دعم الأسر والأيتام وأطفال غوما."}};
+/* Éditions : date, participants, madrasa, page, photo */
+var E=[["2023-11-05", 18, 7, "musabaqa-2023.html", "m2023-vainqueur-trophee.jpg"], ["2024-04-07", 24, 12, "musabaqa-2024.html", "m2024-recitation-trophee.jpg"], ["2026-03-15", 34, 11, "musabaqa-2026.html", "m2026-remise-trophee.jpg"]];
+/* RÉGLAGES À REMPLIR PLUS TARD
+   SHEET  : lien CSV du Google Sheet publié (événements affichés dans « Événements »)
+   NEXT   : date de la prochaine Musabaqa au format AAAA-MM-JJ (affiche le compte à rebours)
+   SOCIAL : liens de vos pages (laissez "" pour ne rien afficher) */
+var SHEET="";
+var NEXT="";
+var SOCIAL={Instagram:"",Facebook:"",YouTube:"",TikTok:""};
+var L="fr",rows=[];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fd(d){try{return new Date(d+"T12:00:00").toLocaleDateString(L,{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}}
+function ed(n){
+ if(L=="fr")return n+(n==1?"re":"e")+" Musabaqa";
+ if(L=="sw")return "Musabaqa ya "+n;
+ if(L=="ar")return "المسابقة "+(["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة"][n-1]||n);
+ var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])+" Musabaqa"}
+function csv(t){var r=[],c=[],f="",q=0,i,h;for(i=0;i<t.length;i++){h=t[i];if(q){if(h=='"'){if(t[i+1]=='"'){f+='"';i++}else q=0}else f+=h}else if(h=='"')q=1;else if(h==","){c.push(f);f=""}else if(h=="\n"||h=="\r"){if(h=="\r"&&t[i+1]=="\n")i++;c.push(f);r.push(c);c=[];f=""}else f+=h}if(f||c.length){c.push(f);r.push(c)}return r}
+function render(){
+ var t=T[L],h=document.documentElement;h.lang=L;h.dir=L=="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t[e.dataset.i]});
+ document.title="AL KHAIR RDC — "+t.h1;
+ document.getElementById("eds").innerHTML=E.map(function(e,i){return '<div class="ed"><a href="'+e[3]+'"><img loading="lazy" src="'+e[4]+'" alt="'+ed(i+1)+'"><b>'+ed(i+1)+'</b>'+fd(e[0])+'<br><small>'+e[1]+" "+t.pt+" · "+e[2]+" "+t.md+"</small></a></div>"}).join("");
+ var k={fr:1,sw:2,en:3,ar:4}[L];
+ document.getElementById("evl").innerHTML=rows.length?rows.map(function(r){var x=esc(r[k]||r[1]),u=/^https?:\/\//.test(r[5]||"")?esc(r[5]):"";return "<li><small>"+fd(r[0])+"</small><br>"+(u?'<a href="'+u+'">'+x+"</a>":x)+"</li>"}).join(""):"<li><b>"+t.evDef+"</b><br><small>"+t.evDefSub+"</small></li>";
+ var cd=document.getElementById("cd"),n=NEXT?Math.ceil((new Date(NEXT+"T00:00:00")-new Date())/864e5):0;
+ if(n>0){cd.textContent=t.cd.replace("{n}",n);cd.hidden=false}else cd.hidden=true;
+ var so=document.getElementById("soc"),sh="";
+ for(var s in SOCIAL){if(/^https?:\/\//.test(SOCIAL[s]))sh+='<a href="'+esc(SOCIAL[s])+'" target="_blank" rel="noopener">'+s+"</a>"}
+ so.innerHTML=sh}
+function load(){if(!SHEET)return;fetch(SHEET).then(function(r){return r.text()}).then(function(x){rows=csv(x).slice(1).filter(function(r){return /^\d{4}-\d\d-\d\d$/.test(r[0])}).sort(function(a,b){return a[0]<b[0]?1:-1}).slice(0,8);render()}).catch(function(){})}
+var lg=document.getElementById("lg");
+try{L=localStorage.getItem("lg")}catch(e){}
+if(!T[L])L=(navigator.language||"fr").slice(0,2);
+if(!T[L])L="fr";
+lg.value=L;
+lg.onchange=function(){L=lg.value;try{localStorage.setItem("lg",L)}catch(e){}render()};
+render();load();
+</script>
 </body>
 </html>

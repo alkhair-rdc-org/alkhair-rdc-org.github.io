@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /membres.html
+Sitemap: https://alkhair-rdc-org.github.io/sitemap.xml
