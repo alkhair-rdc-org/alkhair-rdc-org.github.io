@@ -26,7 +26,7 @@ nav button{flex:1;background:none;border:0;padding:8px 2px;color:var(--mut);font
 <div class="hero"><img src="logo-alkhair.png" alt="AL KHAIR RDC"><h1>AL KHAIR RDC</h1><div class="mut">Éduquer · Soutenir · Développer</div></div>
 
 <section class="sec on" id="s-home">
-<div class="ban"><div style="opacity:.85;font-size:13px">Bientôt</div><h2 style="margin:2px 0 6px">Musabaqa 2027</h2>Concours coranique prévu en février 2027. Les madrasas peuvent déjà inscrire leurs élèves.<button class="btn" style="background:#fff;color:#0e4d2a" data-t="mus">S’inscrire</button></div>
+<div class="ban"><div style="opacity:.85;font-size:13px">Bientôt</div><h2 style="margin:2px 0 6px">Musabaqa 2027</h2>Concours coranique prévu en février 2027. Inscriptions jusqu’au 28 décembre 2026 ; éliminatoires le 3 janvier 2027.<button class="btn" style="background:#fff;color:#0e4d2a" data-t="mus">S’inscrire</button></div>
 <div id="gal"></div><div class="card go" data-t="don"><h2>💚 Faire un don</h2><div class="mut">Soutenez nos actions auprès de la communauté.</div></div>
 <div class="card go" data-t="avis"><h2>💬 Donner un avis</h2><div class="mut">Vos conseils et suggestions nous font avancer.</div></div>
 <div class="card go" data-t="ct"><h2>📞 Nous contacter</h2><div class="mut">WhatsApp, e-mail et site officiel.</div></div>
@@ -41,7 +41,7 @@ nav button{flex:1;background:none;border:0;padding:8px 2px;color:var(--mut);font
 <button class="btn" data-a="give">J’ai effectué mon don</button><div class="ok" id="dok"></div><div class="er" id="der"></div></div></section>
 
 <section class="sec" id="s-mus"><div id="resb"></div><div class="card"><h2>🏆 Musabaqa 2027 — Inscription</h2>
-<div class="mut">Prévue en février 2027. Maximum 3 élèves par madrasa, chacun avec au moins 5 juzu mémorisés.</div>
+<div class="mut">Prévue en février 2027. Inscriptions jusqu’au 28 décembre 2026, éliminatoires le 3 janvier 2027. Maximum 3 élèves par madrasa, chacun avec au moins 5 juzu mémorisés.</div>
 <label>Nom de la madrasa</label><input id="mm1"><label>Nom de l’enseignant</label><input id="mt"><label>Téléphone de l’enseignant (facultatif)</label><input id="mp" inputmode="tel">
 <label>Nombre d’élèves (3 maximum)</label><select id="mn"><option>1</option><option>2</option><option>3</option></select><div id="sl"></div>
 <input class="hp" id="hp" tabindex="-1" autocomplete="off">
@@ -98,4 +98,5 @@ async function load(){
 A.zoom=async b=>{const z=$("zm"),i=$("zi");i.src=b.querySelector("img").src;z.classList.add("on");try{const s=await getDoc(doc(db,"galerie_img",b.dataset.id));if(s.exists()&&String(s.data().img).startsWith("data:image/"))i.src=s.data().img}catch(e){}};A.zclose=()=>$("zm").classList.remove("on");
 load();
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&A[b.dataset.a]){A[b.dataset.a](b);return}const t=e.target.closest("[data-t]");if(t)show(t.dataset.t)});
+(function(){var m={inscription:"mus",mus:"mus",don:"don",avis:"avis",contact:"ct"},h=(location.hash||"").slice(1);if(m[h])show(m[h])})();
 </script></body></html>
