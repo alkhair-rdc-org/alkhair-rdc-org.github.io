@@ -3,6 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b5e3f">
+<link rel="canonical" href="https://alkhair-rdc-org.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AL KHAIR RDC — Servir, éduquer et rassembler la communauté">
+<meta property="og:description" content="Association humanitaire, sociale et communautaire fondée à Goma en 2018. Découvrez la Musabaqa, concours coranique.">
+<meta property="og:url" content="https://alkhair-rdc-org.github.io/">
+<meta property="og:image" content="https://alkhair-rdc-org.github.io/logo-alkhair.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest-public.json">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NGO", "name": "AL KHAIR RDC", "url": "https://alkhair-rdc-org.github.io/", "logo": "https://alkhair-rdc-org.github.io/logo-alkhair.png", "foundingDate": "2018", "description": "Association humanitaire, sociale et communautaire fondée à Goma, en République Démocratique du Congo.", "email": "al.khair.rdc.officiel@gmail.com", "telephone": "+243976505226", "sameAs": ["https://www.instagram.com/alkhair_groupe_goma/", "https://www.facebook.com/share/1Dmg8v3qzz/"], "address": {"@type": "PostalAddress", "streetAddress": "Quartier Katoyi, commune de Karisimbi", "addressLocality": "Goma", "addressRegion": "Nord-Kivu", "addressCountry": "CD"}}</script>
 <title>AL KHAIR RDC — Servir, éduquer et rassembler la communauté</title>
 <meta name="description" content="ALKHAIR GROUPE (AL KHAIR RDC), association sans but lucratif à Goma : actions caritatives, concours coranique Musabaqa et séminaires d'enseignement.">
 <link rel="icon" type="image/png" href="logo-alkhair.png">
@@ -167,6 +177,15 @@
   footer a{color:var(--green-bright); text-decoration:none;}
   .soc{margin-top:.8rem;}
   .soc a,.soc span{margin:0 .45rem; font-weight:600;}
+
+  /* Partenaires : cartes détaillées */
+  .pcg{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:22px;}
+  .pc{background:var(--card); border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:var(--radius); padding:18px; display:flex; flex-direction:column; gap:8px;}
+  .pcl{background:#fff; border-radius:var(--radius); height:96px; display:flex; align-items:center; justify-content:center; padding:8px;}
+  .pcl img{max-height:100%; max-width:100%; object-fit:contain;}
+  .pc h3{margin:6px 0 0;}
+  .pc p{margin:0; font-size:.95rem;}
+  .pc a{margin-top:auto; font-weight:700;}
 </style>
 </head>
 <body>
@@ -269,7 +288,7 @@
         </a>
         <a class="card" href="musabaqa-2027.html" style="text-decoration:none">
           <h3>Musabaqa 2027</h3>
-          <p data-i="mus27p">Prochaine édition (février 2027) — inscriptions ouvertes.</p>
+          <p data-i="mus27p">Prochaine édition (février 2027) — calendrier et inscriptions.</p>
         </a>
       </div>
     </div>
@@ -294,10 +313,16 @@
     <div class="w">
       <h2 data-i="partH2">Nos partenaires</h2>
       <p data-i="partP">Ils soutiennent nos actions et renforcent notre impact sur le terrain.</p>
-      <div class="pg">
-        <div class="pl"><img src="dido-kayembe.png" alt="Fondation Dido Kayembe"><span>Fondation Dido Kayembe</span></div>
-        <div class="pl"><img src="al-ihsaan.png" alt="Al-Ihsaan Groupe"><span>Al-Ihsaan Groupe</span></div>
-        <div class="pl"><img src="aki-petrole.png" alt="AKI Pétrole"><span>AKI Pétrole</span></div>
+      <div class="pcg">
+        <article class="pc"><div class="pcl"><img src="partenaire-dido-kayembe.png" alt="Logo Fondation Dido Kayembe" loading="lazy"></div><h3>Fondation Dido Kayembe</h3><p class="mut" data-i="pdesc1">Fondation pour une société juste et solidaire : aide aux personnes vulnérables, éducation, santé, culture.</p><a href="http://fondationdk.org" target="_blank" rel="noopener" data-i="pVisit">Site officiel ↗</a></article>
+        <article class="pc"><div class="pcl"><img src="partenaire-raja.png" alt="Logo Fondation Raja" loading="lazy"></div><h3>Fondation Raja</h3><p class="mut" data-i="pdesc2">ASBL basée à Goma depuis 2020 : urgences santé, eau, alimentation, soutien aux orphelins.</p><a href="https://fondationraja-rdc.org" target="_blank" rel="noopener" data-i="pVisit">Site officiel ↗</a></article>
+        <article class="pc"><div class="pcl"><img src="partenaire-al-ihsaan.png" alt="Logo Al-Ihsaan Groupe" loading="lazy"></div><h3>Al-Ihsaan Groupe</h3><p class="mut" data-i="pdesc3">Jeunes musulmans pour la bienfaisance, depuis 2023 : assistance aux personnes vulnérables et aux mosquées.</p></article>
+        <article class="pc"><div class="pcl"><img src="partenaire-aki-petrole.png" alt="Logo AKI Pétrole" loading="lazy"></div><h3>AKI Pétrole</h3><p class="mut" data-i="pdesc4">Service et fourniture de carburant à Goma : bons sécurisés, traçabilité, moins de cash.</p></article>
+      </div>
+      <div class="row">
+        <a class="btn gold" href="mailto:al.khair.rdc.officiel@gmail.com?subject=Partenariat%20Musabaqa" data-i="bPart">Devenir partenaire</a>
+        <a class="btn g" href="dossier-partenariat-musabaqa.pdf" data-i="bPdf">Télécharger le dossier de partenariat</a>
+        <a class="btn g" href="musabaqa-2026.html#partenaires" data-i="pMore">Partenaires de la 3e édition</a>
       </div>
     </div>
   </section>
@@ -313,7 +338,7 @@
         </div>
         <div class="don-card">
           <small data-i="giveL2">Par e-mail</small>
-          <strong>Alkhairgrouperdc@gmail.com</strong>
+          <strong>al.khair.rdc.officiel@gmail.com</strong>
         </div>
       </div>
       <div class="row">
@@ -327,13 +352,13 @@
 <footer>
   <p>
     <strong>ALKHAIR GROUPE (AL KHAIR RDC)</strong><br>
-    Goma, commune de Kalisimbi, quartier Katoyi — Nord-Kivu, RDC
+    Goma, commune de Karisimbi, quartier Katoyi — Nord-Kivu, RDC
   </p>
   <p>
-    <a href="tel:+243972048949">+243 972 048 949</a> ·
-    <a href="tel:+243976505226">+243 976 505 226</a> ·
+    <span data-i="tCoord">Coordination</span> : <a href="tel:+243976505226">+243 976 505 226</a> ·
+    <span data-i="tCA">Conseil d'administration</span> : <a href="tel:+243972048949">+243 972 048 949</a> ·
     <a href="tel:+243972089777">+243 972 089 777</a><br>
-    <a href="mailto:Alkhairgrouperdc@gmail.com">Alkhairgrouperdc@gmail.com</a>
+    <a href="mailto:al.khair.rdc.officiel@gmail.com">al.khair.rdc.officiel@gmail.com</a>
   </p>
   <p>
     <a href="apropos.html" data-i="ftAbout">À propos &amp; Statuts</a> ·
@@ -342,9 +367,9 @@
     <a href="membres.html" data-i="ftMem">Espace membres</a>
   </p>
   <div class="soc">
-    <a href="https://wa.me/243972048949" target="_blank" rel="noopener">WhatsApp</a>
-    <a href="#" target="_blank" rel="noopener">Facebook</a>
-    <a href="#" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://wa.me/243976505226" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.facebook.com/share/1Dmg8v3qzz/" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.instagram.com/alkhair_groupe_goma/" target="_blank" rel="noopener">Instagram</a>
   </div>
   <p style="margin-top:12px">© 2026 AL KHAIR RDC — Goma, République Démocratique du Congo</p>
 </footer>
@@ -503,6 +528,13 @@ const I18N = {
   }
 };
 
+/* Textes complémentaires */
+Object.assign(I18N.fr,{"pdesc1": "Fondation pour une société juste et solidaire : aide aux personnes vulnérables, éducation, santé, culture.", "pdesc2": "ASBL basée à Goma depuis 2020 : urgences santé, eau, alimentation, soutien aux orphelins.", "pdesc3": "Jeunes musulmans pour la bienfaisance, depuis 2023 : assistance aux personnes vulnérables et aux mosquées.", "pdesc4": "Service et fourniture de carburant à Goma : bons sécurisés, traçabilité, moins de cash.", "pVisit": "Site officiel ↗", "pMore": "Partenaires de la 3e édition", "bPart": "Devenir partenaire", "bPdf": "Télécharger le dossier de partenariat", "tCoord": "Coordination", "tCA": "Conseil d'administration", "mus27p": "Prochaine édition (février 2027) — calendrier et inscriptions.", "alertTxt2": "📢 4e Musabaqa 2027 : éliminatoires le 3 janvier · événement principal en février.", "alertBtn2": "Voir les détails"});
+Object.assign(I18N.en,{"pdesc1": "Foundation for a just and supportive society: help for vulnerable people, education, health, culture.", "pdesc2": "Non-profit based in Goma since 2020: health emergencies, water, food, support for orphans.", "pdesc3": "Young Muslims for charity, since 2023: assistance to vulnerable people and mosques.", "pdesc4": "Fuel service and supply in Goma: secure vouchers, traceability, less cash.", "pVisit": "Official website ↗", "pMore": "Partners of the 3rd edition", "bPart": "Become a partner", "bPdf": "Download the partnership brochure", "tCoord": "Coordination", "tCA": "Board of Directors", "mus27p": "Next edition (February 2027) — calendar and registration.", "alertTxt2": "📢 4th Musabaqa 2027: qualifying rounds on 3 January · main event in February.", "alertBtn2": "See details"});
+Object.assign(I18N.sw,{"pdesc1": "Wakfu kwa jamii ya haki na mshikamano: msaada kwa walio hatarini, elimu, afya, utamaduni.", "pdesc2": "Shirika lisilo la faida Goma tangu 2020: dharura za afya, maji, chakula, msaada kwa mayatima.", "pdesc3": "Vijana Waislamu kwa hisani, tangu 2023: msaada kwa walio hatarini na misikiti.", "pdesc4": "Huduma na usambazaji wa mafuta Goma: vocha salama, ufuatiliaji, pesa taslimu kidogo.", "pVisit": "Tovuti rasmi ↗", "pMore": "Washirika wa toleo la 3", "bPart": "Kuwa mshirika", "bPdf": "Pakua faili ya ushirikiano", "tCoord": "Uratibu", "tCA": "Baraza la Utawala", "mus27p": "Toleo lijalo (Februari 2027) — ratiba na usajili.", "alertTxt2": "📢 Musabaqa ya 4 (2027): mchujo tarehe 3 Januari · tukio kuu Februari.", "alertBtn2": "Angalia maelezo"});
+Object.assign(I18N.ar,{"pdesc1": "مؤسسة من أجل مجتمع عادل ومتضامن: مساعدة الفئات الهشة والتعليم والصحة والثقافة.", "pdesc2": "جمعية غير ربحية في غوما منذ 2020: الطوارئ الصحية والمياه والغذاء ودعم الأيتام.", "pdesc3": "شباب مسلمون للعمل الخيري منذ 2023: مساعدة الفئات الهشة والمساجد.", "pdesc4": "خدمة وتوريد الوقود في غوما: قسائم آمنة وتتبع وأقل نقد.", "pVisit": "الموقع الرسمي ↗", "pMore": "شركاء النسخة الثالثة", "bPart": "كن شريكًا", "bPdf": "حمّل ملف الشراكة", "tCoord": "التنسيق", "tCA": "مجلس الإدارة", "mus27p": "النسخة القادمة (فبراير 2027) — الجدول والتسجيل.", "alertTxt2": "📢 المسابقة الرابعة 2027: التصفيات في 3 يناير · الحدث الرئيسي في فبراير.", "alertBtn2": "التفاصيل"});
+Object.assign(I18N.tr,{"pdesc1": "Adil ve dayanışmacı bir toplum için vakıf: savunmasız kişilere yardım, eğitim, sağlık, kültür.", "pdesc2": "2020'den beri Goma'da faaliyet gösteren dernek: sağlık acilleri, su, gıda, yetimlere destek.", "pdesc3": "2023'ten beri hayır için bir araya gelen genç Müslümanlar: savunmasız kişilere ve camilere yardım.", "pdesc4": "Goma'da yakıt hizmeti ve tedariki: güvenli fişler, izlenebilirlik, daha az nakit.", "pVisit": "Resmî site ↗", "pMore": "3. edisyonun ortakları", "bPart": "Ortak olun", "bPdf": "Ortaklık dosyasını indirin", "tCoord": "Koordinasyon", "tCA": "Yönetim Kurulu", "mus27p": "Sonraki edisyon (Şubat 2027) — takvim ve kayıt.", "alertTxt2": "📢 4. Musabaqa 2027: eleme turları 3 Ocak'ta · ana etkinlik Şubat'ta.", "alertBtn2": "Ayrıntılar"});
+
 function setLang(lang){
   if(!I18N[lang]) lang = 'fr';
   document.documentElement.lang = lang;
@@ -512,6 +544,15 @@ function setLang(lang){
     const key = el.getAttribute('data-i');
     if(dict[key]) el.textContent = dict[key];
   });
+  /* Bandeau Musabaqa 2027 : change tout seul selon la date */
+  const al = document.querySelector('.alb'), now = new Date();
+  if(al){
+    if(now >= new Date('2027-01-04T00:00:00')) al.style.display = 'none';
+    else if(now >= new Date('2026-12-29T00:00:00')){
+      al.querySelector('[data-i="alertTxt"]').textContent = dict.alertTxt2;
+      al.querySelector('.cd').textContent = dict.alertBtn2;
+    }
+  }
   document.getElementById('lg').value = lang;
   try{ localStorage.setItem('alkhair_lang', lang); }catch(e){}
 }
