@@ -1,102 +1,52 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
+<html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AL KHAIR RDC — Espace membres</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#17703f"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AL KHAIR">
 <style>
-:root{--bg:#f5f7f4;--card:#fff;--tx:#14231a;--mut:#5b6b60;--pri:#17703f;--acc:#c8962e;--bd:#dde5de;--danger:#c62828;--warn:#b7791f;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1712;--card:#18231c;--tx:#eaf2ec;--mut:#9db0a3;--pri:#3fb872;--acc:#e0b04a;--bd:#2a3a30;--danger:#ef5350;--warn:#f6c343;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:var(--card);border-bottom:2px solid var(--acc);padding:10px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+:root{--bg:#f5f7f4;--card:#fff;--tx:#14231a;--mut:#5b6b60;--pri:#17703f;--acc:#c8962e;--bd:#dde5de;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1712;--card:#18231c;--tx:#eaf2ec;--mut:#9db0a3;--pri:#3fb872;--acc:#e0b04a;--bd:#2a3a30;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--card);border-bottom:2px solid var(--acc);padding:max(10px,env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
 header img{width:38px;height:38px;object-fit:contain}header h1{font-size:16px;margin:0}header small{color:var(--mut);display:block;font-size:12px}header .x{margin-left:auto}
 button,input,select,textarea{font:inherit;color:inherit}
-.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600}
-.btn.g{background:transparent;border:1px solid var(--bd);color:var(--tx)}
-.btn.s{padding:6px 10px;font-size:13px}
-.btn.d{background:var(--danger);color:#fff}
-.btn.a{background:var(--acc);color:#1a1405}
-main{max-width:760px;margin:0 auto;padding:14px 14px 96px}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;z-index:10}
-nav button{flex:1;background:none;border:0;padding:8px 2px;color:var(--mut);font-size:11px;cursor:pointer}
-nav button b{display:block;font-size:19px}nav button.on{color:var(--pri);font-weight:700}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
-.card h3{margin:0 0 4px;font-size:16px}
-.mut{color:var(--mut);font-size:14px}
-.tag{display:inline-block;background:var(--pri);color:#fff;border-radius:99px;padding:2px 9px;font-size:12px;margin-right:6px}
-.tag.a{background:var(--acc);color:#1a1405}
-.tag.ok{background:var(--pri);color:#fff}
-.tag.w{background:var(--warn);color:#1a1405}
-.tag.n{background:var(--bd);color:var(--tx)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
-.sp{justify-content:space-between}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600}.btn.g{background:transparent;border:1px solid var(--bd);color:var(--tx)}.btn.s{padding:6px 10px;font-size:13px}
+main{max-width:720px;margin:0 auto;padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;padding:8px 2px;color:var(--mut);font-size:11px;cursor:pointer}nav button b{display:block;font-size:19px}nav button.on{color:var(--pri);font-weight:700}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}.card h3{margin:0 0 4px;font-size:16px}.mut{color:var(--mut);font-size:14px}
+.tag{display:inline-block;background:var(--pri);color:#fff;border-radius:99px;padding:2px 9px;font-size:12px;margin-right:6px}.tag.a{background:var(--acc);color:#1a1405}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}.sp{justify-content:space-between}
 label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
-input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
-textarea{min-height:90px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20}
-.modal>div{background:var(--card);width:100%;max-width:720px;border-radius:18px 18px 0 0;padding:16px;max-height:88vh;overflow:auto}
-.ctr{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;max-width:380px;margin:0 auto}
-.ctr img{width:150px;max-width:45vw}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}textarea{min-height:90px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20}.modal>div{background:var(--card);width:100%;max-width:720px;border-radius:18px 18px 0 0;padding:16px;max-height:88vh;overflow:auto}
+.ctr{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;max-width:380px;margin:0 auto}.ctr img{width:150px;max-width:45vw}
 .hello{background:linear-gradient(135deg,var(--pri),#0e4d2a);color:#fff;border-radius:16px;padding:16px}
-.done{text-decoration:line-through;opacity:.6}
-.pre{white-space:pre-line}
-.err{color:var(--danger);font-size:14px;min-height:20px}
-li{margin:4px 0}a.l{color:var(--pri);cursor:pointer;font-size:14px}
+.done{text-decoration:line-through;opacity:.6}.pre{white-space:pre-line}.err{color:#d33;font-size:14px;min-height:20px}
+select{max-width:100%}.row select{flex:1 1 140px;width:auto;min-width:0}li{margin:4px 0}a.l{color:var(--pri);cursor:pointer;font-size:14px}
 .chk{width:22px;height:22px;border-radius:6px;border:2px solid var(--bd);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
-.chk.ok{background:var(--pri);border-color:var(--pri);color:#fff}
-.chk.w{background:var(--warn);border-color:var(--warn);color:#1a1405}
-.bar{height:8px;background:var(--bd);border-radius:99px;overflow:hidden;margin-top:8px}
-.bar>i{display:block;height:100%;background:var(--pri)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:480px){.grid2{grid-template-columns:1fr}}
-.tot{background:var(--card);border:1px dashed var(--acc);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600}
-
-/* Impression du rapport */
-#printArea{display:none}
-@media print{
-  body{background:#fff;color:#000}
-  header,nav,main,.modal{display:none!important}
-  #printArea{display:block!important;padding:18px;font-size:13px}
-  .rep-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #17703f;padding-bottom:10px;margin-bottom:16px}
-  .rep-head img{width:60px;height:60px;object-fit:contain}
-  .rep-title{text-align:center;margin:10px 0 18px}
-  .rep-title h2{margin:0;font-size:20px;color:#123328}
-  table{width:100%;border-collapse:collapse;margin:8px 0 14px}
-  th,td{border:1px solid #555;padding:6px 8px;text-align:left;font-size:12px}
-  th{background:#eef4ef}
-  .rep-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:34px;page-break-inside:avoid}
-  .sig-box{text-align:center;width:220px}
-  .sig-line{border-top:1px solid #000;margin-top:48px;padding-top:5px;font-weight:700}
-  .stamp-img{width:105px;height:105px;object-fit:contain;opacity:.9}
+.chk.ok{background:var(--pri);border-color:var(--pri);color:#fff}.chk.w{background:var(--acc);border-color:var(--acc);color:#1a1405}
+.bar{height:8px;background:var(--bd);border-radius:99px;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:var(--pri)}
+.tot{background:var(--card);border:1px dashed var(--acc);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600;margin:8px 0}
+@media(min-width:900px){main{max-width:880px}nav{left:50%;right:auto;transform:translateX(-50%);width:880px;border:1px solid var(--bd);border-radius:14px 14px 0 0}.modal{align-items:center}.modal>div{border-radius:18px}.btn,nav button,.go{cursor:pointer}}
+</style></head><body><div id="app"></div>
+<script>
+let lastMsgTime = Date.now();
+function showNotif(text) {
+  const d = document.createElement("div");
+  d.style = "position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--pri);color:#fff;padding:10px 20px;border-radius:20px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.3);font-weight:bold;font-size:14px;text-align:center;width:90%;max-width:300px;";
+  d.innerHTML = "💬 " + text;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 4000);
 }
-.rep-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--pri);padding-bottom:10px;margin-bottom:14px}
-.rep-head img{width:56px;height:56px;object-fit:contain}
-.rep-title{text-align:center;margin:8px 0 16px}
-.rep-title h2{margin:0;color:var(--pri)}
-table{width:100%;border-collapse:collapse;margin:8px 0 14px}
-th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;font-size:13px}
-th{background:var(--bg)}
-.rep-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:30px;gap:14px;flex-wrap:wrap}
-.sig-box{text-align:center;width:210px;font-size:13px}
-.sig-line{border-top:1px solid var(--tx);margin-top:46px;padding-top:5px;font-weight:700}
-.stamp-img{width:100px;height:100px;object-fit:contain}
-</style>
-</head>
-<body>
-<div id="app"></div>
-<div id="printArea"></div>
-
+</script>
 <script type="module">
-import{initializeApp,deleteApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail,createUserWithEmailAndPassword,setPersistence,inMemoryPersistence}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,doc,getDoc,setDoc,deleteDoc,updateDoc,onSnapshot,writeBatch}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail,createUserWithEmailAndPassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,doc,getDoc,setDoc,deleteDoc,updateDoc,onSnapshot,writeBatch,addDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const cfg={apiKey:"AIzaSyCrySyizVoeoaFudl6QJO258i2lfJHi0yw",authDomain:"alkhair-rdc.firebaseapp.com",projectId:"alkhair-rdc",storageBucket:"alkhair-rdc.firebasestorage.app",messagingSenderId:"2097803909",appId:"1:2097803909:web:d136e9bbae752d17b0afec"};
-const ADMIN="al.khair.rdc.officiel@gmail.com",LOGO="logo-alkhair.png",STAMP="cachet-alkhair.png";
-
+const ADMIN="al.khair.rdc.officiel@gmail.com",LOGO="logo-alkhair.png";
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
-
 const RL={admin:"Administration",coordination:"Coordination",conseil:"Conseil",membre:"Simple membre"};
 const P={
 president:{n:"Président du Conseil d’Administration",o:"Conseil d’Administration",b:["Représente le Conseil d’Administration et convoque l’Assemblée Générale (2 sessions ordinaires par an minimum, préavis de 10 jours) en fixant son ordre du jour.","Reçoit les rapports mensuels des trésoriers et les bordereaux de versement à chaque dépôt.","Cosigne les retraits d’argent avec le coordonnateur et le financier.","Veille à l’avis du CA sur le programme d’action et sur les rapports avant l’Assemblée Générale."]},
@@ -107,477 +57,431 @@ financier:{n:"Financier et caissière (trésoriers)",o:"Coordination",b:["Gardie
 programme:{n:"Chargé de programme",o:"Coordination",b:["Présente la situation de l’association pendant l’Assemblée Générale.","Établit les rapports trimestriels et annuels.","Planifie et suit les activités et les projets, avec un suivi-évaluation rigoureux.","Coordonne les équipes de terrain : distributions, séminaires, Musabaqa."]},
 logisticien:{n:"Logisticien",o:"Coordination",b:["Planifie les besoins matériels des activités : salle, sonorisation, chaises, transport.","Gère les achats, le stock et l’inventaire des biens de l’association.","Organise la distribution des vivres, kits scolaires et autres dons.","Remet les justificatifs et le bilan matériel après chaque activité."]},
 partenariats:{n:"Chargé des partenariats et mobilisation des fonds",o:"Coordination",b:["Recherche des partenariats nationaux et internationaux.","Prépare les dossiers de présentation et de demande de financement, avec le coordonnateur.","Entretient la relation avec les donateurs et les remercie.","Suit les conventions et rend compte des fonds mobilisés."]}};
-
-const TPL=[
-["coordonnateur","Valider la date, le budget et le règlement"],
-["coordonnateur","Lancer l’appel aux partenaires et donateurs"],
-["admin_rh","Envoyer les convocations et inviter les madrasas"],
-["admin_rh","Recruter et briefer les bénévoles"],
-["financier","Établir le budget prévisionnel"],
-["financier","Suivre les dépenses et préparer le rapport financier"],
-["programme","Rédiger le règlement et ouvrir les inscriptions (3 élèves max, 5 juzu min)"],
-["programme","Établir le programme de la journée et le jury"],
-["logisticien","Réserver la salle, la sonorisation et les chaises"],
-["logisticien","Préparer médailles, trophées et collations"],
-["partenariats","Contacter les sponsors et mobiliser les dons"],
-["secretaire","Rédiger le procès-verbal de la Musabaqa"]
-];
-
-const CATS=["5 Juzu","10 Juzu","15 Juzu","20 Juzu","25 Juzu","30 Juzu"];
-
-let user=null,me=null,tab="home",sel=null,modal=null,eid=null,ready=false,subs=[];
-let filterCat="all",filterSub="all";
-let repType="all",repSignRole="Président du Conseil d’Administration",repSignName="";
-
-const S={meetings:[],projects:[],tasks:[],members:[],subscriptions:[],payments:[],students:[]};
-
+const TPL=[["coordonnateur","Valider la date, le budget et le règlement"],["coordonnateur","Lancer l’appel aux partenaires et donateurs"],["admin_rh","Envoyer les convocations et inviter les madrasas"],["admin_rh","Recruter et briefer les bénévoles"],["financier","Établir le budget prévisionnel"],["financier","Suivre les dépenses et préparer le rapport financier"],["programme","Rédiger le règlement et ouvrir les inscriptions (3 élèves max, 5 juzu min)"],["programme","Établir le programme de la journée et le jury"],["logisticien","Réserver la salle, la sonorisation et les chaises"],["logisticien","Préparer médailles, trophées et collations"],["partenariats","Contacter les sponsors et mobiliser les dons"],["secretaire","Rédiger le procès-verbal de la Musabaqa"]];
+let fcur="USD",job=null,dest="Archives",cs="elim",bp=null,px="fin",pv="proj",pl="mensuel",fm=new Date().toISOString().slice(0,7),ps="reg",user=null,me=null,tab="home",sel=null,modal=null,eid=null,pend=false,ready=false,subs=[];
+let filterSub="all",filterStu="all",repType="all",repSignRole="Président du Conseil d’Administration",repSignName="";
+const S={meetings:[],projects:[],tasks:[],members:[],registrations:[],suggestions:[],donations:[],finances:[],plans:[],history:[],settings:[],budgets:[],needs:[],galerie:[],transparence:[],resultats:[],chat:[],cotisations:[],subscriptions:[],payments:[]};
 const E=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=d=>{try{return new Date(d+"T00:00:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"long",year:"numeric"})}catch(e){return d||""}};
-const today=()=>new Date().toISOString().slice(0,10);
-const $=i=>document.getElementById(i);
-const V=i=>$(i)?$(i).value.trim():"";
-const isA=()=>me&&me.role==="admin";
-const canW=()=>me&&["admin","coordination","conseil"].includes(me.role);
-const canFin=()=>canW()||(me&&me.poste==="financier");
-const canInsc=()=>canW()||(me&&["programme","admin_rh","coordonnateur"].includes(me.poste));
+const today=()=>new Date().toISOString().slice(0,10),$=i=>document.getElementById(i),V=i=>$(i)?$(i).value.trim():"";
+const canFin=()=>me&&(me.role==="admin"||["financier","coordonnateur","president"].includes(me.poste)),isA=()=>me&&me.role==="admin",canW=()=>me&&["admin","coordination","conseil"].includes(me.role);
 const nm=id=>(S.members.find(m=>m.id===id)||{}).name||"—";
-const R=()=>render();
-const id_=()=>"x"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-
-function render(){
-  const a=$("app");
-  if(!ready){a.innerHTML='<div class="ctr"><img src="'+LOGO+'" alt=""><h1>AL KHAIR RDC</h1><div class="mut">Chargement…</div></div>';return}
-  if(!user){
-    a.innerHTML='<div class="ctr"><img src="'+LOGO+'" alt="AL KHAIR RDC"><h1 style="margin:10px 0 2px">AL KHAIR RDC</h1><div class="mut">Espace membres</div><div style="width:100%;text-align:left"><label>E-mail</label><input id="em" type="email" autocomplete="username"><label>Mot de passe</label><input id="pw" type="password" autocomplete="current-password"><div class="err" id="er"></div><button class="btn" style="width:100%" data-a="login">Se connecter</button><p style="text-align:center"><a class="l" data-a="reset">Mot de passe oublié ?</a></p></div></div>';
-    return;
-  }
-  if(!me){
-    a.innerHTML='<div class="ctr"><img src="'+LOGO+'" alt=""><h2>Accès non autorisé</h2><p class="mut">Votre compte n’a pas encore été activé par l’administration.</p><button class="btn g" data-a="logout">Se déconnecter</button></div>';
-    return;
-  }
-  const T=[
-    ["home","🏠","Accueil"],
-    ["subs","💰","Souscriptions"],
-    ["insc","🎓","Inscrits"],
-    ["meet","📅","Réunions"],
-    ["more","📊","Plus"]
-  ];
-  let content="";
-  if(tab==="home") content=home();
-  else if(tab==="subs") content=subsView();
-  else if(tab==="insc") content=inscView();
-  else if(tab==="meet") content=meet();
-  else if(tab==="more") content=moreView();
-  else if(tab==="postes") content=postes();
-  else if(tab==="proj") content=proj();
-  else if(tab==="reports") content=reportsView();
-  else if(tab==="team") content=team();
-
-  a.innerHTML='<header><img src="'+LOGO+'" alt=""><div><h1>AL KHAIR RDC</h1><small>Espace membres · '+RL[me.role]+'</small></div><button class="btn s g x" data-a="logout">Quitter</button></header><main>'+content+'</main><nav>'+T.map(t=>'<button class="'+(tab===t[0]?"on":"")+'" data-a="tab" data-t="'+t[0]+'"><b>'+t[1]+"</b>"+t[2]+"</button>").join("")+"</nav>"+(modal?mhtml():"");
-}
-
-const myT=()=>S.tasks.filter(t=>!t.done&&(t.assignee===me.id||(!t.assignee&&me.poste&&t.poste===me.poste)));
-const canT=t=>canW()||t.assignee===me.id||(me.poste&&t.poste===me.poste);
+const R=()=>{if(modal){pend=true;return}render()};
+function render(){const a=$("app");
+ if(!ready){a.innerHTML='<div class="ctr"><img src="'+LOGO+'" alt=""><h1>AL KHAIR RDC</h1><div class="mut">Chargement…</div></div>';return}
+ if(!user){a.innerHTML='<div class="ctr"><img src="'+LOGO+'" alt="AL KHAIR RDC"><h1 style="margin:10px 0 2px">AL KHAIR RDC</h1><div class="mut">Espace membres</div><div style="width:100%;text-align:left"><label>E-mail</label><input id="em" type="email" autocomplete="username"><label>Mot de passe</label><input id="pw" type="password" autocomplete="current-password"><div class="err" id="er"></div><button class="btn" style="width:100%" data-a="login">Se connecter</button><p style="text-align:center"><a class="l" data-a="reset">Mot de passe oublié ?</a></p></div></div>';return}
+ if(!me){a.innerHTML='<div class="ctr"><img src="'+LOGO+'" alt=""><h2>Accès non autorisé</h2><p class="mut">Votre compte n’a pas encore été activé par l’administration.</p><button class="btn g" data-a="logout">Se déconnecter</button></div>';return}
+ const T=[["home","🏠","Accueil"],["chat","💬","Chat"],["postes","👥","Postes"],["proj","📌","Projets"],["meet","📅","Réunions"]];if(canW())T.push(["pub","📥","Public"]);T.push(["plus","🧰","Plus"]);
+ a.innerHTML='<header><img src="'+LOGO+'" alt=""><div><h1>AL KHAIR RDC</h1><small>Espace membres · '+RL[me.role]+'</small></div><button class="btn s g x" data-a="logout">Quitter</button></header><main>'+(tab==="home"?home():tab==="chat"?chat():tab==="postes"?postes():tab==="proj"?proj():tab==="meet"?meet():tab==="pub"?pub():plus())+'</main><nav>'+T.map(t=>'<button class="'+(tab===t[0]?"on":"")+'" data-a="tab" data-t="'+t[0]+'"><b>'+t[1]+"</b>"+t[2]+"</button>").join("")+"</nav>"+(modal?mhtml():"")}
+const myT=()=>S.tasks.filter(t=>!t.done&&(t.assignee===me.id||(!t.assignee&&t.poste===me.poste)));
+const canT=t=>canW()||t.assignee===me.id||t.poste===me.poste;
 const taskH=t=>'<div class="card"><h3 class="'+(t.done?"done":"")+'">'+E(t.title)+'</h3><div class="mut">'+(P[t.poste]?E(P[t.poste].n):"")+(t.assignee?" · "+E(nm(t.assignee)):"")+(t.due?" · avant le "+fmt(t.due):"")+'</div><div class="row">'+(canT(t)?'<button class="btn s g" data-a="tog" data-id="'+t.id+'">'+(t.done?"Rouvrir":"Terminé ✓")+"</button>":"")+(canW()?'<button class="btn s g" data-a="del" data-c="tasks" data-id="'+t.id+'">Supprimer</button>':"")+"</div></div>";
-
-function home(){
-  const u=S.meetings.filter(m=>m.date>=today()).sort((a,b)=>a.date<b.date?-1:1)[0];
-  const mt=myT();
-  const totSous=S.subscriptions.reduce((s,x)=>s+(+x.montantSouscrit||0),0);
-  const totPay=S.payments.reduce((s,x)=>s+(+x.montant||0),0);
-  return '<div class="hello"><div style="opacity:.85;font-size:13px">Bienvenue à AL KHAIR RDC</div><h2 style="margin:2px 0 6px">Tableau de bord</h2>'+
-    (u?"Prochaine réunion : <b>"+E(u.title)+"</b><br>"+fmt(u.date)+" à "+E(u.time||"—"):"Aucune réunion à venir.")+
-    '</div>'+
-    '<div class="card"><h3>Musabaqa — Aperçu</h3>'+
-    '<div class="grid2">'+
-    '<div><div class="mut">Souscriptions</div><b>'+totSous+' USD</b> <span class="mut">souscrits</span></div>'+
-    '<div><div class="mut">Encaissé</div><b>'+totPay+' USD</b> <span class="mut">payés</span></div>'+
-    '<div><div class="mut">Reste à encaisser</div><b>'+Math.max(0,totSous-totPay)+' USD</b></div>'+
-    '<div><div class="mut">Élèves inscrits</div><b>'+S.students.length+'</b></div>'+
-    '</div><div class="row"><button class="btn s" data-a="tab" data-t="subs">Voir les souscriptions</button><button class="btn s g" data-a="tab" data-t="insc">Voir les inscrits</button><button class="btn s g" data-a="tab" data-t="reports">Rapports</button></div></div>'+
-    '<h3>Mes tâches ('+mt.length+')</h3>'+(mt.map(taskH).join("")||'<p class="mut">Aucune tâche en cours. 👍</p>');
+function home(){const u=S.meetings.filter(m=>m.date>=today()).sort((a,b)=>a.date<b.date?-1:1)[0],mt=myT();
+ return'<div class="hello"><div style="opacity:.85;font-size:13px">Bienvenue à AL KHAIR RDC</div><h2 style="margin:2px 0 6px">Tableau de bord</h2>'+(u?"Prochaine réunion : <b>"+E(u.title)+"</b><br>"+fmt(u.date)+" à "+E(u.time):"Aucune réunion à venir.")+'</div>'+(canW()?'<div class="card" data-a="tab" data-t="pub" style="cursor:pointer"><b>📥 '+S.registrations.filter(r=>r.status==="nouvelle").length+' inscription(s) à traiter</b><div class="mut">'+S.suggestions.length+' suggestion(s) · '+S.donations.filter(d=>!d.confirmed).length+' don(s) à confirmer</div></div>':"")+'<h3>Mes tâches ('+mt.length+")</h3>"+(mt.map(taskH).join("")||'<p class="mut">Aucune tâche en cours. 👍</p>')}
+function chat(){
+  if(!S.chat) S.chat = [];
+  const L = S.chat.sort((a,b)=>a.ts - b.ts);
+  return `<h2 style="margin:0 0 8px">💬 Chat de l'équipe</h2>
+  <div class="card" style="height:60vh;overflow-y:auto;display:flex;flex-direction:column;padding:10px;background:var(--bg)">
+    ${L.map(m => `
+      <div style="margin-bottom:10px;align-self:${m.uid === me.id ? 'flex-end' : 'flex-start'};max-width:85%;">
+        <div class="mut" style="font-size:11px;margin-bottom:2px;text-align:${m.uid === me.id ? 'right' : 'left'}">${E(m.name)} · ${new Date(m.ts).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
+        <div style="background:${m.uid === me.id ? 'var(--pri)' : 'var(--card)'};color:${m.uid === me.id ? '#fff' : 'var(--tx)'};padding:8px 12px;border-radius:12px;border-bottom-${m.uid === me.id ? 'right' : 'left'}-radius:0;box-shadow:0 1px 2px rgba(0,0,0,0.1);word-wrap:break-word;">${E(m.msg)}</div>
+      </div>
+    `).join("")}
+  </div>
+  <div class="row" style="margin-top:10px">
+    <input id="chatIn" placeholder="Écrivez votre message..." style="flex:1" onkeypress="if(event.key === 'Enter') document.querySelector('[data-a=sendChat]').click()">
+    <button class="btn" data-a="sendChat" style="width:auto;padding:10px 15px">Envoyer</button>
+  </div>`;
 }
+function postes(){if(sel){const p=P[sel],l=S.tasks.filter(t=>t.poste===sel);return'<a class="l" data-a="back">← Tous les postes</a><div class="card"><span class="tag">'+E(p.o)+"</span><h2 style=\"margin:6px 0\">"+E(p.n)+'</h2><b>Mission et responsabilités</b><ul>'+p.b.map(x=>"<li>"+E(x)+"</li>").join("")+"</ul>"+(S.members.filter(m=>m.poste===sel).length?'<div class="mut">Titulaire(s) : '+S.members.filter(m=>m.poste===sel).map(m=>E(m.name)).join(", ")+"</div>":"")+'</div><h3>Tâches du poste ('+l.length+")</h3>"+(l.map(taskH).join("")||'<p class="mut">Aucune tâche.</p>')}
+ return"<h2>Postes du comité</h2>"+Object.keys(P).map(k=>'<div class="card" data-a="poste" data-id="'+k+'" style="cursor:pointer"><span class="tag'+(P[k].o==="Coordination"?"":" a")+'">'+E(P[k].o)+"</span><h3>"+E(P[k].n)+'</h3><div class="mut">'+S.tasks.filter(t=>t.poste===k&&!t.done).length+" tâche(s) en cours · Voir la fiche ›</div></div>").join("")}
+const nf=n=>Number(n).toLocaleString("fr-FR"),logoU=()=>new URL("logo-alkhair.png",location.href).href;
+const printHTML=(t,b)=>{const w=window.open("","_blank");if(!w){alert("Autorisez les fenêtres pop-up pour imprimer.");return}w.document.write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>'+t+'</title><style>body{font-family:Georgia,serif;margin:30px;color:#14231a}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px;text-align:left}h1,h2{color:#17703f}.c{text-align:center}.pb{page-break-after:always}.dip{border:8px double #c8962e;padding:30px;margin:10px;text-align:center}</style></head><body>'+'<div style="text-align:right;font:12px sans-serif;border-bottom:1px solid #999;margin-bottom:12px">Destiné à : <b>'+E(dest)+'</b> · AL KHAIR RDC</div>'+b+'</body></html>');w.document.close();setTimeout(()=>w.print(),500)};
+function proj(){const sw='<div class="row" style="margin-bottom:8px">'+[["proj","Projets"],["prog","Programme"]].map(t=>'<button class="btn s'+(pv===t[0]?"":" g")+'" data-a="pvsw" data-v="'+t[0]+'">'+t[1]+"</button>").join("")+"</div>";return sw+(canW()&&pv==="proj"?'<div class="row" style="margin-bottom:8px"><button class="btn s g" data-a="rapt">📲 Rappel des tâches en retard</button></div>':"")+(pv==="proj"?proj0():prog())}
+function prog(){const N={mensuel:"Mensuel",trimestriel:"Trimestriel",annuel:"Annuel"},l=S.plans.filter(p=>p.period===pl);return'<div class="row sp"><h3 style="margin:0">Programme</h3>'+(canW()?'<button class="btn s" data-a="open" data-m="plan">+ Ajouter</button>':"")+'</div><div class="row">'+Object.keys(N).map(k=>'<button class="btn s'+(pl===k?"":" g")+'" data-a="plsw" data-v="'+k+'">'+N[k]+"</button>").join("")+"</div>"+(l.map(p=>'<div class="card"><span class="tag a">'+E(p.label)+'</span><h3 class="'+(p.done?"done":"")+'">'+E(p.title)+'</h3><div class="mut">'+E(p.desc)+"</div>"+(canW()?'<div class="row"><button class="btn s g" data-a="tgp" data-id="'+p.id+'">'+(p.done?"Rouvrir":"Réalisé ✓")+'</button><button class="btn s g" data-a="open" data-m="plan" data-id="'+p.id+'">Modifier</button><button class="btn s g" data-a="del" data-c="plans" data-id="'+p.id+'">Supprimer</button></div>':"")+"</div>").join("")||'<p class="mut">Rien de programmé pour cette période.</p>')}
+function snap(){const T={},C={};S.finances.filter(counted).forEach(f=>{const c=f.currency||"USD";T[c]=T[c]||{r:0,d:0};T[c][f.type==="recette"?"r":"d"]+=+f.amount;const k=c+"|"+f.type+"|"+(f.cat||"Autre");C[k]=(C[k]||0)+(+f.amount)});
+ return{updated:Date.now(),totals:Object.keys(T).map(c=>({cur:c,in:T[c].r,out:T[c].d,bal:T[c].r-T[c].d})),cats:Object.keys(C).map(k=>{const p=k.split("|");return{cur:p[0],type:p[1],cat:p[2],amt:C[k]}}),projects:S.projects.map(p=>{const l=S.tasks.filter(t=>t.project===p.id),d=l.filter(t=>t.done).length;return{title:p.title,date:p.date||"",pct:l.length?Math.round(100*d/l.length):0}}),donors:S.finances.filter(f=>counted(f)&&f.type==="recette"&&f.cat==="Don").length}}
+function trCard(){if(!canFin())return"";const t=S.transparence.find(x=>x.id==="main");return'<div class="card" style="border-color:var(--acc)"><b>🔎 Transparence publique</b><div class="mut">'+(t?"Dernière publication : "+dt(t.updated)+".":"Rien n’est encore publié.")+" Seuls des totaux sont publiés : aucun nom de donateur n’apparaît.</div><div class=\"row\"><button class=\"btn s\" data-a=\"ptr\">Publier maintenant</button>"+(t?'<button class="btn s g" data-a="rtr">Retirer</button>':"")+"</div></div>"}
+function galH(){const L=S.galerie.slice().sort((a,b)=>(b.ts||0)-(a.ts||0));return'<div class="row sp"><h2 style="margin:0">Galerie photo</h2>'+(canW()?'<button class="btn s" data-a="open" data-m="gal">+ Photo</button>':"")+'</div><p class="mut">Seules les photos marquées « publique » apparaissent sur la page publique.</p>'+(L.map(g=>'<div class="card"><img src="'+E(g.img)+'" alt="" style="width:100%;border-radius:10px;margin-bottom:6px"><span class="tag'+(g.public?"":" a")+'">'+(g.public?"Publique":"Interne")+"</span><h3>"+E(g.title)+'</h3><div class="mut">'+E(g.caption||"")+" · "+fmt(g.date)+"</div>"+(canW()?'<div class="row"><button class="btn s g" data-a="gpub" data-id="'+g.id+'">'+(g.public?"Retirer du public":"Publier")+'</button><button class="btn s g" data-a="del" data-c="galerie" data-id="'+g.id+'">Supprimer</button></div>':"")+"</div>").join("")||'<p class="mut">Aucune photo.</p>')}
+const readImg=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onerror=()=>ko(new Error("lecture"));r.onload=()=>{const i=new Image();i.onerror=()=>ko(new Error("image"));i.onload=()=>{let w=i.width,h=i.height;const m=1000;if(w>m||h>m){const k=m/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(i,0,0,w,h);let q=.72,d=c.toDataURL("image/jpeg",q);while(d.length>800000&&q>.3){q-=.1;d=c.toDataURL("image/jpeg",q)}ok(d)};i.src=r.result};r.readAsDataURL(f)});
 
-/* ---------- SOUSCRIPTIONS & CAISSE ---------- */
+/* ===== NOUVEAU : SOUSCRIPTIONS & CAISSE ===== */
 function payeDe(subId){return S.payments.filter(p=>p.subId===subId).reduce((s,p)=>s+(+p.montant||0),0)}
 function subsView(){
-  const totalSous=S.subscriptions.reduce((s,x)=>s+(+x.montantSouscrit||0),0);
-  const totalPay=S.payments.reduce((s,x)=>s+(+x.montant||0),0);
-  const restants=S.subscriptions.filter(x=>(+x.montantSouscrit||0)>payeDe(x.id)).length;
+  const totS=S.subscriptions.reduce((s,x)=>s+(+x.montantSouscrit||0),0);
+  const totP=S.payments.reduce((s,x)=>s+(+x.montant||0),0);
   let list=S.subscriptions.slice().sort((a,b)=>((a.nom||"")+(a.postnom||"")).localeCompare(((b.nom||"")+(b.postnom||""))));
-  if(filterSub==="done") list=list.filter(x=>payeDe(x.id)>=(+x.montantSouscrit||0));
-  if(filterSub==="progress") list=list.filter(x=>{const p=payeDe(x.id);return p>0&&p<(+x.montantSouscrit||0)});
-  if(filterSub==="none") list=list.filter(x=>payeDe(x.id)<=0);
-
-  return '<div class="row sp"><h2 style="margin:0">Souscriptions</h2>'+
-    (canFin()?'<button class="btn s" data-a="open" data-m="sub">+ Souscription</button>':"")+
-    '</div>'+
-    '<div class="tot"><span>Souscrit : '+totalSous+' USD</span><span>Payé : '+totalPay+' USD</span><span>Reste : '+Math.max(0,totalSous-totalPay)+' USD</span></div>'+
-    '<div class="card"><h3>Enregistrer un versement (Caisse)</h3>'+
-    (canFin()?
-      '<label>Nom / Post-nom du souscripteur</label><input id="payNom" list="subList" placeholder="Saisissez ou choisissez le nom">'+
-      '<datalist id="subList">'+S.subscriptions.map(s=>'<option value="'+E((s.nom||"")+" "+(s.postnom||""))+'">'+E(s.tel||"")+'</option>').join("")+'</datalist>'+
-      '<div class="grid2"><div><label>Montant versé (USD)</label><input id="payMontant" type="number" min="0" step="1" placeholder="Ex. 20"></div><div><label>Date</label><input id="payDate" type="date" value="'+today()+'"></div></div>'+
-      '<label>Note / Référence (facultatif)</label><input id="payNote" placeholder="Ex. Espèces, Mobile Money">'+
-      '<div class="err" id="payErr"></div>'+
-      '<button class="btn" data-a="addPay">Enregistrer le versement</button>'
-      :'<p class="mut">Seul le financier/caissier ou la coordination peut enregistrer un versement.</p>')+
-    '</div>'+
-    '<div class="row" style="margin:12px 0 4px">'+
-    [["all","Tous"],["none","Non commencé"],["progress","Avancé"],["done","Terminé"]].map(f=>'<button class="btn s '+(filterSub===f[0]?"":"g")+'" data-a="fsub" data-v="'+f[0]+'">'+f[1]+'</button>').join("")+
-    '</div>'+
-    (list.map(s=>{
-      const paye=payeDe(s.id);
-      const sous=+s.montantSouscrit||0;
-      const reste=Math.max(0,sous-paye);
-      const pct=sous?Math.min(100,Math.round(100*paye/sous)):0;
-      let statut='<span class="tag n">Non commencé</span>';
-      let chk='<span class="chk">·</span>';
-      if(paye>0&&reste>0){statut='<span class="tag w">Avancé</span>';chk='<span class="chk w">½</span>'}
-      if(paye>=sous&&sous>0){statut='<span class="tag ok">Terminé ✓</span>';chk='<span class="chk ok">✓</span>'}
-      return '<div class="card"><div class="row sp" style="margin-top:0"><div style="display:flex;gap:10px;align-items:center">'+chk+
-        '<div><b>'+E((s.nom||"")+" "+(s.postnom||""))+'</b><div class="mut">'+E(s.tel||"Tél. non renseigné")+'</div></div></div>'+statut+'</div>'+
-        '<div class="mut" style="margin-top:6px">Souscrit : <b>'+sous+' USD</b> · Payé : <b>'+paye+' USD</b> · Reste : <b>'+reste+' USD</b></div>'+
-        '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
-        '<div class="row">'+
-        (canFin()?'<button class="btn s" data-a="open" data-m="pay" data-id="'+s.id+'">+ Versement</button>':"")+
-        (canFin()?'<button class="btn s g" data-a="open" data-m="sub" data-id="'+s.id+'">Modifier</button>':"")+
-        (canW()?'<button class="btn s g" data-a="del" data-c="subscriptions" data-id="'+s.id+'">Supprimer</button>':"")+
-        '</div></div>';
-    }).join("")||'<p class="mut">Aucune souscription enregistrée.</p>')+
-    '<div class="card"><h3>Derniers versements</h3>'+
-    (S.payments.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,10).map(p=>{
-      const s=S.subscriptions.find(x=>x.id===p.subId);
-      return '<div class="row sp" style="border-bottom:1px solid var(--bd);padding:6px 0"><div><b>'+E(p.nom||(s?((s.nom||"")+" "+(s.postnom||"")):"—"))+'</b><div class="mut">'+fmt(p.date)+(p.note?" · "+E(p.note):"")+'</div></div><div><b>'+E(p.montant)+' USD</b>'+(canFin()?' <button class="btn s g" data-a="del" data-c="payments" data-id="'+p.id+'">×</button>':"")+'</div></div>';
-    }).join("")||'<p class="mut">Aucun versement.</p>')+'</div>';
+  if(filterSub==="done")list=list.filter(x=>payeDe(x.id)>=(+x.montantSouscrit||0));
+  if(filterSub==="progress")list=list.filter(x=>{const p=payeDe(x.id);return p>0&&p<(+x.montantSouscrit||0)});
+  if(filterSub==="none")list=list.filter(x=>payeDe(x.id)<=0);
+  return '<div class="row sp"><h2 style="margin:0">Souscriptions Musabaqa</h2>'+(canFin()?'<button class="btn s" data-a="open" data-m="sub">+ Souscription</button>':"")+'</div>'+
+  '<div class="tot"><span>Souscrit : '+nf(totS)+' USD</span><span>Payé : '+nf(totP)+' USD</span><span>Reste : '+nf(Math.max(0,totS-totP))+' USD</span></div>'+
+  '<div class="card"><h3>Enregistrer un versement (Caisse)</h3>'+
+  (canFin()?
+    '<label>Nom / Post-nom du souscripteur</label><input id="payNom" list="subList" placeholder="Saisissez ou choisissez le nom">'+
+    '<datalist id="subList">'+S.subscriptions.map(s=>'<option value="'+E((s.nom||"")+" "+(s.postnom||""))+'">').join("")+'</datalist>'+
+    '<div class="row"><div style="flex:1"><label>Montant versé (USD)</label><input id="payMontant" type="number" min="0" step="1" placeholder="Ex. 20"></div><div style="flex:1"><label>Date</label><input id="payDate" type="date" value="'+today()+'"></div></div>'+
+    '<label>Note / Référence (facultatif)</label><input id="payNote" placeholder="Ex. Espèces, Mobile Money">'+
+    '<div class="err" id="payErr"></div>'+
+    '<button class="btn" data-a="addPay">Enregistrer le versement</button>'
+    :'<p class="mut">Seul le financier/caissier, le coordonnateur ou l’admin peut enregistrer un versement.</p>')+
+  '</div>'+
+  '<div class="row" style="margin:10px 0 4px">'+
+  [["all","Tous"],["none","Non commencé"],["progress","Avancé"],["done","Terminé"]].map(f=>'<button class="btn s '+(filterSub===f[0]?"":"g")+'" data-a="fsub" data-v="'+f[0]+'">'+f[1]+'</button>').join("")+
+  '</div>'+
+  (list.map(s=>{
+    const paye=payeDe(s.id),sous=+s.montantSouscrit||0,reste=Math.max(0,sous-paye);
+    const pct=sous?Math.min(100,Math.round(100*paye/sous)):0;
+    let statut='<span class="tag" style="background:var(--bd);color:var(--tx)">Non commencé</span>',chk='<span class="chk">·</span>';
+    if(paye>0&&reste>0){statut='<span class="tag a">Avancé</span>';chk='<span class="chk w">½</span>'}
+    if(paye>=sous&&sous>0){statut='<span class="tag">Terminé ✓</span>';chk='<span class="chk ok">✓</span>'}
+    return '<div class="card"><div class="row sp" style="margin-top:0"><div style="display:flex;gap:10px;align-items:center">'+chk+
+      '<div><b>'+E((s.nom||"")+" "+(s.postnom||""))+'</b><div class="mut">'+E(s.tel||"Tél. non renseigné")+'</div></div></div>'+statut+'</div>'+
+      '<div class="mut" style="margin-top:6px">Souscrit : <b>'+nf(sous)+' USD</b> · Payé : <b>'+nf(paye)+' USD</b> · Reste : <b>'+nf(reste)+' USD</b></div>'+
+      '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="row">'+
+      (canFin()?'<button class="btn s" data-a="open" data-m="pay" data-id="'+s.id+'">+ Versement</button>':"")+
+      (canFin()?'<button class="btn s g" data-a="open" data-m="sub" data-id="'+s.id+'">Modifier</button>':"")+
+      (canW()?'<button class="btn s g" data-a="del" data-c="subscriptions" data-id="'+s.id+'">Supprimer</button>':"")+
+      '</div></div>';
+  }).join("")||'<p class="mut">Aucune souscription enregistrée.</p>')+
+  '<div class="card"><h3>Derniers versements</h3>'+
+  (S.payments.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,10).map(p=>{
+    const s=S.subscriptions.find(x=>x.id===p.subId);
+    return '<div class="row sp" style="border-bottom:1px solid var(--bd);padding:6px 0"><div><b>'+E(p.nom||(s?((s.nom||"")+" "+(s.postnom||"")):"—"))+'</b><div class="mut">'+fmt(p.date)+(p.note?" · "+E(p.note):"")+'</div></div><div><b>'+nf(p.montant)+' USD</b>'+(canFin()?' <button class="btn s g" data-a="del" data-c="payments" data-id="'+p.id+'">×</button>':"")+'</div></div>';
+  }).join("")||'<p class="mut">Aucun versement.</p>')+'</div>';
 }
 
-/* ---------- INSCRIPTIONS MUSABAQA ---------- */
-function inscView(){
-  const cats=[...new Set([...CATS,...S.students.map(s=>s.categorie).filter(Boolean)])];
-  let list=S.students.slice().sort((a,b)=>(a.categorie||"").localeCompare(b.categorie||"")||(a.nom||"").localeCompare(b.nom||""));
-  if(filterCat!=="all") list=list.filter(s=>s.categorie===filterCat);
-
-  const groups={};
-  list.forEach(s=>{const c=s.categorie||"Autre";(groups[c]=groups[c]||[]).push(s)});
-
-  return '<div class="row sp"><h2 style="margin:0">Élèves inscrits</h2>'+
-    (canInsc()?'<button class="btn s" data-a="open" data-m="stu">+ Inscrire un élève</button>':"")+
-    '</div>'+
-    '<div class="row">'+
-    '<button class="btn s '+(filterCat==="all"?"":"g")+'" data-a="fcat" data-v="all">Toutes ('+S.students.length+')</button>'+
-    cats.map(c=>'<button class="btn s '+(filterCat===c?"":"g")+'" data-a="fcat" data-v="'+E(c)+'">'+E(c)+' ('+S.students.filter(x=>x.categorie===c).length+')</button>').join("")+
-    '</div>'+
-    (Object.keys(groups).map(cat=>'<div class="card"><h3>'+E(cat)+' <span class="tag a">'+groups[cat].length+' élève(s)</span></h3>'+
-      groups[cat].map(s=>'<div class="row sp" style="border-bottom:1px solid var(--bd);padding:8px 0">'+
-        '<div><b>'+E(s.nom)+'</b><div class="mut">'+E(s.juzu? s.juzu+" juzu" : "Juzu non précisé")+' · Madrasa : '+E(s.madrasa||"—")+'</div><div class="mut">Enseignant : '+E(s.enseignant||"—")+'</div></div>'+
-        (canInsc()?'<div class="row" style="margin:0"><button class="btn s g" data-a="open" data-m="stu" data-id="'+s.id+'">Modifier</button><button class="btn s g" data-a="del" data-c="students" data-id="'+s.id+'">×</button></div>':"")+
-      '</div>').join("")+
-    '</div>').join("")||'<p class="mut">Aucun élève inscrit pour le moment.</p>');
+/* ===== NOUVEAU : ÉLÈVES INSCRITS PAR CATÉGORIE ===== */
+function allEleves(){
+  const out=[];
+  S.registrations.filter(r=>r.status!=="refusée").forEach(r=>(r.students||[]).forEach((s,i)=>{
+    const jz=parseInt(s.juz,10)||0;
+    const cat=s.categorie||(jz?jz+" Juzu":"Non précisé");
+    out.push({rid:r.id,idx:i,name:s.name||"",juz:s.juz||"",categorie:cat,madrasa:r.madrasa||"",teacher:r.teacher||"",status:r.status||"nouvelle"});
+  }));
+  return out;
+}
+function elevesView(){
+  const all=allEleves();
+  const cats=[...new Set(all.map(x=>x.categorie))].sort((a,b)=>{const na=parseInt(a,10)||999,nb=parseInt(b,10)||999;return na-nb||a.localeCompare(b)});
+  const list=filterStu==="all"?all:all.filter(x=>x.categorie===filterStu);
+  const groups={};list.forEach(x=>{(groups[x.categorie]=groups[x.categorie]||[]).push(x)});
+  return '<div class="row sp"><h2 style="margin:0">Élèves inscrits</h2>'+(canW()?'<button class="btn s" data-a="open" data-m="stu">+ Élève</button>':"")+'</div>'+
+  '<div class="row">'+'<button class="btn s '+(filterStu==="all"?"":"g")+'" data-a="fstu" data-v="all">Toutes ('+all.length+')</button>'+
+  cats.map(c=>'<button class="btn s '+(filterStu===c?"":"g")+'" data-a="fstu" data-v="'+E(c)+'">'+E(c)+' ('+all.filter(x=>x.categorie===c).length+')</button>').join("")+'</div>'+
+  (Object.keys(groups).map(cat=>'<div class="card"><h3>'+E(cat)+' <span class="tag a">'+groups[cat].length+'</span></h3>'+
+    groups[cat].map(s=>'<div class="row sp" style="border-bottom:1px solid var(--bd);padding:8px 0"><div><b>'+E(s.name)+'</b><div class="mut">'+E(s.juz?s.juz+" juzu":"Juzu non précisé")+' · Madrasa : '+E(s.madrasa||"—")+'</div><div class="mut">Enseignant : '+E(s.teacher||"—")+'</div></div>'+
+    (canW()?'<div class="row" style="margin:0"><button class="btn s g" data-a="open" data-m="stu" data-id="'+s.rid+'" data-i="'+s.idx+'">Modifier</button><button class="btn s g" data-a="delStu" data-id="'+s.rid+'" data-i="'+s.idx+'">×</button></div>':"")+'</div>').join("")+'</div>').join("")||'<p class="mut">Aucun élève inscrit.</p>');
 }
 
-/* ---------- RAPPORTS ---------- */
-function reportsView(){
-  return '<h2>Rapports & Impression</h2>'+
-  '<div class="card"><h3>Paramètres du rapport</h3>'+
-  '<label>Type de rapport</label><select id="repType" data-c="rep">'+
-  '<option value="all"'+(repType==="all"?" selected":"")+'>Rapport complet Musabaqa (Finance + Inscriptions)</option>'+
-  '<option value="fin"'+(repType==="fin"?" selected":"")+'>Rapport financier des souscriptions</option>'+
-  '<option value="insc"'+(repType==="insc"?" selected":"")+'>Liste des élèves inscrits par catégorie</option>'+
+/* ===== NOUVEAU : RAPPORTS AVEC CACHET & SIGNATURE ===== */
+const cachetSvg='<svg viewBox="0 0 200 200" style="width:105px;height:105px" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="92" fill="none" stroke="#17703f" stroke-width="5"/><circle cx="100" cy="100" r="78" fill="none" stroke="#17703f" stroke-width="2"/><text x="100" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#17703f">AL KHAIR RDC</text><text x="100" y="106" text-anchor="middle" font-size="12" font-weight="bold" fill="#17703f">GOMA — RDC</text><text x="100" y="128" text-anchor="middle" font-size="10" fill="#17703f">Association sans but lucratif</text><text x="100" y="164" text-anchor="middle" font-size="11" font-weight="bold" fill="#c8962e">CACHET OFFICIEL</text></svg>';
+function rapportsView(){
+  return '<h2>Rapports & Impression</h2><div class="card"><h3>Paramètres du rapport</h3>'+
+  '<label>Type de rapport</label><select id="repType">'+
+  '<option value="all"'+(repType==="all"?" selected":"")+'>Rapport complet (Souscriptions + Élèves)</option>'+
+  '<option value="subs"'+(repType==="subs"?" selected":"")+'>Souscriptions & Caisse</option>'+
+  '<option value="eleves"'+(repType==="eleves"?" selected":"")+'>Élèves inscrits par catégorie</option>'+
   '</select>'+
   '<label>Poste du signataire</label><select id="repRole">'+
   ['Président du Conseil d’Administration','Coordonnateur','Financier et caissière (trésoriers)','Secrétaire du Conseil','Chargé de programme','Logisticien'].map(r=>'<option'+(repSignRole===r?" selected":"")+'>'+E(r)+'</option>').join("")+
   '</select>'+
   '<label>Nom du signataire (facultatif)</label><input id="repName" value="'+E(repSignName)+'" placeholder="Ex. Jean Kambale">'+
-  '<div class="row"><button class="btn a" data-a="print">Imprimer / Enregistrer en PDF</button></div>'+
-  '<p class="mut">Le rapport inclut automatiquement le cachet AL KHAIR RDC et la ligne de signature.</p>'+
-  '</div>'+
-  '<div class="card"><h3>Aperçu</h3><div class="mut">Cliquez sur « Imprimer » : dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » pour obtenir le document final avec cachet et signature.</div></div>';
+  '<div class="row"><button class="btn" data-a="printRep">Imprimer / Enregistrer en PDF</button></div>'+
+  '<p class="mut">Le rapport inclut le cachet AL KHAIR RDC et la signature du responsable.</p></div>';
 }
-
-function stampHtml(){
-  return '<div style="text-align:center"><img class="stamp-img" src="'+STAMP+'" alt="Cachet AL KHAIR RDC" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">'+
-  '<svg viewBox="0 0 200 200" style="display:none;width:100px;height:100px" xmlns="http://www.w3.org/2000/svg">'+
-  '<circle cx="100" cy="100" r="92" fill="none" stroke="#17703f" stroke-width="5"/>'+
-  '<circle cx="100" cy="100" r="78" fill="none" stroke="#17703f" stroke-width="2"/>'+
-  '<text x="100" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#17703f">AL KHAIR RDC</text>'+
-  '<text x="100" y="106" text-anchor="middle" font-size="12" font-weight="bold" fill="#17703f">GOMA — RDC</text>'+
-  '<text x="100" y="128" text-anchor="middle" font-size="10" fill="#17703f">Association sans but lucratif</text>'+
-  '<text x="100" y="164" text-anchor="middle" font-size="11" font-weight="bold" fill="#c8962e">CACHET OFFICIEL</text>'+
-  '</svg></div>';
-}
-
-function buildReportHtml(){
+function buildRepHtml(){
   const now=new Date().toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
-  const sousTotal=S.subscriptions.reduce((s,x)=>s+(+x.montantSouscrit||0),0);
-  const payTotal=S.payments.reduce((s,x)=>s+(+x.montant||0),0);
-  const role=repSignRole||"Le Responsable";
-  const name=repSignName||"";
-
+  const totS=S.subscriptions.reduce((s,x)=>s+(+x.montantSouscrit||0),0),totP=S.payments.reduce((s,x)=>s+(+x.montant||0),0);
   let body='';
-  if(repType==="fin"||repType==="all"){
-    body+='<h3 style="margin:16px 0 6px;color:#17703f">1. Souscriptions & Versements</h3>'+
-      '<table><thead><tr><th>N°</th><th>Nom & Post-nom</th><th>Téléphone</th><th>Souscrit (USD)</th><th>Payé (USD)</th><th>Reste (USD)</th><th>Statut</th></tr></thead><tbody>'+
-      S.subscriptions.slice().sort((a,b)=>(a.nom||"").localeCompare(b.nom||"")).map((s,i)=>{
-        const p=payeDe(s.id),m=+s.montantSouscrit||0,r=Math.max(0,m-p);
-        const st=(p>=m&&m>0)?"Terminé":(p>0?"Avancé":"Non commencé");
-        return '<tr><td>'+(i+1)+'</td><td>'+E((s.nom||"")+" "+(s.postnom||""))+'</td><td>'+E(s.tel||"—")+'</td><td>'+m+'</td><td>'+p+'</td><td>'+r+'</td><td>'+st+'</td></tr>';
-      }).join("")+
-      '<tr><th colspan="3">TOTAUX</th><th>'+sousTotal+'</th><th>'+payTotal+'</th><th>'+Math.max(0,sousTotal-payTotal)+'</th><th></th></tr>'+
-      '</tbody></table>';
+  if(repType==="subs"||repType==="all"){
+    body+='<h3>Souscriptions & Versements</h3><table><tr><th>N°</th><th>Nom & Post-nom</th><th>Téléphone</th><th>Souscrit (USD)</th><th>Payé (USD)</th><th>Reste (USD)</th><th>Statut</th></tr>'+
+    S.subscriptions.slice().sort((a,b)=>(a.nom||"").localeCompare(b.nom||"")).map((s,i)=>{
+      const p=payeDe(s.id),m=+s.montantSouscrit||0,r=Math.max(0,m-p),st=(p>=m&&m>0)?"Terminé":(p>0?"Avancé":"Non commencé");
+      return '<tr><td>'+(i+1)+'</td><td>'+E((s.nom||"")+" "+(s.postnom||""))+'</td><td>'+E(s.tel||"—")+'</td><td>'+nf(m)+'</td><td>'+nf(p)+'</td><td>'+nf(r)+'</td><td>'+st+'</td></tr>';
+    }).join("")+'<tr><th colspan="3">TOTAUX</th><th>'+nf(totS)+'</th><th>'+nf(totP)+'</th><th>'+nf(Math.max(0,totS-totP))+'</th><th></th></tr></table>';
   }
-  if(repType==="insc"||repType==="all"){
-    const cats=[...new Set(S.students.map(s=>s.categorie||"Autre"))];
-    body+='<h3 style="margin:16px 0 6px;color:#17703f">'+(repType==="all"?"2. ":"")+'Élèves inscrits par catégorie</h3>';
-    if(!cats.length) body+='<p>Aucun élève inscrit.</p>';
+  if(repType==="eleves"||repType==="all"){
+    const all=allEleves(),cats=[...new Set(all.map(x=>x.categorie))].sort();
+    body+='<h3>Élèves inscrits par catégorie</h3>';
+    if(!cats.length)body+='<p>Aucun élève inscrit.</p>';
     cats.forEach(c=>{
-      const arr=S.students.filter(s=>(s.categorie||"Autre")===c).sort((a,b)=>(a.nom||"").localeCompare(b.nom||""));
-      body+='<p style="margin:10px 0 4px;font-weight:bold">Catégorie : '+E(c)+' ('+arr.length+' élève(s))</p>'+
-        '<table><thead><tr><th>N°</th><th>Nom de l’élève</th><th>Nombre de juzu</th><th>Madrasa</th><th>Enseignant</th></tr></thead><tbody>'+
-        arr.map((s,i)=>'<tr><td>'+(i+1)+'</td><td>'+E(s.nom)+'</td><td>'+E(s.juzu||"—")+'</td><td>'+E(s.madrasa||"—")+'</td><td>'+E(s.enseignant||"—")+'</td></tr>').join("")+
-        '</tbody></table>';
+      const arr=all.filter(x=>x.categorie===c).sort((a,b)=>a.name.localeCompare(b.name));
+      body+='<p style="font-weight:bold;margin:10px 0 4px">Catégorie : '+E(c)+' ('+arr.length+' élève(s))</p><table><tr><th>N°</th><th>Nom de l’élève</th><th>Nombre de juzu</th><th>Madrasa</th><th>Enseignant</th></tr>'+
+      arr.map((s,i)=>'<tr><td>'+(i+1)+'</td><td>'+E(s.name)+'</td><td>'+E(s.juz||"—")+'</td><td>'+E(s.madrasa||"—")+'</td><td>'+E(s.teacher||"—")+'</td></tr>').join("")+'</table>';
     });
   }
-
-  return '<div class="rep-head">'+
-    '<img src="'+LOGO+'" alt="Logo" onerror="this.style.display=\'none\'">'+
-    '<div style="text-align:right"><b>ALKHAIR GROUPE (AL KHAIR RDC)</b><br>Goma, commune de Kalisimbi, quartier Katoyi<br>Nord-Kivu, République Démocratique du Congo</div></div>'+
-    '<div class="rep-title"><h2>RAPPORT — MUSABAQA AL KHAIR RDC</h2><div>Fait à Goma, le '+now+'</div></div>'+
-    body+
-    '<div class="rep-foot">'+
-      '<div><div class="mut">Cachet de l’association</div>'+stampHtml()+'</div>'+
-      '<div class="sig-box"><div>Signature du responsable</div><div style="min-height:14px;font-weight:600">'+E(name)+'</div><div class="sig-line">'+E(role)+'</div></div>'+
-    '</div>';
+  const stamp = '<div style="text-align:center"><img src="'+cachetU()+'" width="105" style="width:105px;height:auto" alt="Cachet AL KHAIR RDC" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline\'"><span style="display:none">'+cachetSvg+'</span></div>';
+  return '<div class="c"><img src="'+logoU()+'" width="75"><h1>ALKHAIR GROUPE (AL KHAIR RDC)</h1><div style="font:12px sans-serif">Goma, commune de Kalisimbi, quartier Katoyi — Nord-Kivu, RDC</div><h2>RAPPORT — MUSABAQA AL KHAIR RDC</h2><p style="font:13px sans-serif">Fait à Goma, le '+now+'</p></div>'+
+  body+
+  '<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:40px;page-break-inside:avoid"><div><div style="font:12px sans-serif;margin-bottom:4px">Cachet de l’association</div>'+stamp+'</div>'+
+  '<div style="text-align:center;width:220px;font:13px sans-serif"><div>Signature du responsable</div><div style="min-height:16px;font-weight:700">'+E(repSignName)+'</div><div style="border-top:1px solid #000;margin-top:48px;padding-top:5px;font-weight:700">'+E(repSignRole)+'</div></div></div>';
 }
 
-/* ---------- POSTES / PROJETS / REUNIONS / EQUIPE ---------- */
-function postes(){
-  if(sel){
-    const p=P[sel],l=S.tasks.filter(t=>t.poste===sel);
-    return '<a class="l" data-a="back">← Tous les postes</a><div class="card"><span class="tag">'+E(p.o)+'</span><h2 style="margin:6px 0">'+E(p.n)+'</h2><b>Mission et responsabilités</b><ul>'+p.b.map(x=>"<li>"+E(x)+"</li>").join("")+"</ul>"+(S.members.filter(m=>m.poste===sel).length?'<div class="mut">Titulaire(s) : '+S.members.filter(m=>m.poste===sel).map(m=>E(m.name)).join(", ")+"</div>":"")+'</div><h3>Tâches du poste ('+l.length+")</h3>"+(l.map(taskH).join("")||'<p class="mut">Aucune tâche.</p>');
-  }
-  return "<h2>Postes du comité</h2>"+Object.keys(P).map(k=>'<div class="card" data-a="poste" data-id="'+k+'" style="cursor:pointer"><span class="tag'+(P[k].o==="Coordination"?"":" a")+'">'+E(P[k].o)+"</span><h3>"+E(P[k].n)+'</h3><div class="mut">'+S.tasks.filter(t=>t.poste===k&&!t.done).length+" tâche(s) en cours · Voir la fiche ›</div></div>").join("");
+function cotisH(){
+  const m = new Date().toISOString().slice(0,7);
+  return '<h2 style="margin:0 0 8px">💰 Cotisations — ' + m + '</h2>' +
+  '<p class="mut">5$ par membre pour ce mois.</p>' +
+  S.members.map(u => {
+    const paid = S.cotisations.find(c => c.uid === u.id && c.mois === m);
+    return '<div class="card"><b>'+E(u.name)+'</b><div class="mut">'+E(u.poste||'Membre')+'</div><div class="row">'+
+    (paid ? '<span class="tag">Payé ✓ le '+fmt(paid.date)+'</span><button class="btn s g" data-a="recuCot" data-id="'+u.id+'">Reçu</button>' : '<button class="btn s" data-a="payCotis" data-id="'+u.id+'">Encaisser 5$</button>') +
+    '</div></div>';
+  }).join('');
 }
-function proj(){
-  return '<div class="row sp"><h2 style="margin:0">Projets</h2>'+(canW()?'<button class="btn s" data-a="open" data-m="proj">+ Projet</button>':"")+"</div>"+
-  (S.projects.map(p=>{const l=S.tasks.filter(t=>t.project===p.id),d=l.filter(t=>t.done).length;return'<div class="card"><span class="tag a">'+(l.length?Math.round(100*d/l.length):0)+" %</span><h3>"+E(p.title)+'</h3><div class="mut">'+fmt(p.date)+" · "+E(p.desc)+"</div>"+(canW()?'<div class="row"><button class="btn s" data-a="open" data-m="task" data-p="'+p.id+'">+ Tâche</button><button class="btn s g" data-a="del" data-c="projects" data-id="'+p.id+'">Supprimer</button></div>':"")+l.map(taskH).join("")+"</div>"}).join("")||'<p class="mut">Aucun projet.</p>')+
-  (canW()&&!S.projects.some(p=>p.tpl)?'<div class="card"><h3>Modèle prêt à l’emploi</h3><div class="mut">Crée le projet « Musabaqa 2027 » (février) avec les tâches de chaque poste.</div><button class="btn" style="margin-top:8px" data-a="tpl">Créer la Musabaqa 2027</button></div>':"");
+function plus(){
+  const T=[["fin","Finance"],["cotis","Cotisations"],["subs","Souscriptions"],["eleves","Inscrits"],["rapports","Rapports"],["bes","Besoins"],["gal","Galerie"],["hist","Histoire"]];
+  if(isA())T.push(["team","Équipe"]);
+  if(!T.some(t=>t[0]===px))px="fin";
+  return '<div class="row" style="margin-bottom:8px">'+T.map(t=>'<button class="btn s'+(px===t[0]?"":" g")+'" data-a="pxsw" data-v="'+t[0]+'">'+t[1]+"</button>").join("")+"</div>"+
+  (px==="fin"?fin()+trCard():px==="cotis"?cotisH():px==="subs"?subsView():px==="eleves"?elevesView():px==="rapports"?rapportsView():px==="bes"?bes():px==="gal"?galH():px==="hist"?hist():team())
 }
-function meet(){
-  return '<div class="row sp"><h2 style="margin:0">Réunions</h2>'+(canW()?'<button class="btn s" data-a="open" data-m="meet">+ Convoquer</button>':"")+"</div>"+
-  (S.meetings.slice().sort((a,b)=>a.date<b.date?1:-1).map(m=>'<div class="card"><span class="tag'+(m.date<today()?" a":"")+'">'+(m.date<today()?"Passée":"À venir")+"</span><h3>"+E(m.title)+'</h3><div class="mut">'+fmt(m.date)+" · "+E(m.time||"—")+" · "+E(m.place||"—")+'</div><div class="pre" style="margin-top:8px"><b>Ordre du jour</b>\n'+E(m.agenda||"")+"</div>"+(m.minutes?'<div class="pre" style="margin-top:8px"><b>Compte rendu</b>\n'+E(m.minutes)+"</div>":"")+(canW()?'<div class="row"><button class="btn s g" data-a="open" data-m="meet" data-id="'+m.id+'">Modifier / compte rendu</button><button class="btn s g" data-a="wa" data-id="'+m.id+'">WhatsApp</button><button class="btn s g" data-a="del" data-c="meetings" data-id="'+m.id+'">Supprimer</button></div>':"")+"</div>").join("")||'<p class="mut">Aucune réunion.</p>');
-}
-function moreView(){
-  return '<h2>Plus</h2>'+
-  '<div class="card"><h3>Rapports & Impression</h3><div class="mut">Rapport financier, liste des élèves, cachet et signature.</div><div class="row"><button class="btn" data-a="tab" data-t="reports">Ouvrir les rapports</button></div></div>'+
-  '<div class="card"><h3>Postes du comité</h3><div class="mut">Fiches de poste et responsabilités.</div><div class="row"><button class="btn g" data-a="tab" data-t="postes">Voir les postes</button></div></div>'+
-  '<div class="card"><h3>Projets & tâches</h3><div class="mut">Suivi des projets et tâches.</div><div class="row"><button class="btn g" data-a="tab" data-t="proj">Voir les projets</button></div></div>'+
-  (isA()?'<div class="card"><h3>Équipe & accès</h3><div class="mut">Gérer les membres, rôles et postes.</div><div class="row"><button class="btn g" data-a="tab" data-t="team">Gérer l’équipe</button></div></div>':"");
-}
-function team(){
-  return "<h2>Équipe et accès</h2>"+S.members.map(m=>'<div class="card"><b>'+E(m.name)+'</b> <span class="mut">'+E(m.email)+'</span><div class="row"><select style="width:auto" data-c="role" data-id="'+m.id+'"'+(m.id===me.id?" disabled":"")+'>'+Object.keys(RL).map(r=>'<option value="'+r+'"'+(m.role===r?" selected":"")+">"+RL[r]+"</option>").join("")+'</select><select style="width:auto" data-c="poste" data-id="'+m.id+'"><option value="">Poste…</option>'+Object.keys(P).map(k=>'<option value="'+k+'"'+(m.poste===k?" selected":"")+">"+E(P[k].n)+"</option>").join("")+"</select>"+(m.id!==me.id?'<button class="btn s g" data-a="del" data-c="members" data-id="'+m.id+'">Retirer</button>':"")+"</div></div>").join("")+'<button class="btn" data-a="open" data-m="mem">+ Ajouter un membre</button><p class="mut">Le membre se connecte avec l’e-mail et le mot de passe provisoire que vous lui donnez.</p>';
-}
-
-/* ---------- FORMULAIRES MODAUX ---------- */
+const CATR=["Don","Cotisation","Souscription Musabaqa","Subvention","Activité","Autre"],CATD=["Logistique","Transport","Communication","Salle","Restauration","Médailles et trophées","Jury","Aide sociale","Frais administratifs","Autre"];
+const canApprove=()=>me&&(me.role==="admin"||me.poste==="coordonnateur"),counted=f=>f.type==="recette"||f.status==="approuvée"||!f.status;
+const yr=d=>String(d||today()).slice(0,4);
+function nextNo(type,date){const y=yr(date),n=S.finances.filter(f=>f.type===type&&yr(f.date)===y).reduce((m,f)=>Math.max(m,parseInt(String(f.no||"").split("-").pop(),10)||0),0)+1;return(type==="recette"?"BE":"BS")+"-"+y+"-"+String(n).padStart(3,"0")}
+function caisse(cur,mois){const all=S.finances.filter(f=>(f.currency||"USD")===cur&&counted(f)).sort((a,b)=>String(a.date||"")<String(b.date||"")?-1:String(a.date||"")>String(b.date||"")?1:String(a.no||"").localeCompare(String(b.no||"")));
+ const open=all.filter(f=>String(f.date||"").slice(0,7)<mois).reduce((s,f)=>s+(f.type==="recette"?1:-1)*(+f.amount),0);let run=open,ein=0,eout=0;
+ const lines=all.filter(f=>String(f.date||"").slice(0,7)===mois).map(f=>{const a=+f.amount;if(f.type==="recette"){ein+=a;run+=a}else{eout+=a;run-=a}return{f,run}});return{open,lines,ein,eout,close:run}}
+function fin(){if(!canFin())return'<p class="mut">Section réservée à l’administration, au coordonnateur, au président du CA et aux trésoriers.</p>';
+ const cur=fcur,K=caisse(cur,fm),solde=S.finances.filter(f=>(f.currency||"USD")===cur&&counted(f)).reduce((s,f)=>s+(f.type==="recette"?1:-1)*(+f.amount),0),pend=S.finances.filter(f=>f.type==="depense"&&f.status==="attente"),ca=canApprove();
+ return'<h2 style="margin:0 0 8px">Finance</h2><div class="row"><button class="btn s'+(cur==="USD"?"":" g")+'" data-a="fcsw" data-v="USD">USD</button><button class="btn s'+(cur==="CDF"?"":" g")+'" data-a="fcsw" data-v="CDF">CDF</button></div>'
+ +'<div class="card"><b>Solde de caisse ('+cur+')</b><div style="font-size:26px;font-weight:700">'+nf(solde)+'</div><div class="mut">Mois '+E(fm)+" : entrées "+nf(K.ein)+" · sorties "+nf(K.eout)+" · clôture "+nf(K.close)+"</div></div>"
+ +'<div class="row"><button class="btn s" data-a="open" data-m="fin" data-ty="recette">+ Bon d’entrée</button><button class="btn s" data-a="open" data-m="fin" data-ty="depense">+ Bon de sortie</button></div>'
+ +(pend.length?'<div class="card" style="border-color:var(--acc)"><b>Sorties à approuver ('+pend.length+")</b>"+pend.map(f=>'<div class="row sp" style="border-top:1px solid var(--bd);padding-top:6px"><span>'+E(f.no||"")+" · "+E(f.label)+'<br><span class="mut">'+nf(f.amount)+" "+E(f.currency)+" · "+E(f.payer||"")+"</span></span>"+(ca?'<span><button class="btn s" data-a="appr" data-id="'+f.id+'">Approuver</button> <button class="btn s g" data-a="rejt" data-id="'+f.id+'">Refuser</button></span>':'<span class="mut">En attente</span>')+"</div>").join("")+"</div>":"")
+ +'<div class="card"><label>Livre de caisse — mois</label><input id="fmv" type="month" value="'+fm+'"><div class="row"><button class="btn s g" data-a="fmgo">Afficher</button><button class="btn s g" data-a="lcp">Livre de caisse PDF</button><button class="btn s g" data-a="lcsv">Excel (CSV)</button></div></div>'
+ +'<div class="card"><b>Solde reporté : '+nf(K.open)+" "+cur+"</b></div>"
+ +(K.lines.map(({f,run})=>'<div class="card"><span class="tag'+(f.type==="recette"?"":" a")+'">'+E(f.no||(f.type==="recette"?"Entrée":"Sortie"))+"</span><h3>"+E(f.label)+'</h3><div class="mut">'+fmt(f.date)+" · "+E(f.cat)+(f.payer?" · "+E(f.payer):"")+(f.ref?" · pièce "+E(f.ref):"")+'</div><div><b style="color:'+(f.type==="recette"?"var(--pri)":"#c0392b")+'">'+(f.type==="recette"?"+":"−")+nf(f.amount)+"</b> · solde "+nf(run)+'</div><div class="row">'+(f.type==="recette"?'<button class="btn s" data-a="recu" data-id="'+f.id+'">Reçu</button><button class="btn s g" data-a="bent" data-id="'+f.id+'">Bon d’entrée</button>':'<button class="btn s g" data-a="bsor" data-id="'+f.id+'">Bon de sortie</button>')+(isA()||f.status==="attente"?'<button class="btn s g" data-a="del" data-c="finances" data-id="'+f.id+'">Supprimer</button>':"")+"</div></div>").join("")||'<p class="mut">Aucune opération validée ce mois-ci.</p>')}
+function lcHTML(cur,mois){const K=caisse(cur,mois);return'<div class="c"><img src="'+logoU()+'" width="80"><h1>AL KHAIR RDC</h1><h2>Livre de caisse — '+E(mois)+" ("+cur+')</h2></div><table><tr><th>Date</th><th>N° bon</th><th>Libellé</th><th>Tiers</th><th>Entrées</th><th>Sorties</th><th>Solde</th></tr><tr><td colspan="6"><b>Solde reporté</b></td><td><b>'+nf(K.open)+"</b></td></tr>"+K.lines.map(({f,run})=>"<tr><td>"+E(f.date)+"</td><td>"+E(f.no||"")+"</td><td>"+E(f.label)+"</td><td>"+E(f.payer||"")+"</td><td>"+(f.type==="recette"?nf(f.amount):"")+"</td><td>"+(f.type==="recette"?"":nf(f.amount))+"</td><td>"+nf(run)+"</td></tr>").join("")+'<tr><th colspan="4">Totaux du mois</th><th>'+nf(K.ein)+"</th><th>"+nf(K.eout)+"</th><th>"+nf(K.close)+"</th></tr></table><p>Solde de clôture : <b>"+nf(K.close)+" "+cur+'</b></p><table style="border:0;margin-top:40px"><tr><td style="border:0">Le Financier</td><td style="border:0">Le Coordonnateur</td><td style="border:0">Le Président du CA</td></tr></table>'}
+function bonHTML(f,sortie){return'<div class="dip" style="text-align:left"><div class="c"><img src="'+logoU()+'" width="70"><h1>AL KHAIR RDC</h1><h2>'+(sortie?"BON DE SORTIE":"BON D’ENTRÉE")+" N° "+E(f.no||f.id.slice(-4).toUpperCase())+"</h2></div><p>Date : <b>"+E(fmt(f.date))+"</b></p><p>"+(sortie?"Bénéficiaire":"Reçu de")+" : <b>"+E(f.payer||"—")+"</b></p><p>Motif : <b>"+E(f.label)+"</b> ("+E(f.cat)+")</p><p>Montant : <b>"+nf(f.amount)+" "+E(f.currency)+"</b></p><p>Mode de paiement : "+E(f.mode||"—")+(f.ref?" · Pièce : "+E(f.ref):"")+"</p>"+(sortie?"<p>Statut : <b>"+(f.status==="approuvée"?"Approuvé par "+E(f.approvedBy||"")+" le "+E(f.approvedAt||""):"En attente d’approbation")+"</b></p>":"")+'<table style="border:0;margin-top:40px"><tr>'+(sortie?'<td style="border:0">Le Demandeur</td><td style="border:0">Le Financier</td><td style="border:0">Le Coordonnateur (ordonnateur)</td><td style="border:0">Le Bénéficiaire</td>':'<td style="border:0">Le Remettant</td><td style="border:0">Le Financier</td>')+"</tr></table></div>"}
+function hist(){const l=S.history.slice().sort((a,b)=>String(a.when)<String(b.when)?-1:1);return'<div class="row sp"><h2 style="margin:0">Histoire du groupe</h2>'+(isA()?'<button class="btn s" data-a="open" data-m="hist">+ Ajouter</button>':"")+'</div><p class="mut">Parcours, projets et activités d’AL KHAIR RDC.</p>'+(l.map(x=>'<div class="card"><span class="tag a">'+E(x.when)+"</span><h3>"+E(x.title)+'</h3><div class="pre">'+E(x.text)+"</div>"+(isA()?'<div class="row"><button class="btn s g" data-a="open" data-m="hist" data-id="'+x.id+'">Modifier</button><button class="btn s g" data-a="del" data-c="history" data-id="'+x.id+'">Supprimer</button></div>':"")+"</div>").join("")||'<p class="mut">L’administration n’a pas encore rédigé l’historique.</p>')}
+const DEST=["Chargé de culte","Finance","CA (Conseil d’Administration)","Logisticien","Coordination","Archives"];
+function enLettres(n){n=Math.floor(Math.abs(+n)||0);if(n===0)return"zéro";
+ const u=["","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf"],d=["","","vingt","trente","quarante","cinquante","soixante"];
+ const c100=(x,fin)=>{if(x<20)return u[x];const t=Math.floor(x/10),q=x%10;
+  if(t<7)return d[t]+(q===1?" et un":q?"-"+u[q]:"");
+  if(t===7)return"soixante"+(q===1?" et onze":"-"+u[10+q]);
+  if(t===8)return"quatre-vingt"+(q?"-"+u[q]:(fin?"s":""));
+  return"quatre-vingt-"+u[10+q]};
+ const c1000=(x,fin)=>{const c=Math.floor(x/100),q=x%100;let o="";
+  if(c>0)o=(c===1?"cent":u[c]+" cent")+(q===0&&c>1&&fin?"s":"");
+  if(q>0)o+=(o?" ":"")+c100(q,fin);return o};
+ const m=Math.floor(n/1e6),k=Math.floor(n%1e6/1000),q=n%1000,o=[];
+ if(m)o.push(c1000(m,true)+" million"+(m>1?"s":""));
+ if(k)o.push((k===1?"":c1000(k,false)+" ")+"mille");
+ if(q)o.push(c1000(q,true));
+ return o.join(" ")}
+function montantLettres(a,cur){const v=Math.abs(+a)||0,e=Math.floor(v),c=Math.round((v-e)*100);
+ const nm=cur==="USD"?["dollar américain","dollars américains","cent","cents"]:cur==="CDF"?["franc congolais","francs congolais","centime","centimes"]:[cur||"","",""," "];
+ let t=enLettres(e)+" "+(e>1&&nm[1]?nm[1]:nm[0]);if(c)t+=" et "+enLettres(c)+" "+(c>1?nm[3]:nm[2]);
+ return t.trim().replace(/^./,x=>x.toUpperCase())}
+const rcNo=f=>f.no?(/^BE-/.test(f.no)?"RC-"+f.no.slice(3):f.no):"RC-"+String(f.date||today()).slice(0,4)+"-"+String(f.id||"").replace(/[^A-Za-z0-9]/g,"").slice(-4).toUpperCase();
+const cachetU=()=>new URL("cachet-alkhair.png",location.href).href;
+function recuPrint(f){
+ const payer=f.payer||(f.cat==="Cotisation"?String(f.label||"").replace(/^Cotisation\s*[-—–]\s*/,""):"")||"—";
+ let mot=(f.cat||"—")+(f.label?" — "+f.label:"");
+ if(f.cat==="Don")mot="Don à l’association";
+ else if(f.cat==="Cotisation"){let ms="";try{ms=new Date(String(f.date||today()).slice(0,7)+"-01T12:00:00").toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}catch(e){}mot="Cotisation mensuelle"+(ms?" — "+ms:"")}
+ const row=(a,b)=>'<tr><td style="width:34%;background:#f1f6f2"><b>'+a+'</b></td><td>'+b+'</td></tr>';
+ return printHTML("Reçu "+rcNo(f),
+  '<div class="dip" style="text-align:left;padding:22px 26px">'
+  +'<div style="display:flex;align-items:center;gap:14px;border-bottom:2px solid #17703f;padding-bottom:10px"><img src="'+logoU()+'" width="72" style="width:72px;height:auto" alt="">'
+  +'<div><h1 style="margin:0;font-size:24px">ALKHAIR RDC</h1><div style="font:12px/1.5 sans-serif">Association humanitaire, sociale et communautaire — Goma<br>Q. Katoyi, commune de Karisimbi — Nord-Kivu, RDC<br>Tél. : +243 976 505 226 · al.khair.rdc.officiel@gmail.com</div></div></div>'
+  +'<h2 style="text-align:center;margin:18px 0 2px;letter-spacing:1px">REÇU N° '+E(rcNo(f))+'</h2>'
+  +'<p class="c" style="font:13px sans-serif;margin:0 0 16px">Goma, le '+E(fmt(f.date||today()))+'</p>'
+  +'<table>'+row("Reçu de",E(payer))+row("Montant","<b style=\"font-size:20px\">"+nf(f.amount)+" "+E(f.currency||"USD")+"</b>")
+  +row("Arrêté à la somme de",E(montantLettres(f.amount,f.currency||"USD")))+row("Motif",E(mot))
+  +row("Mode de paiement",E(f.mode||"Espèces"))+'</table>'
+  +'<p style="margin:18px 0 0">Merci pour votre générosité. <i>Jazakum Allahu khayran.</i></p>'
+  +'<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;font:13px sans-serif"><div>Le donateur / le membre<br><br><br>…………………………</div>'
+  +'<div style="text-align:center">Le Financier / la Caissière<br><img src="'+cachetU()+'" width="105" style="width:105px;height:auto" alt=""><br>…………………………</div></div>'
+  +'<p style="font:11px sans-serif;color:#555;margin:14px 0 0;text-align:center">alkhair-rdc-org.github.io · Ce reçu est valable avec le cachet et la signature de l’association.</p></div>')}
+const ask=fn=>{job=fn;modal="pr";eid=null;render()};
+const cfgM=()=>Object.assign({hifz:30,tajwid:30,makharij:20,sawti:20,seuil:75},S.settings.find(x=>x.id==="musabaqa")||{});
+const mxT=c=>c.hifz+c.tajwid+c.makharij+c.sawti,sTot=o=>o?(+o.h)+(+o.t)+(+o.m)+(+o.s||0):null,sPct=(o,c)=>o?Math.round(1000*sTot(o)/mxT(c))/10:null;
+function allStu(){const a=[];S.registrations.filter(r=>r.status!=="refusée").forEach(r=>(r.students||[]).forEach((s,i)=>a.push({r,i,s})));return a}
+function quals(){const c=cfgM();return allStu().filter(x=>x.s.elim&&sPct(x.s.elim,c)>=c.seuil)}
+function ranks(){const a=quals().filter(x=>x.s.fin).sort((x,y)=>sTot(y.s.fin)-sTot(x.s.fin));a.forEach((x,k)=>{x.rank=k&&sTot(a[k-1].s.fin)===sTot(x.s.fin)?a[k-1].rank:k+1});return a}
+function sheet(a,stage){const c=cfgM(),M=mxT(c);return a.map(x=>'<div class="pb"><div class="c"><img src="'+logoU()+'" width="70"><h2>Fiche de cotation — '+(stage==="fin"?"Finale":"Éliminatoire")+'</h2><div>Musabaqa 2027</div></div><p><b>Élève :</b> '+E(x.s.name)+'<br><b>Madrasa :</b> '+E(x.r.madrasa)+'<br><b>Enseignant :</b> '+E(x.r.teacher)+'<br><b>Juzu présentés :</b> '+E(x.s.juz)+'</p><table><tr><th>Critère</th><th>Barème</th><th>Note</th></tr><tr><td>Hifz (mémorisation)</td><td>/ '+c.hifz+'</td><td></td></tr><tr><td>Tajwid</td><td>/ '+c.tajwid+'</td><td></td></tr><tr><td>Makharij al-huruf</td><td>/ '+c.makharij+'</td><td></td></tr><tr><td>Sawti (beauté de la voix)</td><td>/ '+c.sawti+'</td><td></td></tr><tr><th>Total</th><th>/ '+M+'</th><th></th></tr></table><p>Observations : ……………………………………………………</p><p>Jury : ………………… &nbsp; ………………… &nbsp; …………………</p></div>').join("")||"<p>Aucun élève.</p>"}
+function listHTML(stage){const c=cfgM(),M=mxT(c);
+ if(stage==="fin")return'<h2 class="c">Classement final — Musabaqa 2027</h2><table><tr><th>Rang</th><th>Élève</th><th>Madrasa</th><th>Total</th><th>%</th></tr>'+ranks().map(x=>"<tr><td>"+x.rank+"</td><td>"+E(x.s.name)+"</td><td>"+E(x.r.madrasa)+"</td><td>"+sTot(x.s.fin)+" / "+M+"</td><td>"+sPct(x.s.fin,c)+" %</td></tr>").join("")+"</table>";
+ return'<h2 class="c">Résultats de l’éliminatoire (seuil '+c.seuil+' %)</h2><table><tr><th>Élève</th><th>Madrasa</th><th>Total</th><th>%</th><th>Décision</th></tr>'+allStu().filter(x=>x.s.elim).sort((x,y)=>sTot(y.s.elim)-sTot(x.s.elim)).map(x=>"<tr><td>"+E(x.s.name)+"</td><td>"+E(x.r.madrasa)+"</td><td>"+sTot(x.s.elim)+" / "+M+"</td><td>"+sPct(x.s.elim,c)+" %</td><td>"+(sPct(x.s.elim,c)>=c.seuil?"Qualifié":"Non retenu")+"</td></tr>").join("")+"</table>"}
+const brevet=x=>'<div class="dip pb"><img src="'+logoU()+'" width="100"><h1>AL KHAIR RDC</h1><h2>Brevet de participation</h2><p>Musabaqa 2027</p><p>Décerné à</p><h1>'+E(x.s.name)+'</h1><p>Madrasa : '+E(x.r.madrasa)+'</p><p>en reconnaissance de sa participation au concours de récitation du Coran.</p><table style="border:0;margin-top:40px"><tr><td style="border:0">Le Coordonnateur</td><td style="border:0">Le Président du CA</td></tr></table></div>';
+function conc(){const c=cfgM(),M=mxT(c),fin=cs==="fin",L=fin?quals():allStu(),rk=ranks();
+ let h=(canW()?'<div class="card"><b>Barème du jury</b><div class="mut">Points maximum par critère et seuil de qualification (modifiables).</div><div class="row"><div style="flex:1"><label>Hifz</label><input id="bh" type="number" value="'+c.hifz+'"></div><div style="flex:1"><label>Tajwid</label><input id="bt" type="number" value="'+c.tajwid+'"></div></div><div class="row"><div style="flex:1"><label>Makharij</label><input id="bm" type="number" value="'+c.makharij+'"></div><div style="flex:1"><label>Sawti (voix)</label><input id="bw" type="number" value="'+c.sawti+'"></div></div><div class="row"><div style="flex:1"><label>Seuil de qualification (%)</label><input id="bs" type="number" value="'+c.seuil+'"></div></div><button class="btn s" style="margin-top:8px" data-a="bar">Enregistrer le barème</button></div>':"")
+ +'<div class="row" style="margin:8px 0"><button class="btn s'+(fin?" g":"")+'" data-a="csw" data-v="elim">Éliminatoire</button><button class="btn s'+(fin?"":" g")+'" data-a="csw" data-v="fin">Finale</button></div><div class="row"><button class="btn s g" data-a="fiche">Fiches vierges</button><button class="btn s g" data-a="clist">'+(fin?"Classement":"Résultats")+' PDF</button><button class="btn s g" data-a="brev">Brevets</button></div>'+(canW()?'<div class="row" style="margin-top:6px"><button class="btn s" data-a="pubr">Publier les résultats</button><button class="btn s g" data-a="unpubr">Retirer</button></div>':"");
+ if(fin&&!L.length)h+='<p class="mut">Aucun élève qualifié pour le moment : saisissez d’abord les notes de l’éliminatoire.</p>';
+ return h+L.map(x=>{const o=fin?x.s.fin:x.s.elim,id=x.r.id+"_"+x.i,y=rk.find(z=>z.r.id===x.r.id&&z.i===x.i),ok=o&&sPct(o,c)>=c.seuil,inp=(p,k,mx,v)=>'<input id="'+p+"_"+id+'" type="number" step="0.5" min="0" max="'+mx+'" placeholder="'+k+" /"+mx+'" value="'+(v==null?"":v)+'" style="width:23%">';
+  return'<div class="card">'+(o?'<span class="tag'+(fin||ok?"":" a")+'">'+(fin?(y?(y.rank===1?"1er":y.rank+"e"):"Noté"):(ok?"Qualifié":"Non retenu"))+"</span>":"")+"<h3>"+E(x.s.name)+'</h3><div class="mut">'+E(x.r.madrasa)+" · "+E(x.s.juz)+" juzu"+(o?" · "+sTot(o)+" / "+M+" ("+sPct(o,c)+" %)":"")+"</div>"+(canW()?'<div class="row">'+inp("h","Hifz",c.hifz,o&&o.h)+inp("t","Tajwid",c.tajwid,o&&o.t)+inp("m","Makharij",c.makharij,o&&o.m)+inp("s","Sawti",c.sawti,o&&o.s)+'</div><div class="row"><button class="btn s" data-a="note" data-id="'+x.r.id+'" data-i="'+x.i+'">Enregistrer</button><button class="btn s g" data-a="fstuC" data-id="'+x.r.id+'" data-i="'+x.i+'">Fiche</button><button class="btn s g" data-a="bstu" data-id="'+x.r.id+'" data-i="'+x.i+'">Brevet</button>'+(y?'<button class="btn s g" data-a="dip" data-id="'+x.r.id+'" data-i="'+x.i+'">Diplôme</button>':"")+"</div>":"")+"</div>"}).join("")}
+function bes(){const T={},P={Urgent:0,Important:1,Souhaitable:2};S.needs.filter(n=>!n.covered).forEach(n=>T[n.currency]=(T[n.currency]||0)+(+n.amount));const L=S.needs.slice().sort((a,b)=>(!!a.covered-!!b.covered)||((P[a.priority]??9)-(P[b.priority]??9)));
+ return'<div class="row sp"><h2 style="margin:0">État des besoins</h2>'+(canFin()?'<button class="btn s" data-a="open" data-m="need">+ Besoin</button>':"")+'</div><div class="card"><b>Reste à couvrir</b><div class="mut">'+(Object.keys(T).map(k=>nf(T[k])+" "+k).join(" · ")||"Tout est couvert")+'</div><div class="row"><button class="btn s g" data-a="bpdf">Imprimer l’état des besoins</button></div></div>'+(L.map(n=>'<div class="card"><span class="tag'+(n.covered?"":" a")+'">'+(n.covered?"Couvert":E(n.priority))+"</span><h3>"+E(n.label)+'</h3><div class="mut">'+nf(n.amount)+" "+E(n.currency)+"</div>"+(canFin()?'<div class="row"><button class="btn s g" data-a="tgn" data-id="'+n.id+'">'+(n.covered?"Rouvrir":"Marquer couvert ✓")+'</button><button class="btn s g" data-a="open" data-m="need" data-id="'+n.id+'">Modifier</button><button class="btn s g" data-a="del" data-c="needs" data-id="'+n.id+'">Supprimer</button></div>':"")+"</div>").join("")||'<p class="mut">Aucun besoin saisi.</p>')}
+function budH(p){const l=S.budgets.filter(b=>b.project===p.id),T={},can=canW()||canFin();l.forEach(b=>{const c=b.currency||"USD";T[c]=T[c]||{p:0,s:0};T[c].p+=+b.planned;T[c].s+=+b.spent});
+ return'<div class="card" style="border-color:var(--acc)"><b>Budget</b>'+(l.map(b=>'<div class="row sp" style="border-top:1px solid var(--bd);padding-top:6px"><span>'+E(b.label)+' <span class="mut">('+E(b.cat)+')</span></span><span>'+nf(b.spent)+" / "+nf(b.planned)+" "+E(b.currency)+"</span></div>"+(can?'<div class="row"><button class="btn s g" data-a="open" data-m="bud" data-id="'+b.id+'">Modifier</button><button class="btn s g" data-a="del" data-c="budgets" data-id="'+b.id+'">Supprimer</button></div>':"")).join("")||'<div class="mut">Aucune ligne de budget.</div>')+'<div class="mut" style="margin-top:6px">'+Object.keys(T).map(c=>"Dépensé "+nf(T[c].s)+" sur "+nf(T[c].p)+" "+c+" prévus").join(" · ")+'</div><div class="row">'+(can?'<button class="btn s" data-a="open" data-m="bud" data-p="'+p.id+'">+ Ligne</button>':"")+'<button class="btn s g" data-a="bpr" data-id="'+p.id+'">Imprimer le budget</button></div></div>'}
+const tbl=(h,rows)=>"<table><tr>"+h.map(x=>"<th>"+x+"</th>").join("")+"</tr>"+rows.map(r=>"<tr>"+r.map(x=>"<td>"+E(x)+"</td>").join("")+"</tr>").join("")+"</table>";
+function ranked(){return{all:allStu(),sc:ranks()}}
+function proj0(){return'<div class="row sp"><h2 style="margin:0">Projets</h2>'+(canW()?'<button class="btn s" data-a="open" data-m="proj">+ Projet</button>':"")+"</div>"+(S.projects.map(p=>{const l=S.tasks.filter(t=>t.project===p.id),d=l.filter(t=>t.done).length;return'<div class="card"><span class="tag a">'+(l.length?Math.round(100*d/l.length):0)+" %</span><h3>"+E(p.title)+'</h3><div class="mut">'+fmt(p.date)+" · "+E(p.desc)+"</div>"+(p.pdf?'<div class="row"><a class="btn s g" href="'+E(p.pdf)+'" target="_blank">📄 Voir le Document</a></div>':"")+(canW()?'<div class="row"><button class="btn s" data-a="autoTask" data-id="'+p.id+'">⚙️ Générer les tâches</button><button class="btn s" data-a="open" data-m="task" data-p="'+p.id+'">+ Tâche</button><button class="btn s g" data-a="bud" data-id="'+p.id+'">Budget</button><button class="btn s g" data-a="del" data-c="projects" data-id="'+p.id+'">Supprimer</button></div>':"")+(bp===p.id?budH(p):"")+l.map(taskH).join("")+"</div>"}).join("")||'<p class="mut">Aucun projet.</p>')+(canW()&&!S.projects.some(p=>p.tpl)?'<div class="card"><h3>Modèle prêt à l’emploi</h3><div class="mut">Crée le projet « Musabaqa 2027 » (février) avec les tâches de chaque poste.</div><button class="btn" style="margin-top:8px" data-a="tpl">Créer la Musabaqa 2027</button></div>':"")}
+function meet(){return'<div class="row sp"><h2 style="margin:0">Réunions</h2>'+(canW()?'<button class="btn s" data-a="open" data-m="meet">+ Convoquer</button>':"")+"</div>"+(S.meetings.slice().sort((a,b)=>a.date<b.date?1:-1).map(m=>'<div class="card"><span class="tag'+(m.date<today()?" a":"")+'">'+(m.date<today()?"Passée":"À venir")+"</span><h3>"+E(m.title)+'</h3><div class="mut">'+fmt(m.date)+" · "+E(m.time)+" · "+E(m.place)+(m.present&&m.present.length?" · "+m.present.length+" présent(s)":"")+'</div><div class="pre" style="margin-top:8px"><b>Ordre du jour</b>\n'+E(m.agenda)+"</div>"+(m.minutes?'<div class="pre" style="margin-top:8px"><b>Compte rendu</b>\n'+E(m.minutes)+"</div>":"")+(canW()?'<div class="row"><button class="btn s g" data-a="open" data-m="meet" data-id="'+m.id+'">Modifier / compte rendu</button><button class="btn s g" data-a="wa" data-id="'+m.id+'">WhatsApp</button><button class="btn s g" data-a="pv" data-id="'+m.id+'">PV / PDF</button><button class="btn s g" data-a="open" data-m="pres" data-id="'+m.id+'">Présence</button><button class="btn s g" data-a="rapm" data-id="'+m.id+'">Rappel</button><button class="btn s g" data-a="del" data-c="meetings" data-id="'+m.id+'">Supprimer</button></div>':"")+"</div>").join("")||'<p class="mut">Aucune réunion.</p>')}
+const dt=ts=>{try{return new Date(ts).toLocaleDateString("fr-FR")}catch(e){return""}};
+function pub(){let h='<h2>Espace public</h2><div class="row">'+[["reg","Inscriptions"],["res","Concours"],["sug","Suggestions"],["don","Dons"]].map(t=>'<button class="btn s'+(ps===t[0]?"":" g")+'" data-a="psub" data-s="'+t[0]+'">'+t[1]+"</button>").join("")+"</div>";
+ if(ps==="reg"){const L=S.registrations.slice().sort((a,b)=>b.ts-a.ts),n=L.reduce((a,r)=>a+(r.students||[]).length,0);
+  h+='<div class="card"><b>'+L.length+" madrasa(s) · "+n+' élève(s)</b><div class="mut">Musabaqa 2027</div><div class="row"><button class="btn s g" data-a="csv">Exporter (CSV)</button></div></div>';
+  h+=L.map(r=>'<div class="card"><span class="tag'+(r.status==="validée"?"":" a")+'">'+E(r.status||"nouvelle")+"</span><h3>"+E(r.madrasa)+'</h3><div class="mut">Enseignant : '+E(r.teacher)+(r.phone?" · "+E(r.phone):"")+" · "+dt(r.ts)+"</div><ol>"+(r.students||[]).map(s=>"<li>"+E(s.name)+" — "+E(s.juz)+" juzu</li>").join("")+"</ol>"+(canW()?'<div class="row"><button class="btn s" data-a="st" data-id="'+r.id+'" data-v="validée">Valider</button><button class="btn s g" data-a="st" data-id="'+r.id+'" data-v="refusée">Refuser</button><button class="btn s g" data-a="del" data-c="registrations" data-id="'+r.id+'">Supprimer</button></div>':"")+"</div>").join("");
+  if(!L.length)h+='<p class="mut">Aucune inscription pour le moment.</p>'}
+ if(ps==="sug"){const L=S.suggestions.slice().sort((a,b)=>b.ts-a.ts);h+=L.map(s=>'<div class="card"><span class="tag a">'+E(s.topic)+"</span><h3>"+E(s.name||"Anonyme")+'</h3><div class="mut">'+dt(s.ts)+'</div><div class="pre" style="margin-top:6px">'+E(s.message)+'</div><div class="row"><button class="btn s g" data-a="del" data-c="suggestions" data-id="'+s.id+'">Supprimer</button></div></div>').join("");if(!L.length)h+='<p class="mut">Aucune suggestion.</p>'}
+ if(ps==="don"){const L=S.donations.slice().sort((a,b)=>b.ts-a.ts),T={};L.filter(d=>d.confirmed).forEach(d=>T[d.currency]=(T[d.currency]||0)+d.amount);
+  h+='<div class="card"><b>Dons confirmés</b><div class="mut">'+(Object.keys(T).map(k=>T[k]+" "+k).join(" · ")||"Aucun")+"</div></div>"+L.map(d=>'<div class="card"><span class="tag'+(d.confirmed?"":" a")+'">'+(d.confirmed?"Confirmé":"À confirmer")+"</span><h3>"+E(d.amount)+" "+E(d.currency)+'</h3><div class="mut">'+E(d.name||"Anonyme")+" · "+dt(d.ts)+(d.note?" · "+E(d.note):"")+'</div><div class="row">'+(d.confirmed?'<button class="btn s" data-a="recuDon" data-id="'+d.id+'">Reçu</button>':'<button class="btn s" data-a="cf" data-id="'+d.id+'">Confirmer la réception</button>')+'<button class="btn s g" data-a="del" data-c="donations" data-id="'+d.id+'">Supprimer</button></div></div>').join("");if(!L.length)h+='<p class="mut">Aucun don déclaré.</p>'}
+ if(ps==="res")h+=conc();
+ return h}
+function team(){return"<h2>Équipe et accès</h2>"+S.members.map(m=>'<div class="card"><b>'+E(m.name)+'</b> <span class="mut">'+E(m.email)+'</span><div class="row"><select style="width:auto" data-c="role" data-id="'+m.id+'"'+(m.id===me.id?" disabled":"")+'>'+Object.keys(RL).map(r=>'<option value="'+r+'"'+(m.role===r?" selected":"")+">"+RL[r]+"</option>").join("")+'</select><select style="width:auto" data-c="poste" data-id="'+m.id+'"><option value="">Poste…</option>'+Object.keys(P).map(k=>'<option value="'+k+'"'+(m.poste===k?" selected":"")+">"+E(P[k].n)+"</option>").join("")+"</select>"+(m.id!==me.id?'<button class="btn s g" data-a="del" data-c="members" data-id="'+m.id+'">Retirer</button>':"")+"</div></div>").join("")+'<button class="btn" data-a="open" data-m="mem">+ Ajouter un membre</button><p class="mut">Le membre se connecte avec l’e-mail et le mot de passe provisoire que vous lui donnez.</p>'}
 const F=(l,i,v,t)=>"<label>"+l+"</label>"+(t==="ta"?'<textarea id="'+i+'">'+E(v)+"</textarea>":'<input id="'+i+'" type="'+(t||"text")+'" value="'+E(v)+'">');
-
-function mhtml(){
-  let f="";
-  if(modal==="meet"){
-    const x=eid?(S.meetings.find(y=>y.id===eid)||{}):{};
-    f="<h3>Réunion</h3>"+F("Titre","f1",x.title)+F("Date","f2",x.date||today(),"date")+F("Heure","f3",x.time||"10:00","time")+F("Lieu","f4",x.place)+F("Ordre du jour","f5",x.agenda,"ta")+F("Compte rendu (après la réunion)","f6",x.minutes,"ta");
-  }
-  if(modal==="proj") f="<h3>Nouveau projet</h3>"+F("Titre","f1")+F("Date","f2",today(),"date")+F("Description","f5","","ta");
-  if(modal==="task"){
-    const x=eid?(S.tasks.find(y=>y.id===eid)||{}):{};
-    f="<h3>Tâche</h3>"+F("Tâche","f1",x.title)+'<label>Poste</label><select id="f2">'+Object.keys(P).map(k=>'<option value="'+k+'"'+(x.poste===k?" selected":"")+'>'+E(P[k].n)+"</option>").join("")+'</select><label>Personne (facultatif)</label><select id="f3"><option value="">—</option>'+S.members.map(m=>'<option value="'+m.id+'"'+(x.assignee===m.id?" selected":"")+'>'+E(m.name)+"</option>").join("")+"</select>"+F("Date limite","f4",x.due||"","date");
-  }
-  if(modal==="mem"){
-    f="<h3>Nouveau membre</h3>"+F("Nom complet","f1")+F("E-mail","f2","","email")+F("Mot de passe provisoire (6 caractères min.)","f3","","password")+'<label>Rôle</label><select id="f4"><option value="membre">Simple membre</option><option value="conseil">Conseil</option><option value="coordination">Coordination</option><option value="admin">Administration</option></select><label>Poste</label><select id="f5"><option value="">—</option>'+Object.keys(P).map(k=>'<option value="'+k+'">'+E(P[k].n)+"</option>").join("")+"</select>";
-  }
-  if(modal==="sub"){
-    const x=eid?(S.subscriptions.find(y=>y.id===eid)||{}):{};
-    f="<h3>"+(eid?"Modifier la souscription":"Nouvelle souscription")+"</h3>"+
-      F("Nom","f1",x.nom)+F("Post-nom","f2",x.postnom)+F("Numéro de téléphone","f3",x.tel,"tel")+
-      F("Montant souscrit (USD)","f4",x.montantSouscrit||"","number");
-  }
-  if(modal==="pay"){
-    const s=eid?(S.subscriptions.find(y=>y.id===eid)||{}):{};
-    f="<h3>Enregistrer un versement</h3>"+
-      '<div class="mut" style="margin-bottom:8px">Souscripteur : <b>'+E(((s.nom||"")+" "+(s.postnom||""))||"—")+'</b> · Reste : <b>'+Math.max(0,(+s.montantSouscrit||0)-payeDe(s.id))+' USD</b></div>'+
-      F("Montant versé (USD)","f1","","number")+
-      F("Date","f2",today(),"date")+
-      F("Note / Référence","f3","");
-  }
-  if(modal==="stu"){
-    const x=eid?(S.students.find(y=>y.id===eid)||{}):{};
-    f="<h3>"+(eid?"Modifier l’élève":"Inscrire un élève")+"</h3>"+
-      F("Nom de l’élève","f1",x.nom)+
-      '<label>Catégorie</label><select id="f2">'+CATS.map(c=>'<option'+(x.categorie===c?" selected":"")+'>'+E(c)+"</option>").join("")+"</select>"+
-      F("Nombre de juzu (ex. 5)","f3",x.juzu||"","number")+
-      F("Madrasa","f4",x.madrasa)+
-      F("Nom de l’enseignant","f5",x.enseignant);
-  }
-  return '<div class="modal" data-a="close"><div>'+f+'<div class="err" id="me"></div><div class="row"><button class="btn" data-a="save">Enregistrer</button><button class="btn g" data-a="close2">Annuler</button></div></div></div>';
-}
-
-/* ---------- ACTIONS ---------- */
+function mhtml(){const x=eid?(S[modal==="meet"||modal==="pres"?"meetings":modal==="hist"?"history":modal==="plan"?"plans":modal==="bud"?"budgets":modal==="need"?"needs":modal==="sub"?"subscriptions":"projects"].find(y=>y.id===eid)||{}):{};let f="";
+ if(modal==="meet")f="<h3>Réunion</h3>"+F("Titre","f1",x.title)+F("Date","f2",x.date||today(),"date")+F("Heure","f3",x.time||"10:00","time")+F("Lieu","f4",x.place)+F("Ordre du jour","f5",x.agenda,"ta")+F("Compte rendu (après la réunion)","f6",x.minutes,"ta");
+ if(modal==="proj")f="<h3>Nouveau projet</h3>"+F("Titre","f1")+F("Date","f2",today(),"date")+F("Lien du document PDF (Google Drive)","f3",x.pdf)+F("Description","f5","","ta");
+ if(modal==="task")f="<h3>Nouvelle tâche</h3>"+F("Tâche","f1")+'<label>Poste</label><select id="f2">'+Object.keys(P).map(k=>'<option value="'+k+'">'+E(P[k].n)+"</option>").join("")+'</select><label>Personne (facultatif)</label><select id="f3"><option value="">—</option>'+S.members.map(m=>'<option value="'+m.id+'">'+E(m.name)+"</option>").join("")+"</select>"+F("Date limite","f4","","date");
+ if(modal==="mem")f="<h3>Nouveau membre</h3>"+F("Nom complet","f1")+F("E-mail","f2","","email")+F("Mot de passe provisoire (6 caractères min.)","f3")+'<label>Rôle</label><select id="f4"><option value="membre">Simple membre</option><option value="conseil">Conseil</option><option value="coordination">Coordination</option><option value="admin">Administration</option></select><label>Poste</label><select id="f5"><option value="">—</option>'+Object.keys(P).map(k=>'<option value="'+k+'">'+E(P[k].n)+"</option>").join("")+"</select>";
+ if(modal==="fin"){const rc=window._ty==="recette";f="<h3>"+(rc?"Bon d’entrée (recette)":"Bon de sortie (dépense)")+"</h3>"+F("Libellé / motif","f1")+F("Montant","f2","","number")+'<label>Devise</label><select id="f3"><option'+(fcur==="USD"?" selected":"")+'>USD</option><option'+(fcur==="CDF"?" selected":"")+'>CDF</option></select><label>Catégorie</label><select id="f4">'+(rc?CATR:CATD).map(c=>"<option>"+c+"</option>").join("")+"</select>"+F("Date","f5",today(),"date")+F(rc?"Reçu de (donateur ou membre)":"Bénéficiaire","f6")+'<label>Mode de paiement</label><select id="f7"><option>Airtel Money</option><option>Espèces</option><option>Banque</option><option>Autre</option></select>'+F("N° de pièce justificative (facture, reçu…)","f8")}
+ if(modal==="plan")f='<h3>Programme</h3><label>Période</label><select id="f0">'+["mensuel","trimestriel","annuel"].map(p=>'<option value="'+p+'"'+((x.period||pl)===p?" selected":"")+">"+p+"</option>").join("")+"</select>"+F("Libellé (ex. Janvier 2027, T2 2027)","f2",x.label)+F("Action","f1",x.title)+F("Détails","f5",x.desc,"ta");
+ if(modal==="hist")f="<h3>Historique</h3>"+F("Année ou période","f2",x.when)+F("Titre (projet, activité…)","f1",x.title)+F("Récit","f5",x.text,"ta");
+ if(modal==="gal")f="<h3>Nouvelle photo</h3>"+F("Titre","f1")+F("Date","f2",today(),"date")+F("Légende","f5","","ta")+'<label>Photo</label><input id="gf" type="file" accept="image/*"><label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input id="gp" type="checkbox" style="width:auto"> Publier sur la page publique</label>';
+ if(modal==="pres")f="<h3>Présence — "+E(x.title)+"</h3>"+S.members.map(u=>'<label style="display:flex;gap:8px;align-items:center;color:var(--tx);font-size:15px"><input type="checkbox" id="pc_'+u.id+'" style="width:auto"'+((x.present||[]).includes(u.id)?" checked":"")+">"+E(u.name)+"</label>").join("")+F("Invités et autres présents (noms)","f5",x.guests,"ta");
+ if(modal==="pr")f='<h3>Imprimer ou enregistrer en PDF</h3><label>Document destiné à</label><select id="fd">'+DEST.map(d=>"<option"+(d===dest?" selected":"")+">"+d+"</option>").join("")+'</select><p class="mut">Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » pour l’envoyer ensuite par WhatsApp ou par e-mail.</p>';
+ if(modal==="bud")f="<h3>Ligne de budget</h3>"+F("Poste de dépense","f1",x.label)+F("Montant prévu","f2",x.planned,"number")+F("Montant dépensé","f3",x.spent,"number")+'<label>Devise</label><select id="f4"><option'+(x.currency==="CDF"?"":" selected")+'>USD</option><option'+(x.currency==="CDF"?" selected":"")+'>CDF</option></select><label>Catégorie</label><select id="f5">'+["Salle","Sonorisation","Restauration","Médailles et trophées","Transport","Communication","Jury","Imprévus","Autre"].map(c=>"<option"+(x.cat===c?" selected":"")+">"+c+"</option>").join("")+"</select>";
+ if(modal==="need")f="<h3>Besoin de l’organisation</h3>"+F("Besoin","f1",x.label)+F("Montant estimé","f2",x.amount,"number")+'<label>Devise</label><select id="f3"><option'+(x.currency==="CDF"?"":" selected")+'>USD</option><option'+(x.currency==="CDF"?" selected":"")+'>CDF</option></select><label>Priorité</label><select id="f4">'+["Urgent","Important","Souhaitable"].map(c=>"<option"+(x.priority===c?" selected":"")+">"+c+"</option>").join("")+"</select>";
+ if(modal==="sub")f="<h3>"+(eid?"Modifier la souscription":"Nouvelle souscription")+"</h3>"+F("Nom","f1",x.nom)+F("Post-nom","f2",x.postnom)+F("Numéro de téléphone","f3",x.tel,"tel")+F("Montant souscrit (USD)","f4",x.montantSouscrit||"","number");
+ if(modal==="pay"){const s=S.subscriptions.find(y=>y.id===eid)||{};f="<h3>Enregistrer un versement</h3><div class='mut' style='margin-bottom:8px'>Souscripteur : <b>"+E(((s.nom||"")+" "+(s.postnom||""))||"—")+"</b> · Reste : <b>"+Math.max(0,(+s.montantSouscrit||0)-payeDe(s.id))+" USD</b></div>"+F("Montant versé (USD)","f1","","number")+F("Date","f2",today(),"date")+F("Note / Référence","f3","")}
+ if(modal==="stu"){
+   const isEdit=window._rid!=null&&window._rid!=="";
+   let st={};
+   if(isEdit){const r=S.registrations.find(y=>y.id===window._rid);st=(r&&r.students&&r.students[window._sidx])||{}}
+   f="<h3>"+(isEdit?"Modifier l’élève":"Ajouter un élève")+"</h3>"+F("Nom de l’élève","f1",st.name||"")+
+   '<label>Catégorie</label><select id="f2">'+["5 Juzu","10 Juzu","15 Juzu","20 Juzu","25 Juzu","30 Juzu"].map(c=>'<option'+(st.categorie===c?" selected":"")+'>'+c+"</option>").join("")+"</select>"+
+   F("Nombre de juzu","f3",st.juz||"","number")+F("Madrasa","f4",isEdit?(S.registrations.find(y=>y.id===window._rid)||{}).madrasa:"")+F("Enseignant","f5",isEdit?(S.registrations.find(y=>y.id===window._rid)||{}).teacher:"");
+ }
+ return'<div class="modal" data-a="close"><div>'+f+'<div class="err" id="me"></div><div class="row"><button class="btn" data-a="save">'+(modal==="pr"?"Continuer":"Enregistrer")+'</button><button class="btn g" data-a="close2">Annuler</button></div></div></div>'}
+const id_=()=>"x"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const fail=e=>alert("Action refusée ou impossible : "+(e&&e.code?e.code:"droits insuffisants"));
-
 const A={
-  tab(d){tab=d.t;sel=null;R()},
-  poste(d){sel=d.id;R()},
-  back(){sel=null;R()},
-  async login(){const o=$("er");o.textContent="";try{await signInWithEmailAndPassword(auth,V("em"),$("pw").value)}catch(e){o.textContent="E-mail ou mot de passe incorrect."}},
-  async reset(){const m=V("em");if(!m){$("er").textContent="Saisissez d’abord votre e-mail.";return}try{await sendPasswordResetEmail(auth,m);$("er").textContent="E-mail de réinitialisation envoyé."}catch(e){$("er").textContent="Impossible d’envoyer l’e-mail."}},
-  logout(){signOut(auth)},
-  open(d){modal=d.m;eid=d.id||null;window._p=d.p||"";render()},
-  close(d,ev){if(ev.target.classList.contains("modal"))A.close2()},
-  close2(){modal=null;eid=null;render()},
-  fsub(d){filterSub=d.v;R()},
-  fcat(d){filterCat=d.v;R()},
-
-  async addPay(){
-    const err=$("payErr");err.textContent="";
-    const nom=V("payNom"),mt=+V("payMontant"),dt=V("payDate")||today(),note=V("payNote");
-    if(!nom||!mt||mt<=0){err.textContent="Indiquez le nom du souscripteur et un montant valide.";return}
-    // Chercher la souscription correspondante par nom complet
-    const key=nom.toLowerCase().replace(/\s+/g," ");
-    const sub=S.subscriptions.find(s=>(((s.nom||"")+" "+(s.postnom||"")).toLowerCase().replace(/\s+/g," "))===key)
-      || S.subscriptions.find(s=>s.tel&&nom.includes(s.tel));
-    try{
-      await setDoc(doc(db,"payments",id_()),{subId:sub?sub.id:"",nom,montant:mt,date:dt,note,recuPar:me.name||me.email});
-      modal=null;render();
-    }catch(e){err.textContent="Échec : "+(e.code||"droits insuffisants")}
-  },
-
-  async save(){
-    const m=modal,t=V("f1");
-    if(!t){$("me").textContent="Le premier champ (nom/titre) est obligatoire.";return}
-    try{
-      if(m==="meet") await setDoc(doc(db,"meetings",eid||id_()),{title:t,date:V("f2"),time:V("f3"),place:V("f4"),agenda:V("f5"),minutes:V("f6")});
-      if(m==="proj") await setDoc(doc(db,"projects",id_()),{title:t,date:V("f2"),desc:V("f5")});
-      if(m==="task") await setDoc(doc(db,"tasks",eid||id_()),{project:window._p||"",title:t,poste:V("f2"),assignee:V("f3"),due:V("f4"),done:false});
-      if(m==="sub") await setDoc(doc(db,"subscriptions",eid||id_()),{nom:t,postnom:V("f2"),tel:V("f3"),montantSouscrit:+V("f4")||0,updatedAt:today()},{merge:true});
-      if(m==="pay"){
-        const s=S.subscriptions.find(x=>x.id===eid);
-        await setDoc(doc(db,"payments",id_()),{subId:eid,nom:s?((s.nom||"")+" "+(s.postnom||"")):"",montant:+t,date:V("f2")||today(),note:V("f3"),recuPar:me.name||me.email});
+async sendChat(){const i=$("chatIn");if(!i||!i.value.trim())return;const txt=i.value.trim();i.value="";try{await addDoc(collection(db,"chat"),{uid:me.id,name:me.name,msg:txt,ts:Date.now()})}catch(e){alert("Erreur d'envoi")}},
+ tab(d){tab=d.t;sel=null;history.pushState({t:tab},"");R()},poste(d){sel=d.id;history.pushState({t:tab,p:sel},"");R()},back(){history.back()},psub(d){ps=d.s;R()},
+ fsub(d){filterSub=d.v;R()},fstu(d){filterStu=d.v;R()},
+ async addPay(){
+   const err=$("payErr");if(err)err.textContent="";
+   const nom=V("payNom"),mt=+V("payMontant"),dtv=V("payDate")||today(),note=V("payNote");
+   if(!nom||!(mt>0)){if(err)err.textContent="Indiquez le nom et un montant valide.";return}
+   const key=nom.toLowerCase().replace(/\s+/g," ");
+   const sub=S.subscriptions.find(s=>(((s.nom||"")+" "+(s.postnom||"")).toLowerCase().replace(/\s+/g," "))===key);
+   try{
+     const finNo=nextNo("recette",dtv);
+     await setDoc(doc(db,"payments",id_()),{subId:sub?sub.id:"",nom,montant:mt,date:dtv,note,recuPar:me.name||me.email,finNo});
+     await setDoc(doc(db,"finances","sub_"+Date.now().toString(36)),{type:"recette",label:"Souscription Musabaqa — "+nom,amount:mt,currency:"USD",cat:"Souscription Musabaqa",date:dtv,payer:nom,mode:note||"Espèces",ref:"",no:finNo,status:"approuvée",by:me.name});
+     render();
+   }catch(e){if(err)err.textContent="Échec : "+(e.code||"droits insuffisants")}
+ },
+ async delStu(d){if(!confirm("Supprimer cet élève ?"))return;try{const r=S.registrations.find(x=>x.id===d.id);if(!r)return;const st=(r.students||[]).filter((_,i)=>i!=d.i);if(!st.length)await deleteDoc(doc(db,"registrations",d.id));else await updateDoc(doc(db,"registrations",d.id),{students:st})}catch(e){fail(e)}},
+ async payCotis(d){const u=S.members.find(x=>x.id===d.id);const m=new Date().toISOString().slice(0,7);try{await setDoc(doc(db,"cotisations", d.id+"_"+m), {uid:d.id, mois:m, amount:5, date:today(), name:u.name});await setDoc(doc(db,"finances", "cotis_"+d.id+"_"+m), {type:"recette", label:"Cotisation - "+u.name, amount:5, currency:"USD", cat:"Cotisation", date:today(), status:"approuvée", by:me.name, payer:u.name, mode:"Espèces", no:nextNo("recette",today())});alert("Cotisation enregistrée !")}catch(e){alert("Erreur : "+e.message)}},
+ async autoTask(d){if(!confirm("Générer automatiquement les tâches standard pour ce projet ?"))return;try{const b=writeBatch(db);TPL.forEach(x=>{b.set(doc(db,"tasks",id_()), {project:d.id, title:x[1], poste:x[0], assignee:"", due:"", done:false})});await b.commit();alert("Tâches générées avec succès !")}catch(e){alert("Erreur : "+e.message)}},
+ async st(d){try{await updateDoc(doc(db,"registrations",d.id),{status:d.v})}catch(e){fail(e)}},
+ async cf(d){const x=S.donations.find(y=>y.id===d.id)||{};try{await updateDoc(doc(db,"donations",d.id),{confirmed:true})}catch(e){fail(e);return}try{await setDoc(doc(db,"finances","don_"+d.id),{type:"recette",label:"Don"+(x.name?" — "+x.name:""),amount:x.amount,currency:x.currency,cat:"Don",date:today(),payer:x.name||"Anonyme",mode:"Airtel Money",ref:"",no:nextNo("recette",today()),status:"approuvée",by:me.name})}catch(e){}},
+ pvsw(d){pv=d.v;R()},plsw(d){pl=d.v;R()},pxsw(d){px=d.v;R()},fmgo(){fm=V("fmv")||fm;R()},
+ async tgp(d){const p=S.plans.find(y=>y.id===d.id);try{await updateDoc(doc(db,"plans",d.id),{done:!p.done})}catch(e){fail(e)}},
+ async bar(){const v=k=>parseFloat(V(k)),o={hifz:v("bh"),tajwid:v("bt"),makharij:v("bm"),sawti:v("bw"),seuil:v("bs")};if(Object.values(o).some(n=>isNaN(n)||n<0)){alert("Valeurs invalides.");return}try{await setDoc(doc(db,"settings","musabaqa"),o)}catch(e){fail(e)}},
+ csw(d){cs=d.v;R()},
+ async note(d){const c=cfgM(),id=d.id+"_"+d.i,h=parseFloat($("h_"+id).value),t=parseFloat($("t_"+id).value),m=parseFloat($("m_"+id).value),w=parseFloat($("s_"+id).value);if([h,t,m,w].some(isNaN)||h<0||t<0||m<0||w<0||h>c.hifz||t>c.tajwid||m>c.makharij||w>c.sawti){alert("Notes invalides : respectez le barème.");return}const r=S.registrations.find(y=>y.id===d.id),k=cs==="fin"?"fin":"elim",st=(r.students||[]).map((s,j)=>j==d.i?{...s,[k]:{h,t,m,s:w}}:s);try{await updateDoc(doc(db,"registrations",d.id),{students:st})}catch(e){fail(e)}},
+ fstuC(d){const x=allStu().find(y=>y.r.id===d.id&&y.i==d.i);ask(()=>printHTML("Fiche de cotation",sheet([x],cs)))},
+ fiche(){ask(()=>printHTML("Fiches de cotation",sheet(cs==="fin"?quals():allStu(),cs)))},
+ clist(){ask(()=>printHTML("Résultats",listHTML(cs)))},
+ brev(){ask(()=>printHTML("Brevets",allStu().map(brevet).join("")||"<p>Aucun élève.</p>"))},
+ bstu(d){const x=allStu().find(y=>y.r.id===d.id&&y.i==d.i);ask(()=>printHTML("Brevet",brevet(x)))},
+ dip(d){const x=ranks().find(y=>y.r.id===d.id&&y.i===d.i);if(!x)return;const c=cfgM(),k=x.rank,tx=k<=3?(k===1?"1re place":k+"e place"):"Certificat de participation";ask(()=>printHTML("Diplôme",'<div class="dip"><img src="'+logoU()+'" width="100"><h1>AL KHAIR RDC</h1><h2>Musabaqa 2027</h2><p>Décerné à</p><h1>'+E(x.s.name)+"</h1><p>Madrasa : "+E(x.r.madrasa)+" — "+E(x.s.juz)+' juzu</p><h2>'+tx+"</h2><p>Total : "+sTot(x.s.fin)+" / "+mxT(c)+'</p><table style="border:0;margin-top:40px"><tr><td style="border:0">Le Coordonnateur</td><td style="border:0">Le Président du CA</td></tr></table></div>'))},
+ recu(d){const f=S.finances.find(y=>y.id===d.id);if(f)ask(()=>recuPrint(f))},
+ recuDon(d){const x=S.donations.find(y=>y.id===d.id);if(!x)return;const f=S.finances.find(y=>y.id==="don_"+x.id)||{id:x.id,payer:x.name||"Anonyme",amount:x.amount,currency:x.currency,cat:"Don",label:"Don"+(x.name?" — "+x.name:""),date:new Date(x.ts||Date.now()).toISOString().slice(0,10),mode:"Airtel Money"};ask(()=>recuPrint(f))},
+ recuCot(d){const mo=new Date().toISOString().slice(0,7),kk=S.cotisations.find(c=>c.uid===d.id&&c.mois===mo),f=S.finances.find(y=>y.id==="cotis_"+d.id+"_"+mo),u=S.members.find(x=>x.id===d.id)||{};ask(()=>recuPrint(f||{id:d.id,payer:u.name,amount:kk?kk.amount:5,currency:"USD",cat:"Cotisation",label:"Cotisation mensuelle",date:kk?kk.date:today(),mode:"Espèces"}))},
+ pv(d){const m=S.meetings.find(y=>y.id===d.id);ask(()=>printHTML("Procès-verbal",'<div class="c"><img src="'+logoU()+'" width="80"><h1>AL KHAIR RDC</h1><h2>Procès-verbal de réunion</h2></div><p><b>'+E(m.title)+"</b><br>"+E(fmt(m.date))+" à "+E(m.time)+" — "+E(m.place)+'</p><h3>Ordre du jour</h3><p style="white-space:pre-line">'+E(m.agenda)+'</p><h3>Compte rendu</h3><p style="white-space:pre-line">'+E(m.minutes||"…")+"</p><h3>Présence</h3><p>Présents : "+E(S.members.filter(u=>(m.present||[]).includes(u.id)).map(u=>u.name).concat(m.guests?[m.guests]:[]).join(", ")||"—")+"</p><p>Absents : "+E(S.members.filter(u=>!(m.present||[]).includes(u.id)).map(u=>u.name).join(", ")||"—")+"</p><p>Le secrétaire : ………………… &nbsp; Le président : …………………</p>"))},
+ async ptr(){if(!confirm("Publier les totaux sur la page publique ?"))return;try{await setDoc(doc(db,"transparence","main"),snap());alert("Publié ✓")}catch(e){fail(e)}},
+ async rtr(){if(!confirm("Retirer la page de transparence ?"))return;try{await deleteDoc(doc(db,"transparence","main"))}catch(e){fail(e)}},
+ async pubr(){const c=cfgM();if(!confirm("Publier la liste des qualifiés et le classement sur la page publique ?"))return;const q=quals().map(x=>({name:x.s.name,madrasa:x.r.madrasa})).sort((a,b)=>a.name.localeCompare(b.name)),f=ranks().map(x=>({rank:x.rank,name:x.s.name,madrasa:x.r.madrasa,pct:sPct(x.s.fin,c)}));try{await setDoc(doc(db,"resultats","musabaqa"),{updated:Date.now(),edition:"Musabaqa 2027",seuil:c.seuil,qualified:q,final:f});alert("Résultats publiés ✓")}catch(e){fail(e)}},
+ async unpubr(){if(!confirm("Retirer les résultats de la page publique ?"))return;try{await deleteDoc(doc(db,"resultats","musabaqa"))}catch(e){fail(e)}},
+ async gpub(d){const g=S.galerie.find(y=>y.id===d.id);try{await updateDoc(doc(db,"galerie",d.id),{public:!g.public})}catch(e){fail(e)}},
+ rapm(d){const m=S.meetings.find(y=>y.id===d.id);window.open("https://wa.me/?text="+encodeURIComponent("⏰ *Rappel — AL KHAIR RDC*\nRéunion : "+m.title+"\n📅 "+fmt(m.date)+" à "+m.time+"\n📍 "+m.place+"\n\nMerci de confirmer votre présence."),"_blank")},
+ rapt(){const l=S.tasks.filter(t=>!t.done&&t.due&&t.due<today());if(!l.length){alert("Aucune tâche en retard 👍");return}window.open("https://wa.me/?text="+encodeURIComponent("⏰ *Rappel des tâches en retard — AL KHAIR RDC*\n\n"+l.map(t=>"• "+t.title+" ("+(P[t.poste]?P[t.poste].n:"")+(t.assignee?" — "+((S.members.find(u=>u.id===t.assignee)||{}).name||""):"")+") — échéance "+fmt(t.due)).join("\n")+"\n\nMerci de faire le point."),"_blank")},
+ bud(d){bp=bp===d.id?null:d.id;R()},
+ bpr(d){const p=S.projects.find(y=>y.id===d.id),l=S.budgets.filter(b=>b.project===d.id);ask(()=>printHTML("Budget",'<div class="c"><img src="'+logoU()+'" width="80"><h1>AL KHAIR RDC</h1><h2>Budget — '+E(p.title)+"</h2></div>"+tbl(["Poste","Catégorie","Prévu","Dépensé","Devise"],l.map(b=>[b.label,b.cat,nf(b.planned),nf(b.spent),b.currency]))))},
+ bpdf(){ask(()=>printHTML("État des besoins",'<div class="c"><img src="'+logoU()+'" width="80"><h1>AL KHAIR RDC</h1><h2>État des besoins</h2></div>'+tbl(["Besoin","Priorité","Montant","Devise","État"],S.needs.map(n=>[n.label,n.priority,nf(n.amount),n.currency,n.covered?"Couvert":"À couvrir"]))))},
+ async tgn(d){const n=S.needs.find(y=>y.id===d.id);try{await updateDoc(doc(db,"needs",d.id),{covered:!n.covered})}catch(e){fail(e)}},
+ fcsw(d){fcur=d.v;R()},
+ async appr(d){try{await updateDoc(doc(db,"finances",d.id),{status:"approuvée",approvedBy:me.name,approvedAt:today()})}catch(e){fail(e)}},
+ async rejt(d){if(!confirm("Refuser cette sortie ?"))return;try{await updateDoc(doc(db,"finances",d.id),{status:"refusée",approvedBy:me.name,approvedAt:today()})}catch(e){fail(e)}},
+ lcp(){ask(()=>printHTML("Livre de caisse",lcHTML(fcur,fm)))},
+ bent(d){const f=S.finances.find(y=>y.id===d.id);ask(()=>printHTML("Bon d’entrée",bonHTML(f,false)))},
+ bsor(d){const f=S.finances.find(y=>y.id===d.id);ask(()=>printHTML("Bon de sortie",bonHTML(f,true)))},
+ lcsv(){const K=caisse(fcur,fm),q=s=>'"'+String(s==null?"":s).replace(/"/g,'""')+'"',r=[["Date","N° bon","Libellé","Tiers","Entrées","Sorties","Solde"],["","","Solde reporté","","","",K.open]];K.lines.forEach(({f,run})=>r.push([f.date,f.no,f.label,f.payer,f.type==="recette"?f.amount:"",f.type==="recette"?"":f.amount,run]));r.push(["","","Clôture","",K.ein,K.eout,K.close]);
+  const b=new Blob(["\ufeff"+r.map(l=>l.map(q).join(",")).join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="livre-de-caisse-"+fm+"-"+fcur+".csv";a.click()},
+ rap(){ask(()=>A.rap0())},rap0(){const L=S.finances.filter(f=>(f.date||"").slice(0,7)===fm).sort((a,b)=>a.date<b.date?-1:1),T={};L.forEach(f=>{const c=f.currency||"USD";T[c]=T[c]||{r:0,d:0};T[c][f.type==="recette"?"r":"d"]+=+f.amount});
+  printHTML("Rapport financier "+fm,'<div class="c"><img src="'+logoU()+'" width="90"><h1>AL KHAIR RDC</h1><h2>Rapport financier — '+E(fm)+'</h2></div><table><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Recette</th><th>Dépense</th></tr>'+L.map(f=>"<tr><td>"+E(f.date)+"</td><td>"+E(f.label)+"</td><td>"+E(f.cat)+"</td><td>"+(f.type==="recette"?nf(f.amount)+" "+E(f.currency):"")+"</td><td>"+(f.type==="recette"?"":nf(f.amount)+" "+E(f.currency))+"</td></tr>").join("")+"</table><h3>Totaux du mois</h3>"+(Object.keys(T).map(c=>"<p>"+c+" : entrées "+nf(T[c].r)+", sorties "+nf(T[c].d)+", solde <b>"+nf(T[c].r-T[c].d)+"</b></p>").join("")||"<p>Aucune opération.</p>")+"<p>Établi par : "+E(me.name)+" le "+new Date().toLocaleDateString("fr-FR")+"</p>")},
+ csv(){const q=s=>'"'+String(s==null?"":s).replace(/"/g,'""')+'"',r=[["Madrasa","Enseignant","Téléphone","Élève","Juzu","Statut"]];S.registrations.forEach(x=>(x.students||[]).forEach(s=>r.push([x.madrasa,x.teacher,x.phone,s.name,s.juz,x.status])));
+  const b=new Blob(["\ufeff"+r.map(l=>l.map(q).join(",")).join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="musabaqa-2027.csv";a.click()},
+ async login(){const o=$("er");o.textContent="";try{await signInWithEmailAndPassword(auth,V("em"),$("pw").value)}catch(e){o.textContent="E-mail ou mot de passe incorrect."}},
+ async reset(){const m=V("em");if(!m){$("er").textContent="Saisissez d’abord votre e-mail.";return}try{await sendPasswordResetEmail(auth,m);$("er").textContent="E-mail de réinitialisation envoyé."}catch(e){$("er").textContent="Impossible d’envoyer l’e-mail."}},
+ logout(){signOut(auth)},
+ open(d){modal=d.m;eid=d.id||null;window._p=d.p;window._ty=d.ty;window._rid=d.m==="stu"?d.id:null;window._sidx=d.m==="stu"?parseInt(d.i,10):null;render()},
+ close(d,ev){if(ev.target.classList.contains("modal"))A.close2()},close2(){modal=null;eid=null;window._rid=null;window._sidx=null;render()},
+ printRep(){if($("repType"))repType=$("repType").value;if($("repRole"))repSignRole=$("repRole").value;if($("repName"))repSignName=$("repName").value.trim();ask(()=>printHTML("Rapport Musabaqa",buildRepHtml()))},
+ async save(){
+  if(modal==="pr"){dest=V("fd");const j=job;modal=null;render();if(j)j();return}
+  if(modal==="pres"){const pr=S.members.filter(u=>{const c=$("pc_"+u.id);return c&&c.checked}).map(u=>u.id);try{await updateDoc(doc(db,"meetings",eid),{present:pr,guests:V("f5")});modal=null;eid=null;render()}catch(e){$("me").textContent="Échec : "+(e.code||"droits insuffisants")}return}
+  const m=modal,t=V("f1");if(!t){$("me").textContent="Le titre est obligatoire.";return}
+  try{
+   if(m==="meet")await setDoc(doc(db,"meetings",eid||id_()),{title:t,date:V("f2"),time:V("f3"),place:V("f4"),agenda:V("f5"),minutes:V("f6"),present:(S.meetings.find(y=>y.id===eid)||{}).present||[],guests:(S.meetings.find(y=>y.id===eid)||{}).guests||""});
+   if(m==="proj")await setDoc(doc(db,"projects",id_()),{title:t,date:V("f2"),pdf:V("f3"),desc:V("f5")});
+   if(m==="gal"){const fl=$("gf").files&&$("gf").files[0];if(!fl){$("me").textContent="Choisissez une photo.";return}const img=await readImg(fl);await setDoc(doc(db,"galerie",id_()),{title:t,caption:V("f5"),date:V("f2")||today(),img,public:!!$("gp").checked,by:me.name,ts:Date.now()})}
+   if(m==="fin"){const a=parseFloat(V("f2"));if(!(a>0)){$("me").textContent="Montant invalide.";return}const ty=window._ty||"depense",dtv=V("f5")||today();await setDoc(doc(db,"finances",id_()),{type:ty,label:t,amount:a,currency:V("f3"),cat:V("f4"),date:dtv,payer:V("f6"),mode:V("f7"),ref:V("f8"),no:nextNo(ty,dtv),status:ty==="recette"?"approuvée":"attente",by:me.name});fcur=V("f3")}
+   if(m==="plan"){pl=V("f0");await setDoc(doc(db,"plans",eid||id_()),{period:pl,label:V("f2")||"—",title:t,desc:V("f5"),done:!!(S.plans.find(y=>y.id===eid)||{}).done})}
+   if(m==="hist")await setDoc(doc(db,"history",eid||id_()),{when:V("f2")||"—",title:t,text:V("f5")});
+   if(m==="bud")await setDoc(doc(db,"budgets",eid||id_()),{project:window._p||(S.budgets.find(y=>y.id===eid)||{}).project||"",label:t,planned:parseFloat(V("f2"))||0,spent:parseFloat(V("f3"))||0,currency:V("f4"),cat:V("f5")});
+   if(m==="need"){const o=S.needs.find(y=>y.id===eid)||{};await setDoc(doc(db,"needs",eid||id_()),{label:t,amount:parseFloat(V("f2"))||0,currency:V("f3"),priority:V("f4"),covered:!!o.covered})}
+   if(m==="task")await setDoc(doc(db,"tasks",id_()),{project:window._p||"",title:t,poste:V("f2"),assignee:V("f3"),due:V("f4"),done:false});
+   if(m==="sub")await setDoc(doc(db,"subscriptions",eid||id_()),{nom:t,postnom:V("f2"),tel:V("f3"),montantSouscrit:+V("f4")||0,updatedAt:today()},{merge:true});
+   if(m==="pay"){const mt=+t;if(!(mt>0)){$("me").textContent="Montant invalide.";return}const s=S.subscriptions.find(x=>x.id===eid);const dtv=V("f2")||today(),note=V("f3");const finNo=nextNo("recette",dtv);await setDoc(doc(db,"payments",id_()),{subId:eid||"",nom:s?((s.nom||"")+" "+(s.postnom||"")):"",montant:mt,date:dtv,note,recuPar:me.name||me.email,finNo});await setDoc(doc(db,"finances","sub_"+Date.now().toString(36)),{type:"recette",label:"Souscription Musabaqa — "+(s?((s.nom||"")+" "+(s.postnom||"")):""),amount:mt,currency:"USD",cat:"Souscription Musabaqa",date:dtv,payer:s?((s.nom||"")+" "+(s.postnom||"")):"",mode:note||"Espèces",ref:"",no:finNo,status:"approuvée",by:me.name})}
+   if(m==="stu"){
+     const juz=+V("f3")||0,cat=V("f2"),mad=V("f4"),tea=V("f5");
+     if(window._rid){
+       const r=S.registrations.find(y=>y.id===window._rid);if(!r)throw new Error("notfound");
+       const st=(r.students||[]).map((s,i)=>i===window._sidx?{...s,name:t,juz,categorie:cat}:s);
+       await updateDoc(doc(db,"registrations",window._rid),{students:st,madrasa:mad,teacher:tea});
+     }else{
+       await setDoc(doc(db,"registrations",id_()),{madrasa:mad,teacher:tea,phone:"",status:"validée",ts:Date.now(),students:[{name:t,juz,categorie:cat}]});
+     }
+   }
+   if(m==="mem"){const em=V("f2"),pw=V("f3");if(!em||pw.length<6){$("me").textContent="E-mail et mot de passe (6 caractères min.) requis.";return}
+    const a2=initializeApp(cfg,"s"+Date.now()),au=getAuth(a2),c=await createUserWithEmailAndPassword(au,em,pw);await signOut(au);
+    await setDoc(doc(db,"members",c.user.uid),{name:t,email:em,role:V("f4"),poste:V("f5")})}
+   modal=null;eid=null;window._rid=null;window._sidx=null;render()}catch(e){$("me").textContent="Échec : "+(e.code||"droits insuffisants")}},
+ async del(d){if(!confirm("Supprimer cet élément ?"))return;try{await deleteDoc(doc(db,d.c,d.id))}catch(e){fail(e)}},
+ async tog(d){const t=S.tasks.find(x=>x.id===d.id);try{await updateDoc(doc(db,"tasks",d.id),{done:!t.done})}catch(e){fail(e)}},
+ async tpl(){try{const b=writeBatch(db),pid=id_();b.set(doc(db,"projects",pid),{title:"Musabaqa 2027",date:"2027-02-01",desc:"Concours coranique, février 2027",tpl:true});TPL.forEach(x=>b.set(doc(db,"tasks",id_()),{project:pid,title:x[1],poste:x[0],assignee:"",due:"",done:false}));await b.commit()}catch(e){fail(e)}},
+ wa(d){const m=S.meetings.find(x=>x.id===d.id);open("https://wa.me/?text="+encodeURIComponent("📢 *AL KHAIR RDC — Convocation*\n"+m.title+"\n📅 "+fmt(m.date)+" à "+m.time+"\n📍 "+m.place+"\n\nOrdre du jour :\n"+m.agenda),"_blank")}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset,e)});
+document.addEventListener("change",async e=>{const s=e.target.closest("[data-c]");if(!s)return;try{await updateDoc(doc(db,"members",s.dataset.id),{[s.dataset.c]:s.value})}catch(x){fail(x)}});
+function sub(){subs.forEach(u=>u());subs=[];["meetings","projects","tasks","members","registrations","suggestions","donations","finances","plans","history","settings","budgets","needs","galerie","transparence","resultats","chat","cotisations","subscriptions","payments"].forEach(c=>subs.push(onSnapshot(collection(db,c),s=>{
+  const oldLen = S[c] ? S[c].length : 0;
+  S[c]=s.docs.map(d=>({...d.data(),id:d.id}));
+  if(c === "chat") {
+    S[c].sort((a,b)=>a.ts - b.ts);
+    if(S[c].length > oldLen && oldLen > 0) {
+      const last = S[c][S[c].length - 1];
+      if(last && last.ts > lastMsgTime && last.name !== me.name) {
+        showNotif(last.name + " : " + last.msg);
+        new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg').play().catch(()=>{});
       }
-      if(m==="stu") await setDoc(doc(db,"students",eid||id_()),{nom:t,categorie:V("f2"),juzu:+V("f3")||0,madrasa:V("f4"),enseignant:V("f5")},{merge:true});
-      if(m==="mem"){
-        const em=V("f2"),pw=V("f3");
-        if(!em||pw.length<6){$("me").textContent="E-mail et mot de passe (6 caractères min.) requis.";return}
-        const a2=initializeApp(cfg,"tmp"+id_()),au=getAuth(a2);
-        await setPersistence(au,inMemoryPersistence);
-        try{
-          const c=await createUserWithEmailAndPassword(au,em,pw);
-          await setDoc(doc(db,"members",c.user.uid),{name:t,email:em,role:V("f4"),poste:V("f5")});
-        }finally{await deleteApp(a2)}
-      }
-      modal=null;eid=null;render();
-    }catch(e){$("me").textContent="Échec : "+(e.code||"droits insuffisants")}
-  },
-
-  async del(d){
-    if(!confirm("Supprimer cet élément ?"))return;
-    try{
-      if(d.c==="subscriptions"){
-        // Supprimer aussi les versements liés
-        const b=writeBatch(db);
-        b.delete(doc(db,"subscriptions",d.id));
-        S.payments.filter(p=>p.subId===d.id).forEach(p=>b.delete(doc(db,"payments",p.id)));
-        await b.commit();
-      }else{
-        await deleteDoc(doc(db,d.c,d.id));
-      }
-    }catch(e){fail(e)}
-  },
-
-  async tog(d){const t=S.tasks.find(x=>x.id===d.id);try{await updateDoc(doc(db,"tasks",d.id),{done:!t.done})}catch(e){fail(e)}},
-
-  async tpl(){
-    try{
-      const b=writeBatch(db),pid=id_();
-      b.set(doc(db,"projects",pid),{title:"Musabaqa 2027",date:"2027-02-01",desc:"Concours coranique, février 2027",tpl:true});
-      TPL.forEach(x=>b.set(doc(db,"tasks",id_()),{project:pid,title:x[1],poste:x[0],assignee:"",due:"",done:false}));
-      await b.commit();
-    }catch(e){fail(e)}
-  },
-
-  wa(d){
-    const m=S.meetings.find(x=>x.id===d.id);
-    open("https://wa.me/?text="+encodeURIComponent("📢 *AL KHAIR RDC — Convocation*\n"+m.title+"\n📅 "+fmt(m.date)+" à "+(m.time||"")+"\n📍 "+(m.place||"")+"\n\nOrdre du jour :\n"+(m.agenda||"")),"_blank");
-  },
-
-  print(){
-    // Sauvegarder les paramètres du rapport
-    const rt=$("repType"),rr=$("repRole"),rn=$("repName");
-    if(rt) repType=rt.value;
-    if(rr) repSignRole=rr.value;
-    if(rn) repSignName=rn.value.trim();
-    // Construire le rapport dans la zone d'impression
-    $("printArea").innerHTML=buildReportHtml();
-    window.print();
+    }
+    if(S[c].length > 0) lastMsgTime = S[c][S[c].length - 1].ts;
   }
-};
-
-document.addEventListener("click",e=>{
-  const b=e.target.closest("[data-a]");
-  if(b&&A[b.dataset.a]) A[b.dataset.a](b.dataset,e);
-});
-
-document.addEventListener("keydown",e=>{
-  if(e.key==="Enter"&&e.target.id==="pw"){e.preventDefault();A.login()}
-  if(e.key==="Escape"&&modal) A.close2();
-});
-
-document.addEventListener("change",async e=>{
-  const s=e.target.closest("[data-c]");
-  if(!s)return;
-  if(s.dataset.c==="rep"){
-    repType=s.value;
-    const rr=$("repRole"),rn=$("repName");
-    if(rr)repSignRole=rr.value;
-    if(rn)repSignName=rn.value.trim();
-    return;
-  }
-  try{await updateDoc(doc(db,"members",s.dataset.id),{[s.dataset.c]:s.value})}catch(x){fail(x)}
-});
-
-/* ---------- TEMPS RÉEL FIRESTORE ---------- */
-function subAll(){
-  subs.forEach(u=>u());subs=[];
-  ["meetings","projects","tasks","members","subscriptions","payments","students"].forEach(c=>{
-    subs.push(onSnapshot(collection(db,c),s=>{
-      S[c]=s.docs.map(d=>({...d.data(),id:d.id}));
-      if(c==="members"&&me){
-        const m=S.members.find(x=>x.id===me.id);
-        if(m) me={...m};
-      }
-      R();
-    },err=>console.warn("onSnapshot "+c,err.code)));
-  });
-}
-
-onAuthStateChanged(auth,async u=>{
-  user=u;me=null;
-  if(u){
-    try{
-      const s=await getDoc(doc(db,"members",u.uid));
-      if(s.exists()) me={...s.data(),id:u.uid};
-      else if((u.email||"").toLowerCase()===ADMIN){
-        me={id:u.uid,name:"Administration",email:u.email,role:"admin",poste:"coordonnateur"};
-        await setDoc(doc(db,"members",u.uid),{name:me.name,email:u.email,role:"admin",poste:"coordonnateur"});
-      }
-    }catch(e){}
-    if(me) subAll();
-  }else{
-    subs.forEach(f=>f());subs=[];
-  }
-  ready=true;render();
-});
-
+  if(c==="members"&&me){const m=S.members.find(x=>x.id===me.id);if(m)me={...m}}R()},()=>{})))
+               }
+onAuthStateChanged(auth,async u=>{user=u;me=null;if(u){try{const s=await getDoc(doc(db,"members",u.uid));if(s.exists())me={...s.data(),id:u.uid};else if((u.email||"").toLowerCase()===ADMIN){me={id:u.uid,name:"Administration",email:u.email,role:"admin",poste:"coordonnateur"};await setDoc(doc(db,"members",u.uid),{name:me.name,email:u.email,role:"admin",poste:"coordonnateur"})}}catch(e){}if(me)sub()}else{subs.forEach(f=>f());subs=[]}ready=true;render()});
+history.replaceState({t:"home"},"");addEventListener("popstate",e=>{const s=e.state||{};tab=s.t||"home";sel=s.p||null;if(modal){modal=null;eid=null}render()});
 render();
-</script>
-</body>
-</html>
+</script></body></html>
