@@ -118,10 +118,29 @@ function cotisH(){
 }
 
 /* ===== NOUVEAU : SOUSCRIPTIONS & CAISSE MUSABAQA ===== */
-const payeDe=subId=>S.sub_payments.filter(p=>p.subId===subId).reduce((s,p)=>s+(+p.montant||0),0);
+const nrm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean);
+const subFull=s=>((s.nom||"")+" "+(s.postnom||"")).trim();
+const sameName=(a,b)=>{const x=nrm(a).sort().join(" "),y=nrm(b).sort().join(" ");return !!x&&x===y};
+const findSub=nom=>{const m=S.subscriptions.filter(s=>sameName(subFull(s),nom));return m.length===1?m[0]:null};
+const payeDe=subId=>S.sub_payments.filter(p=>p.subId===subId).reduce((a,p)=>a+(+p.montant||0),0)+S.finances.filter(f=>f.type==="recette"&&f.cat==="Souscription"&&!f.mirror&&f.subId===subId&&f.currency!=="CDF"&&(!f.status||f.status==="approuvée")).reduce((a,f)=>a+(+f.amount||0),0);
+const totalPayes=()=>S.subscriptions.reduce((a,x)=>a+payeDe(x.id),0);
+const seqNo=(dt,k)=>{const p=nextNo("recette",dt).split("-");p[2]=String((+p[2])+k).padStart(3,"0");return p.join("-")};
+const finSub=(pid,sub,mt,dt,note,no)=>({type:"recette",label:"Souscription Musabaqa — "+subFull(sub),amount:mt,currency:"USD",cat:"Souscription",date:dt,payer:subFull(sub),mode:note||"Espèces",no,status:"approuvée",by:me.name||me.email||"",subId:sub.id,mirror:true});
+async function recSubPay(sub,mt,dt,note){const pid=id_(),b=writeBatch(db);
+ b.set(doc(db,"sub_payments",pid),{subId:sub.id,nom:subFull(sub),montant:mt,date:dt,note:note||"",recuPar:me.name||me.email});
+ b.set(doc(db,"finances","sub_"+pid),finSub(pid,sub,mt,dt,note,nextNo("recette",dt)));
+ await b.commit()}
+const orphans=()=>S.sub_payments.filter(p=>!p.subId||!S.subscriptions.some(s=>s.id===p.subId));
+const manquants=()=>S.sub_payments.filter(p=>p.subId&&S.subscriptions.some(s=>s.id===p.subId)&&!S.finances.some(f=>f.id==="sub_"+p.id));
+function orphH(){const o=orphans();if(!o.length||!canFin())return"";
+ const opts='<option value="">— Choisir le souscripteur —</option>'+S.subscriptions.map(s=>'<option value="'+s.id+'">'+E(subFull(s))+'</option>').join("");
+ return '<div class="card" style="border:2px solid #c0392b"><h3>⚠ Versements non rattachés ('+o.length+')</h3><div class="mut">Ces versements ne sont liés à aucune souscription : ils ne comptent pas dans les fiches. Choisissez le souscripteur puis rattachez.</div>'+
+  o.map(p=>'<div style="border-top:1px solid var(--bd);padding:8px 0"><b>'+E(p.nom||"—")+'</b> · '+E(p.montant)+' USD · '+fmt(p.date)+'<div class="row"><select id="att_'+p.id+'">'+opts+'</select><button class="btn s" data-a="attachPay" data-id="'+p.id+'">Rattacher</button></div></div>').join("")+'</div>'}
+function syncH(){const m=manquants();if(!m.length||!canFin())return"";
+ return '<div class="card" style="border:2px solid #c8962e"><h3>Caisse : '+m.length+' versement(s) à enregistrer</h3><div class="mut">Ces versements existent dans les souscriptions mais pas encore dans le livre de caisse (donc sans numéro de bon d’entrée ni reçu).</div><button class="btn s" data-a="syncSub">Enregistrer dans la caisse</button></div>'}
 function subsH(){
   const totalSous=S.subscriptions.reduce((s,x)=>s+(+x.montantSouscrit||0),0);
-  const totalPay=S.sub_payments.reduce((s,x)=>s+(+x.montant||0),0);
+  const totalPay=totalPayes();
   let list=S.subscriptions.slice().sort((a,b)=>((a.nom||"")+" "+(a.postnom||"")).localeCompare(((b.nom||"")+" "+(b.postnom||""))));
   if(filterSub==="done") list=list.filter(x=>payeDe(x.id)>=(+x.montantSouscrit||0));
   if(filterSub==="progress") list=list.filter(x=>{const p=payeDe(x.id);return p>0&&p<(+x.montantSouscrit||0)});
@@ -146,11 +165,11 @@ function subsH(){
       '<div class="bar"><i style="width:'+pct+'%"></i></div><div class="row">'+
       (canFin()?'<button class="btn s" data-a="open" data-m="subpay" data-id="'+s.id+'">+ Versement</button>':"")+
       (canFin()?'<button class="btn s g" data-a="open" data-m="sub" data-id="'+s.id+'">Modifier</button>':"")+
-      (canW()?'<button class="btn s g" data-a="del" data-c="subscriptions" data-id="'+s.id+'">Supprimer</button>':"")+'</div></div>';
+      (reste>0&&s.tel?'<button class="btn s g" data-a="waSub" data-id="'+s.id+'">Rappel WhatsApp</button>':"")+(canW()?'<button class="btn s g" data-a="del" data-c="subscriptions" data-id="'+s.id+'">Supprimer</button>':"")+'</div></div>';
   }).join("")||'<p class="mut">Aucune souscription enregistrée.</p>')+
-  '<div class="card"><h3>Derniers versements</h3>'+(S.sub_payments.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,10).map(p=>{
+  orphH()+syncH()+'<div class="card"><h3>Derniers versements</h3>'+(S.sub_payments.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,10).map(p=>{
     const s=S.subscriptions.find(x=>x.id===p.subId);
-    return '<div class="row sp" style="border-bottom:1px solid var(--bd);padding:6px 0"><div><b>'+E(p.nom||(s?((s.nom||"")+" "+(s.postnom||"")):"—"))+'</b><div class="mut">'+fmt(p.date)+(p.note?" · "+E(p.note):"")+'</div></div><div><b>'+E(p.montant)+' USD</b>'+(canFin()?' <button class="btn s g" data-a="del" data-c="sub_payments" data-id="'+p.id+'">×</button>':"")+'</div></div>';
+    return '<div class="row sp" style="border-bottom:1px solid var(--bd);padding:6px 0"><div><b>'+E(p.nom||(s?((s.nom||"")+" "+(s.postnom||"")):"—"))+'</b><div class="mut">'+fmt(p.date)+(p.note?" · "+E(p.note):"")+'</div></div><div><b>'+E(p.montant)+' USD</b> <button class="btn s g" data-a="recuSub" data-id="'+p.id+'">Reçu</button>'+(canFin()?' <button class="btn s g" data-a="del" data-c="sub_payments" data-id="'+p.id+'">×</button>':"")+'</div></div>';
   }).join("")||'<p class="mut">Aucun versement.</p>')+'</div>';
 }
 
@@ -184,7 +203,7 @@ const stampHtml=()=>'<div style="text-align:center"><img src="'+cachetU()+'" alt
 function buildMusabaqaReport(){
   const now=new Date().toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
   const sousTotal=S.subscriptions.reduce((s,x)=>s+(+x.montantSouscrit||0),0);
-  const payTotal=S.sub_payments.reduce((s,x)=>s+(+x.montant||0),0);
+  const payTotal=totalPayes();
   let body="";
   if(repType==="subs"||repType==="all"){
     body+='<h3 style="margin:16px 0 6px;color:#17703f">Souscriptions & Versements</h3><table><tr><th>N°</th><th>Nom & Post-nom</th><th>Téléphone</th><th>Souscrit (USD)</th><th>Payé (USD)</th><th>Reste (USD)</th><th>Statut</th></tr>'+
@@ -219,7 +238,7 @@ function repH(){
 }
 
 function plus(){const T=[["subs","Souscriptions"],["insc","Inscrits"],["rep","Rapports"],["fin","Finance"],["cotis","Cotisations"],["bes","Besoins"],["gal","Galerie"],["hist","Histoire"]];if(isA())T.push(["team","Équipe"]);if(!T.some(t=>t[0]===px))px="subs";return'<div class="row" style="margin-bottom:8px">'+T.map(t=>'<button class="btn s'+(px===t[0]?"":" g")+'" data-a="pxsw" data-v="'+t[0]+'">'+t[1]+"</button>").join("")+"</div>"+(px==="subs"?subsH():px==="insc"?inscH():px==="rep"?repH():px==="fin"?fin()+trCard():px==="cotis"?cotisH():px==="bes"?bes():px==="gal"?galH():px==="hist"?hist():team())}
-const CATR=["Don","Cotisation","Subvention","Activité","Autre"],CATD=["Logistique","Transport","Communication","Salle","Restauration","Médailles et trophées","Jury","Aide sociale","Frais administratifs","Autre"];
+const CATR=["Don","Cotisation","Souscription","Subvention","Activité","Autre"],CATD=["Logistique","Transport","Communication","Salle","Restauration","Médailles et trophées","Jury","Aide sociale","Frais administratifs","Autre"];
 const canApprove=()=>me&&(me.role==="admin"||me.poste==="coordonnateur"),counted=f=>f.type==="recette"||f.status==="approuvée"||!f.status;
 const yr=d=>String(d||today()).slice(0,4);
 function nextNo(type,date){const y=yr(date),n=S.finances.filter(f=>f.type===type&&yr(f.date)===y).reduce((m,f)=>Math.max(m,parseInt(String(f.no||"").split("-").pop(),10)||0),0)+1;return(type==="recette"?"BE":"BS")+"-"+y+"-"+String(n).padStart(3,"0")}
@@ -322,7 +341,7 @@ function mhtml(){const x=eid?(S[modal==="meet"||modal==="pres"?"meetings":modal=
  if(modal==="proj")f="<h3>Nouveau projet</h3>"+F("Titre","f1")+F("Date","f2",today(),"date")+F("Lien du document PDF (Google Drive)","f3",x.pdf)+F("Description","f5","","ta");
  if(modal==="task")f="<h3>Nouvelle tâche</h3>"+F("Tâche","f1")+'<label>Poste</label><select id="f2">'+Object.keys(P).map(k=>'<option value="'+k+'">'+E(P[k].n)+"</option>").join("")+'</select><label>Personne (facultatif)</label><select id="f3"><option value="">—</option>'+S.members.map(m=>'<option value="'+m.id+'">'+E(m.name)+"</option>").join("")+"</select>"+F("Date limite","f4","","date");
  if(modal==="mem")f="<h3>Nouveau membre</h3>"+F("Nom complet","f1")+F("E-mail","f2","","email")+F("Mot de passe provisoire (6 caractères min.)","f3","","password")+'<label>Rôle</label><select id="f4"><option value="membre">Simple membre</option><option value="conseil">Conseil</option><option value="coordination">Coordination</option><option value="admin">Administration</option></select><label>Poste</label><select id="f5"><option value="">—</option>'+Object.keys(P).map(k=>'<option value="'+k+'">'+E(P[k].n)+"</option>").join("")+"</select>";
- if(modal==="fin"){const rc=window._ty==="recette";f="<h3>"+(rc?"Bon d’entrée (recette)":"Bon de sortie (dépense)")+"</h3>"+F("Libellé / motif","f1")+F("Montant","f2","","number")+'<label>Devise</label><select id="f3"><option'+(fcur==="USD"?" selected":"")+'>USD</option><option'+(fcur==="CDF"?" selected":"")+'>CDF</option></select><label>Catégorie</label><select id="f4">'+(rc?CATR:CATD).map(c=>"<option>"+c+"</option>").join("")+"</select>"+F("Date","f5",today(),"date")+F(rc?"Reçu de (donateur ou membre)":"Bénéficiaire","f6")+'<label>Mode de paiement</label><select id="f7"><option>Airtel Money</option><option>Espèces</option><option>Banque</option><option>Autre</option></select>'+F("N° de pièce justificative (facture, reçu…)","f8")}
+ if(modal==="fin"){const rc=window._ty==="recette";f="<h3>"+(rc?"Bon d’entrée (recette)":"Bon de sortie (dépense)")+"</h3>"+F("Libellé / motif","f1")+F("Montant","f2","","number")+'<label>Devise</label><select id="f3"><option'+(fcur==="USD"?" selected":"")+'>USD</option><option'+(fcur==="CDF"?" selected":"")+'>CDF</option></select><label>Catégorie</label><select id="f4">'+(rc?CATR:CATD).map(c=>"<option>"+c+"</option>").join("")+"</select>"+F("Date","f5",today(),"date")+F(rc?"Reçu de (donateur ou membre)":"Bénéficiaire","f6").replace('id="f6"','id="f6" list="subList2"')+'<datalist id="subList2">'+S.subscriptions.map(x=>'<option value="'+E(subFull(x))+'"></option>').join("")+"</datalist>"+'<label>Mode de paiement</label><select id="f7"><option>Airtel Money</option><option>Espèces</option><option>Banque</option><option>Autre</option></select>'+F("N° de pièce justificative (facture, reçu…)","f8")}
  if(modal==="plan")f='<h3>Programme</h3><label>Période</label><select id="f0">'+["mensuel","trimestriel","annuel"].map(p=>'<option value="'+p+'"'+((x.period||pl)===p?" selected":"")+">"+p+"</option>").join("")+"</select>"+F("Libellé (ex. Janvier 2027, T2 2027)","f2",x.label)+F("Action","f1",x.title)+F("Détails","f5",x.desc,"ta");
  if(modal==="hist")f="<h3>Historique</h3>"+F("Année ou période","f2",x.when)+F("Titre (projet, activité…)","f1",x.title)+F("Récit","f5",x.text,"ta");
  if(modal==="gal")f="<h3>Nouvelle photo</h3>"+F("Titre","f1")+F("Date","f2",today(),"date")+F("Légende","f5","","ta")+'<label>Photo</label><input id="gf" type="file" accept="image/*"><label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input id="gp" type="checkbox" style="width:auto"> Publier sur la page publique</label>';
@@ -340,13 +359,27 @@ const A={
 async sendChat(){const i=$("chatIn");if(!i||!i.value.trim())return;const txt=i.value.trim();i.value="";try{await addDoc(collection(db,"chat"),{uid:me.id,name:me.name,msg:txt,ts:Date.now()})}catch(e){alert("Erreur d'envoi")}},
  tab(d){tab=d.t;sel=null;history.pushState({t:tab},"");R()},poste(d){sel=d.id;history.pushState({t:tab,p:sel},"");R()},back(){history.back()},psub(d){ps=d.s;R()},fsub(d){filterSub=d.v;R()},fcat(d){filterCat=d.v;R()},
  async addSubPay(){
-   const err=$("payErr");err.textContent="";
-   const nom=V("payNom"),mt=+V("payMontant"),dt=V("payDate")||today(),note=V("payNote");
-   if(!nom||!mt||mt<=0){err.textContent="Indiquez le nom du souscripteur et un montant valide.";return}
-   const key=nom.toLowerCase().replace(/\s+/g," ");
-   const sub=S.subscriptions.find(s=>(((s.nom||"")+" "+(s.postnom||"")).toLowerCase().replace(/\s+/g," "))===key)||S.subscriptions.find(s=>s.tel&&nom.includes(s.tel));
-   try{await setDoc(doc(db,"sub_payments",id_()),{subId:sub?sub.id:"",nom,montant:mt,date:dt,note,recuPar:me.name||me.email});render()}catch(e){err.textContent="Échec : "+(e.code||"droits insuffisants")}
+  const err=$("payErr");err.textContent="";
+  const nom=V("payNom"),mt=+V("payMontant"),dt=V("payDate")||today(),note=V("payNote");
+  if(!nom||!(mt>0)){err.textContent="Indiquez le nom du souscripteur et un montant valide.";return}
+  if(S.subscriptions.filter(x=>sameName(subFull(x),nom)).length>1){err.textContent="Plusieurs souscripteurs portent ce nom. Utilisez le bouton « + Versement » sur la fiche de la bonne personne.";return}
+  const sub=findSub(nom)||S.subscriptions.find(x=>x.tel&&nom.replace(/\s/g,"").includes(String(x.tel).replace(/\s/g,"")));
+  if(!sub){err.textContent="Nom non reconnu dans les souscriptions. Choisissez-le dans la liste proposée, ou créez d’abord sa souscription.";return}
+  try{await recSubPay(sub,mt,dt,note);render()}catch(e){err.textContent="Échec : "+(e.code||"droits insuffisants")}
  },
+ recuSub(d){const p=S.sub_payments.find(x=>x.id===d.id);if(!p)return;const sb=S.subscriptions.find(x=>x.id===p.subId);
+  const f=S.finances.find(y=>y.id==="sub_"+p.id)||{id:p.id,payer:p.nom||(sb?subFull(sb):""),amount:p.montant,currency:"USD",cat:"Souscription",label:"Souscription Musabaqa",date:p.date,mode:p.note||"Espèces"};
+  ask(()=>recuPrint(f))},
+ async attachPay(d){const sel=$("att_"+d.id);if(!sel||!sel.value){alert("Choisissez d’abord le souscripteur.");return}
+  const sb=S.subscriptions.find(x=>x.id===sel.value),p=S.sub_payments.find(x=>x.id===d.id);if(!sb||!p)return;
+  try{const b=writeBatch(db);b.update(doc(db,"sub_payments",d.id),{subId:sb.id,nom:subFull(sb)});
+   if(!S.finances.some(f=>f.id==="sub_"+d.id))b.set(doc(db,"finances","sub_"+d.id),finSub(d.id,sb,+p.montant||0,p.date||today(),p.note,nextNo("recette",p.date||today())));
+   await b.commit()}catch(e){fail(e)}},
+ async syncSub(){const m=manquants();if(!m.length)return;if(!confirm("Enregistrer "+m.length+" versement(s) dans le livre de caisse ?"))return;
+  try{const b=writeBatch(db);m.slice().sort((a,c)=>(a.date||"").localeCompare(c.date||"")).forEach((p,k)=>{const sb=S.subscriptions.find(x=>x.id===p.subId);b.set(doc(db,"finances","sub_"+p.id),finSub(p.id,sb,+p.montant||0,p.date||today(),p.note,seqNo(p.date||today(),k)))});await b.commit();alert("Versements enregistrés dans la caisse.")}catch(e){fail(e)}},
+ waSub(d){const sb=S.subscriptions.find(x=>x.id===d.id);if(!sb||!sb.tel)return;const reste=Math.max(0,(+sb.montantSouscrit||0)-payeDe(sb.id));
+  let n=String(sb.tel).replace(/\D/g,"");if(n.startsWith("0"))n="243"+n.slice(1);
+  open("https://wa.me/"+n+"?text="+encodeURIComponent("Assalamu alaykum "+subFull(sb)+", merci pour votre souscription de "+(sb.montantSouscrit||0)+" USD pour la Musabaqa 2027 (AL KHAIR RDC). Il reste "+reste+" USD à verser. Barakallahu fik."),"_blank")},
  async delStu(d){if(!confirm("Supprimer cet élève de l’inscription ?"))return;try{const r=S.registrations.find(y=>y.id===d.id);if(!r)return;const st=(r.students||[]).filter((_,j)=>j!=d.i);await updateDoc(doc(db,"registrations",d.id),{students:st})}catch(e){fail(e)}},
  printRep(){
    const rt=$("repType"),rr=$("repRole"),rn=$("repName");
@@ -406,13 +439,13 @@ async sendChat(){const i=$("chatIn");if(!i||!i.value.trim())return;const txt=i.v
    if(m==="meet")await setDoc(doc(db,"meetings",eid||id_()),{title:t,date:V("f2"),time:V("f3"),place:V("f4"),agenda:V("f5"),minutes:V("f6"),present:(S.meetings.find(y=>y.id===eid)||{}).present||[],guests:(S.meetings.find(y=>y.id===eid)||{}).guests||""});
    if(m==="proj")await setDoc(doc(db,"projects",id_()),{title:t,date:V("f2"),pdf:V("f3"),desc:V("f5")});
    if(m==="gal"){const fl=$("gf").files&&$("gf").files[0];if(!fl){$("me").textContent="Choisissez une photo.";return}const img=await readImg(fl);await setDoc(doc(db,"galerie",id_()),{title:t,caption:V("f5"),date:V("f2")||today(),img,public:!!$("gp").checked,by:me.name,ts:Date.now()})}
-   if(m==="fin"){const a=parseFloat(V("f2"));if(!(a>0)){$("me").textContent="Montant invalide.";return}const ty=window._ty||"depense",dt=V("f5")||today();await setDoc(doc(db,"finances",id_()),{type:ty,label:t,amount:a,currency:V("f3"),cat:V("f4"),date:dt,payer:V("f6"),mode:V("f7"),ref:V("f8"),no:nextNo(ty,dt),status:ty==="recette"?"approuvée":"attente",by:me.name});fcur=V("f3")}
+   if(m==="fin"){const a=parseFloat(V("f2"));if(!(a>0)){$("me").textContent="Montant invalide.";return}const ty=window._ty||"depense",dt=V("f5")||today();let sid="";if(ty==="recette"&&V("f4")==="Souscription"){const sb=findSub(V("f6"));if(!sb){$("me").textContent=S.subscriptions.filter(x=>sameName(subFull(x),V("f6"))).length>1?"Plusieurs souscripteurs portent ce nom : enregistrez le versement depuis leur fiche (Souscriptions, + Versement).":"Souscripteur non reconnu : choisissez son nom dans la liste.";return}sid=sb.id}await setDoc(doc(db,"finances",id_()),{type:ty,label:t,amount:a,currency:V("f3"),cat:V("f4"),date:dt,payer:V("f6"),mode:V("f7"),ref:V("f8"),no:nextNo(ty,dt),status:ty==="recette"?"approuvée":"attente",by:me.name,subId:sid});fcur=V("f3")}
    if(m==="plan"){pl=V("f0");await setDoc(doc(db,"plans",eid||id_()),{period:pl,label:V("f2")||"—",title:t,desc:V("f5"),done:!!(S.plans.find(y=>y.id===eid)||{}).done})}
    if(m==="hist")await setDoc(doc(db,"history",eid||id_()),{when:V("f2")||"—",title:t,text:V("f5")});
    if(m==="bud")await setDoc(doc(db,"budgets",eid||id_()),{project:window._p||(S.budgets.find(y=>y.id===eid)||{}).project||"",label:t,planned:parseFloat(V("f2"))||0,spent:parseFloat(V("f3"))||0,currency:V("f4"),cat:V("f5")});
    if(m==="need"){const o=S.needs.find(y=>y.id===eid)||{};await setDoc(doc(db,"needs",eid||id_()),{label:t,amount:parseFloat(V("f2"))||0,currency:V("f3"),priority:V("f4"),covered:!!o.covered})}
    if(m==="sub")await setDoc(doc(db,"subscriptions",eid||id_()),{nom:t,postnom:V("f2"),tel:V("f3"),montantSouscrit:+V("f4")||0,updatedAt:today()},{merge:true});
-   if(m==="subpay")await setDoc(doc(db,"sub_payments",id_()),{subId:eid,nom:((S.subscriptions.find(y=>y.id===eid)||{}).nom||"")+" "+((S.subscriptions.find(y=>y.id===eid)||{}).postnom||""),montant:+t,date:V("f2")||today(),note:V("f3"),recuPar:me.name||me.email});
+   if(m==="subpay"){const sb=S.subscriptions.find(y=>y.id===eid);if(sb&&+t>0)await recSubPay(sb,+t,V("f2")||today(),V("f3"))}
    if(m==="stu"){
      const juz=+V("f2")||0,mad=V("f3"),tea=V("f4"),tel=V("f5");
      const ex=S.registrations.find(r=>r.madrasa===mad&&r.teacher===tea&&r.status!=="refusée");
@@ -429,9 +462,9 @@ async sendChat(){const i=$("chatIn");if(!i||!i.value.trim())return;const txt=i.v
    try{
      if(d.c==="subscriptions"){
        const b=writeBatch(db);b.delete(doc(db,"subscriptions",d.id));
-       S.sub_payments.filter(p=>p.subId===d.id).forEach(p=>b.delete(doc(db,"sub_payments",p.id)));
+       S.sub_payments.filter(p=>p.subId===d.id).forEach(p=>{b.delete(doc(db,"sub_payments",p.id));b.delete(doc(db,"finances","sub_"+p.id))});
        await b.commit();
-     }else{await deleteDoc(doc(db,d.c,d.id))}
+     }else if(d.c==="sub_payments"){const b=writeBatch(db);b.delete(doc(db,"sub_payments",d.id));b.delete(doc(db,"finances","sub_"+d.id));await b.commit()}else{await deleteDoc(doc(db,d.c,d.id))}
    }catch(e){fail(e)}
  },
  async tog(d){const t=S.tasks.find(x=>x.id===d.id);try{await updateDoc(doc(db,"tasks",d.id),{done:!t.done})}catch(e){fail(e)}},
